@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1
+
+- Correct APK alignment before signing WinBox Pad 2.0.1. The v2.0 resource table started at byte 1594 and failed the Android 11 installation requirement. The corrected file passes at byte 1612.
+- Check the signed archive for alignment and compression. Add regression tests for both failure modes.
+- Preserve the package ID, signing certificate, controller protocol and pairing settings. Installation on a physical device still needs confirmation.
+
 ## v0.2.0
 
 First public Adreno and WinBox Pad fork release. The fork uses its own version numbers.

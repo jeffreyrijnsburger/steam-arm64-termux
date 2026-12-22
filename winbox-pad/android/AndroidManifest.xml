@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.jeffreyrijnsburger.winboxpad" android:versionCode="2" android:versionName="2.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.jeffreyrijnsburger.winboxpad" android:versionCode="3" android:versionName="2.0.1">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <application android:allowBackup="false" android:label="WinBox Pad 2" android:icon="@drawable/pad" android:theme="@android:style/Theme.Material.NoActionBar">

@@ -2,6 +2,7 @@
 
 | Symptom | First check | Next step |
 | --- | --- | --- |
+| Android says “App not installed” | Use WinBox-Pad-2.0.1.apk from v0.2.1. The old 2.0 release failed resource alignment checks. | Verify the [digest, signature and alignment](RELEASE.md). Keep device protections enabled. If installation fails, record the exact message and Android version. |
 | “Unexpected Transport Error” | Run `steam-arm64 --status`. When running, the reference client showed two confirmed local sockets and `connected`. | Check `local/test-loopback` and the private helper in `/root/.local/opt/steam-arm64/bin/lsof`. Never install a fake system-wide lsof or replace every response with a fixed port. |
 | The command stops with exit 78 | Read the terminal message. Missing user or PID namespaces or a previous sandbox fallback are blockers. | Keep the GUI closed. Use the independent game path or SteamCMD for public metadata. More browser launch flags will not provide missing kernel isolation. |
 | SteamCMD prints “No subscription” | Check whether the session is anonymous. | Respect the title's entitlement rules. For free projects, check their official standalone download. |

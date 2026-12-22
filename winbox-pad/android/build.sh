@@ -15,9 +15,13 @@ if [[ -n ${PAD_TOOLS:-} ]]; then
     # Debian arm64 tools extracted in a private prefix.
     platform=$PAD_TOOLS/android.jar
     framework=$PAD_TOOLS/usr/share/android-framework-res/framework-res.apk
-    aapt_bin() {
-        LD_LIBRARY_PATH="$PAD_TOOLS/usr/lib/aarch64-linux-gnu/android:$PAD_TOOLS/usr/lib/aarch64-linux-gnu:$PAD_TOOLS/usr/lib/p7zip" "$PAD_TOOLS/usr/bin/aapt" "$@"
+    android_tool() {
+        local tool=$1
+        shift
+        LD_LIBRARY_PATH="$PAD_TOOLS/usr/lib/aarch64-linux-gnu/android:$PAD_TOOLS/usr/lib/aarch64-linux-gnu:$PAD_TOOLS/usr/lib/p7zip" "$PAD_TOOLS/usr/bin/$tool" "$@"
     }
+    aapt_bin() { android_tool aapt "$@"; }
+    align_bin() { android_tool zipalign "$@"; }
     dex_bin() { java -cp "$PAD_TOOLS/r8.jar" com.android.tools.r8.D8 "$@"; }
     sign_bin() { java -jar "$PAD_TOOLS/usr/share/java/apksigner.jar" "$@"; }
 else
@@ -26,6 +30,7 @@ else
     platform=$ANDROID_HOME/platforms/android-35/android.jar
     framework=$platform
     aapt_bin() { "$tools/aapt" "$@"; }
+    align_bin() { "$tools/zipalign" "$@"; }
     dex_bin() { "$tools/d8" "$@"; }
     sign_bin() { "$tools/apksigner" "$@"; }
 fi
@@ -45,9 +50,12 @@ if [[ ! -e $keys/pad.p12 ]]; then
     keytool -genkeypair -keystore "$keys/pad.p12" -storetype PKCS12 -storepass:file "$keys/signing.pass" \
         -alias winboxpad -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=WinBox Pad 2'
 fi
-apk="$out/WinBox-Pad-2.apk"
-sign_bin sign --ks "$keys/pad.p12" --ks-pass "file:$keys/signing.pass" --out "$apk" "$out/base.apk"
+align_bin 4 "$out/base.apk" "$out/aligned.apk"
+apk="$out/WinBox-Pad-2.0.1.apk"
+sign_bin sign --ks "$keys/pad.p12" --ks-pass "file:$keys/signing.pass" --out "$apk" "$out/aligned.apk"
 sign_bin verify --verbose --print-certs "$apk"
+align_bin -c -v 4 "$apk"
+python3 check_resources.py "$apk"
 aapt_bin dump badging "$apk" | head -16 || test "${PIPESTATUS[0]}" = 141
-install -m600 "$apk" ../build/WinBox-Pad-2.apk
-sha256sum ../build/WinBox-Pad-2.apk
+install -m600 "$apk" ../build/WinBox-Pad-2.0.1.apk
+sha256sum ../build/WinBox-Pad-2.0.1.apk

@@ -6,6 +6,8 @@ This community fork explores two ways to play Windows games on an ARM64 Android 
 
 **Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. No account login, Steam library launch or Proton game has been verified. This is an experimental integration for an existing setup. It is independent of Valve.
 
+**Android installation** — Choose `WinBox-Pad-2.0.1.apk`. Version 2.0 had a misaligned resource table. The receiver and pairing format are unchanged. Keep device security enabled.
+
 ## What changes in this fork?
 
 | Problem | Original port | What this fork does and why |
@@ -23,7 +25,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use a USB or Bluetooth controller | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.0) **and** build its Linux receiver. |
+| Use a USB or Bluetooth controller | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1) **and** build its Linux receiver. |
 | Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
