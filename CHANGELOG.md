@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0 (pre-release)
+
+- Add multitouch Xbox controls and live physical input feedback to WinBox Pad 2.1.0. Toggle the panel between compact and expanded modes while playing.
+- Preserve the existing receiver, permissions, signing certificate and pairing format. Clear held controls on focus loss and touch cancellation.
+- Test both layouts and mixed input in CI. Android hardware testing remains open.
+
 ## v0.2.2 (pre-release)
 
 - Add optional AAudio selection with a second private endpoint and a 150-second XInput check for Android controllers.

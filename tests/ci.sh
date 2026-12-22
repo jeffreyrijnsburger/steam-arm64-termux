@@ -15,6 +15,8 @@ local/test-loopback
 gcc -Wall -Wextra -Werror -fPIC -shared winbox-pad/pad.c -o "$testroot/receiver.so" -lSDL2 -lcrypto -ldl
 gcc -Wall -Wextra -Werror -O2 tests/controller.c -o "$testroot/controller" -lcrypto
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Wire.java tests/WireTest.java
+javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Controls.java tests/ControlsTest.java
+java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControlsTest
 wire_test() { java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.WireTest "$@"; }
 wire_test "$testroot/request"
 "$testroot/controller" "$testroot/request" "$testroot/reply"

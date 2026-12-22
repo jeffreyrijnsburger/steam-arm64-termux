@@ -12,6 +12,16 @@ final class Pad {
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final short[] axes={0,0,0,0,-32768,-32768};
     private int buttons,hat,dev=-1;
+    private Controls touch;
+    private Runnable repaint;
+    void connect(Controls c,Runnable callback){touch=c;repaint=callback;}
+    int buttons(){return touch==null?buttons|hat:touch.buttons(buttons|hat);}
+    short axis(int i){
+        short physical=(short)((i==4&&lt||i==5&&rt)?32767:axes[i]);
+        return touch==null?physical:touch.axis(i,physical);
+    }
+    void changed(){send();}
+    void resetInput(){if(touch!=null)touch.reset();clear();}
     private boolean lt,rt,dirty;
     private volatile boolean active;
     private long sent;
@@ -26,7 +36,7 @@ final class Pad {
             if(!active)return;
             long now=SystemClock.elapsedRealtime();
             if(dev==-1 || InputDevice.getDevice(dev)==null){
-                clear();
+                if(dev!=-1)clear();
                 dev=-1;
                 for(int id:InputDevice.getDeviceIds()){
                     InputDevice d=InputDevice.getDevice(id);
@@ -41,8 +51,9 @@ final class Pad {
             else if(Math.abs((int)axes[2])+Math.abs((int)axes[3])>2000)data="Rechterstick";
             else if(axes[4]>-30000||axes[5]>-30000)data="Trigger";
             if(data.length()>23)data=data.substring(0,22)+"…";
-            label.setText(state+"  ·  "+data);
-            label.setTextColor(ok&&dev>=0?0xff7cf2c8:0xffffce82);
+            boolean expanded=touch!=null&&repaint!=null;
+            label.setText(expanded?state:state+"  ·  "+data);
+            label.setTextColor(ok&&(dev>=0||expanded)?0xff7cf2c8:0xffffce82);
             send();ui.postDelayed(this,250);
         }
     };
@@ -58,7 +69,7 @@ final class Pad {
         active=true;new Thread(this::stream,"Pad local").start();render.run();
     }
     void stop(){
-        clear();
+        resetInput();
         ui.removeCallbacks(render);
         synchronized(lock){active=false;lock.notifyAll();}
     }
@@ -67,10 +78,11 @@ final class Pad {
     }
     private void clear(){buttons=hat=0;lt=rt=false;for(int i=0;i<6;i++)axes[i]=(short)(i<4?0:-32768);send();}
     private void send(){
+        if(repaint!=null)repaint.run();
         synchronized(lock){
             buf.position(12);
-            buf.putShort((short)(buttons|hat));
-            for(int i=0;i<6;i++)buf.putShort((short)((i==4&&lt||i==5&&rt)?32767:axes[i]));
+            buf.putShort((short)buttons());
+            for(int i=0;i<6;i++)buf.putShort(axis(i));
             dirty=true;lock.notifyAll();
         }
     }
