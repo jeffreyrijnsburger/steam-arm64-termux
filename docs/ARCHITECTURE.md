@@ -51,6 +51,14 @@ The receiver checks the length, version, clock, message tag and monotonic order 
 
 The tag authenticates the message. Button data is not confidential. An application controlling the same device may interfere with availability. Pairing cannot protect a compromised Android or Termux environment.
 
+### Optional feedback in 2.2.0
+
+Wine forwards XInput motor levels to the [SDL virtual joystick](https://wiki.libsdl.org/SDL2/SDL_JoystickAttachVirtualEx). The callback records two 16-bit levels and a timestamp. An input timeout clears them. The receiver reports zero after three seconds without an updated motor command. The existing input and acknowledgement formats are unchanged.
+
+When enabled with a focused controller, the Android sender polls about every 40 ms. A 44-byte request contains WBF2, the 8-byte elapsed realtime and an HMAC-SHA-256 of those 12 bytes. The receiver checks the key, fresh input, monotonic poll time and a 150 ms age limit. Its 48-byte reply contains WBR2, the same timestamp, two unsigned 16-bit little-endian motor levels and a tag over the first 16 bytes. The app accepts only the expected timestamp and a valid tag. No unsolicited motor commands are accepted.
+
+[Android input devices](https://developer.android.com/reference/android/view/InputDevice#getVibratorManager()) can expose multiple motors on API 31 and later. The older path uses the controller vibrator. Each request expires after 145 ms. Zero, focus loss and pause cancel output. There is no background vibration service. The test button produces a single local pulse.
+
 ## Evidence and limits
 
 The reference system used Debian 12 ARM64 under PRoot, Termux:X11 with LXQt, Box64, Wine 11 WoW64, DXVK 2.7.1 and an Adreno 830. The public source integrates those components. It does not redistribute the runtime.

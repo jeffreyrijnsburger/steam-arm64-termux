@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0 (pre-release)
+
+- Add opt-in controller vibration and a short local motor test in WinBox Pad 2.2.0. Android VIBRATE is the only additional permission.
+- Relay both SDL motor levels with an authenticated request and response. Keep the existing pairing format, input and acknowledgement packets.
+- Check feedback tags, replay handling, stale requests and both motor values. Physical vibration depends on controller and Android support.
+
 ## v0.3.0 (pre-release)
 
 - Add multitouch Xbox controls and live physical input feedback to WinBox Pad 2.1.0. Toggle the panel between compact and expanded modes while playing.

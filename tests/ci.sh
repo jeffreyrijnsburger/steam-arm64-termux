@@ -18,10 +18,10 @@ javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Wire.java tests/Wire
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Controls.java tests/ControlsTest.java
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControlsTest
 wire_test() { java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.WireTest "$@"; }
-wire_test "$testroot/request"
-"$testroot/controller" "$testroot/request" "$testroot/reply"
-wire_test "$testroot/request" "$testroot/reply"
-echo 'Java / C input, invalid packets, replay and authenticated replies OK'
+wire_test "$testroot/request" "$testroot/poll"
+"$testroot/controller" "$testroot/request" "$testroot/reply" "$testroot/poll" "$testroot/feedback"
+wire_test "$testroot/request" "$testroot/reply" "$testroot/poll" "$testroot/feedback"
+echo 'Java / C input, invalid packets, replay, acknowledgements and both authenticated motors OK'
 for script in local/audio/{select,server} winbox-pad/build-xinput-check; do bash -n "$script"; done
 python3 -B tests/audio.py
 bash -n local/view/build

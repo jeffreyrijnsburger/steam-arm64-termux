@@ -14,6 +14,22 @@
 #include <sys/stat.h>
 #include <time.h>
 #include "wire.h"
+#include <stdatomic.h>
+
+static uint64_t last_poll;
+static _Atomic uint64_t vibration;
+/* The SDL callback can run on a different thread. No network I/O here. */
+static int SDLCALL rumble(void *unused, Uint16 low, Uint16 high){
+ (void)unused;
+ uint32_t levels=(uint32_t)low|((uint32_t)high<<16);
+ atomic_store(&vibration, levels?((uint64_t)SDL_GetTicks()<<32)|levels:0);
+ return 0;
+}
+static uint32_t motors(Uint32 now){
+ uint64_t v=atomic_load(&vibration);
+ if(!v || (Uint32)(now-(Uint32)(v>>32))>3000u)return 0;
+ return (uint32_t)v;
+}
 static uint64_t last_tick;
 static int sock=-1;
 static SDL_Joystick *js;
@@ -40,13 +56,14 @@ static int start(void){
  struct sockaddr_in addr={.sin_family=AF_INET,.sin_port=htons(44784),.sin_addr.s_addr=htonl(INADDR_LOOPBACK)};
  if(bind(fd,(void*)&addr,sizeof(addr))<0){close(fd);return -1;}
  SDL_VirtualJoystickDesc d={.version=SDL_VIRTUAL_JOYSTICK_DESC_VERSION,
- .name="WinBox Gamepad",.type=SDL_JOYSTICK_TYPE_GAMECONTROLLER,.naxes=6,.nbuttons=15,
+ .Rumble=rumble,.name="WinBox Gamepad",.type=SDL_JOYSTICK_TYPE_GAMECONTROLLER,.naxes=6,.nbuttons=15,
  .vendor_id=0x045e,.product_id=0x028e,.button_mask=0x7fff,.axis_mask=63};
  int index=SDL_JoystickAttachVirtualEx(&d);
  if(index<0||!(js=SDL_JoystickOpen(index))){close(fd);return -1;}
  struct timespec t;
  if(clock_gettime(CLOCK_BOOTTIME,&t)<0){close(fd);return -1;}
  last_tick=(uint64_t)t.tv_sec*1000000000+t.tv_nsec;
+ last_poll=last_tick;
  sock=fd;neutral();
  fprintf(stderr,"WinBox Gamepad SDL ready (%s)\n",SDL_IsGameController(index)?"controller":"joystick");return 0;
 }
@@ -57,6 +74,17 @@ static void pump(void){
  ssize_t len=recvfrom(sock,data,sizeof(data),MSG_DONTWAIT,(void*)&src,&slen);
  Uint32 now=SDL_GetTicks();
  struct timespec t;
+ if(last && ((Sint32)(now-last))>800){
+    neutral();last=0;atomic_store(&vibration,0);
+ }
+ if(len==44 && last && src.sin_addr.s_addr==htonl(INADDR_LOOPBACK) &&
+    clock_gettime(CLOCK_BOOTTIME,&t)==0){
+    unsigned char feedback[48];
+    if(pad_feedback(token,data,44,(uint64_t)t.tv_sec*1000000000+t.tv_nsec,
+                    &last_poll,motors(now),feedback))
+        sendto(sock,feedback,sizeof(feedback),MSG_DONTWAIT,(void*)&src,slen);
+    return;
+ }
  if(len==58 && src.sin_addr.s_addr==htonl(INADDR_LOOPBACK) &&
     clock_gettime(CLOCK_BOOTTIME,&t)==0 &&
     pad_verify(token,data,len,(uint64_t)t.tv_sec*1000000000+t.tv_nsec,&last_tick)){
@@ -67,7 +95,7 @@ static void pump(void){
    unsigned char reply[44];
    if((data[13]&128) && pad_ack(token,data,reply))
       sendto(sock,reply,sizeof(reply),MSG_DONTWAIT,(void*)&src,slen);
- } else if(last && ((Sint32)(now-last))>800){neutral();last=0;}
+ }
 }
 int SDL_Init(Uint32 flags){
  int (*real)(Uint32)=dlsym(RTLD_NEXT,"SDL_Init");

@@ -81,11 +81,12 @@ public final class PadPanel extends Activity {
         super.onResume();
         pad=new Pad(status);
         if(expanded)overlay.attach(pad);
+        pad.focus(hasWindowFocus());
         pad.start();
     }
     @Override public void onWindowFocusChanged(boolean focus){
         super.onWindowFocusChanged(focus);
-        if(!focus&&pad!=null)pad.resetInput();
+        if(pad!=null)pad.focus(focus);
     }
     @Override protected void onPause(){
         if(pad!=null){
