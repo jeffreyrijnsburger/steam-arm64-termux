@@ -1,22 +1,23 @@
 # Build, verify and release
 
-The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. The first public fork release is `v0.2.0`. Its app is WinBox Pad 2.0, version code 2, package `io.github.jeffreyrijnsburger.winboxpad`.
+The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.2.1` ships WinBox Pad 2.0.1, version code 3, package `io.github.jeffreyrijnsburger.winboxpad`.
 
 ## Verify the public Android package
 
-Download `WinBox-Pad-2.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.0). Run the following in a directory containing those files.
+Download `WinBox-Pad-2.0.1.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1). Run the following in a directory containing those files.
 
 ```bash
 sha256sum --check SHA256SUMS
-apksigner verify --verbose --print-certs WinBox-Pad-2.apk
+zipalign -c -v 4 WinBox-Pad-2.0.1.apk
+apksigner verify --verbose --print-certs WinBox-Pad-2.0.1.apk
 ```
 
 | Identity | SHA-256 |
 | --- | --- |
-| APK | `997363cb2b65415f0210b8bb7790f2e0ee9b7e57205ffa5ac38ae487cb341ded` |
+| APK | `7eab959d3e0de6e201dcf4f12a16eb8bd7a7ab3d03d591c87375adf7cea82d3c` |
 | Signing certificate | `752eb35887cb817d032e05e314985a527589af592274dafe76e5fe367a857503` |
 
-Compare the **certificate** digest, not the public key digest. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
+Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.0.1.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
 
 ## Local and CI tests
 

@@ -53,3 +53,27 @@ with tempfile.TemporaryDirectory(dir=os.environ["TMPDIR"]) as td:
     else:
         raise AssertionError("Overwrote existing prefix")
 print("Wine prefix separation OK")
+
+# Exercise the APK release guard without Android tools or a signing identity.
+import zipfile
+
+check_resources = runpy.run_path("winbox-pad/android/check_resources.py")["check_resources"]
+with tempfile.TemporaryDirectory(dir=os.environ["TMPDIR"]) as td:
+    fixture = Path(td)/"test.apk"
+    for compression, padding, valid in (
+        (zipfile.ZIP_STORED, 0, True),
+        (zipfile.ZIP_STORED, 2, False),
+        (zipfile.ZIP_DEFLATED, 0, False),
+    ):
+        with zipfile.ZipFile(fixture, "w") as archive:
+            entry = zipfile.ZipInfo("resources.arsc")
+            # A local header plus this 14-byte name is 44 bytes before extras.
+            entry.extra = b"\xfe\xca" + padding.to_bytes(2, "little") + bytes(padding)
+            archive.writestr(entry, b"example", compress_type=compression)
+        try:
+            offset = check_resources(fixture)
+        except ValueError:
+            assert not valid
+        else:
+            assert valid and offset == 48
+print("Aligned, unaligned and compressed Android resource fixtures OK")
