@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+prefix=/data/data/com.termux/files/usr
+args=(--shared-x11 --no-kill-on-exit --work-dir /root --env "DISPLAY=${DISPLAY:-:1}")
+if [[ -n ${XAUTHORITY:-} && -r $XAUTHORITY ]]; then
+    args+=(--bind "$XAUTHORITY:/mnt/winbox-xauthority" --env XAUTHORITY=/mnt/winbox-xauthority)
+fi
+exec "$prefix/bin/proot-distro" login "${args[@]}" debian -- /root/.local/bin/openttd-winbox "$@"

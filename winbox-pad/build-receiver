@@ -1,0 +1,18 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$(realpath "$0")")"
+mkdir -p build/lib build/tmp
+export TMPDIR="$PWD/build/tmp"
+patcher=${PATCHELF:-patchelf}
+sdl=$(pkg-config --variable=libdir sdl2)/libSDL2-2.0.so.0
+pkg-config --atleast-version=2.24 sdl2
+[[ -f $sdl && -r $sdl ]]
+dir=$(mktemp -d "$TMPDIR/libs.XXXXXXXX")
+cp -L "$sdl" "$dir/sdl-real.so"
+"$patcher" --set-soname sdl-real.so "$dir/sdl-real.so"
+gcc -O2 -Wall -Wextra -Werror -fPIC -shared pad.c -o "$dir/libSDL2-2.0.so.0" \
+    -L"$dir" -Wl,-soname,libSDL2-2.0.so.0 -Wl,-rpath,'$ORIGIN' -Wl,-z,relro,-z,now \
+    -l:sdl-real.so -ldl -lcrypto
+mv "$dir/sdl-real.so" build/lib/
+mv "$dir/libSDL2-2.0.so.0" build/lib/

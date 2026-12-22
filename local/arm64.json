@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "channel": "stable",
+  "platform": "linuxarm64",
+  "build_id": 1797451042,
+  "manifest": {
+    "url": "https://client-update.steamstatic.com/steam_client_linuxarm64",
+    "size": 8173,
+    "sha256": "fe42779e367b956264691115ea1b6fc3a8124ee54e1b4b6083772675c24f470e"
+  },
+  "seed_archive": {
+    "url": "https://client-update.steamstatic.com/bins_linuxarm64_linuxarm64.zip.d309b66b88ab642e4dc97ef66e94100a30738dfe",
+    "size": 123197276,
+    "sha256": "33c888f3262bf61fd152a01bfa26ca9a77d88ecf0b1c1795b8b9b9c5a379cb9b",
+    "member_count": 55,
+    "max_uncompressed_bytes": 536870912
+  },
+  "seed_executable": {
+    "member": "steamrtarm64/steam",
+    "size": 13365680,
+    "sha256": "759a5b5fd277da331e994b9205c0a85247cb9cb72b8117683df44303753227d1",
+    "elf_machine": 183
+  },
+  "supplemental_archives": [
+    {
+      "name": "sdl3_linuxarm64_linuxarm64",
+      "cache_name": "sdl3_linuxarm64_linuxarm64.zip",
+      "url": "https://client-update.steamstatic.com/sdl3_linuxarm64_linuxarm64.zip.2eeb3fa44e424db47ac9723b8e0c7a06aff0ae81",
+      "size": 9331189,
+      "sha256": "f88c8e797fb88516798bc719c3dbbc53e8bd84d58d19d702e88cb305a0b29557",
+      "max_uncompressed_bytes": 67108864,
+      "members": {
+        "steamrtarm64/libSDL3.so.0": {
+          "size": 3350792,
+          "sha256": "b198dcdf6cdee453a54c7a43044d87b6a70712a3dca2ae67bc3c3e53e0b66712"
+        },
+        "steamrtarm64/libSDL3_image.so.0": {
+          "size": 278016,
+          "sha256": "6b4c637a50bb5f2f62e138a4781f0a73717d538452c5fa026f7b190e42232577"
+        },
+        "steamrtarm64/libSDL3_ttf.so.0": {
+          "size": 27297024,
+          "sha256": "a6dc96b8a7deaf4d1feb563390de7f27334610577e5159d4dd17ca1545fbc332"
+        }
+      }
+    }
+  ],
+  "redistribution": false,
+  "source": "Valve public client-update service",
+  "updated_at": "2026-12-22"
+}

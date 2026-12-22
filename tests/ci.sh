@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+mkdir -p winbox-pad/build
+testroot=$(mktemp -d "$PWD/winbox-pad/build/ci.XXXXXXXX")
+export TMPDIR="$testroot" TEST_ROOT="$testroot"
+export JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xmx288m -Djava.io.tmpdir=$testroot"
+for script in local/{bootstrap,build,check,steam-arm64,steam-x11,steamcmd-winbox,test-loopback,openttd-winbox,openttd-winbox-x11,winbox/launch} \
+    winbox-pad/{android/build.sh,build-receiver,run} setup-apt-repository.sh install-minimal-steam.sh run-steam-tgcompat.sh; do
+    bash -n "$script"
+done
+python3 -B tests/check.py
+local/test-loopback
+gcc -Wall -Wextra -Werror -fPIC -shared winbox-pad/pad.c -o "$testroot/receiver.so" -lSDL2 -lcrypto -ldl
+gcc -Wall -Wextra -Werror -O2 tests/controller.c -o "$testroot/controller" -lcrypto
+javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Wire.java tests/WireTest.java
+wire_test() { java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.WireTest "$@"; }
+wire_test "$testroot/request"
+"$testroot/controller" "$testroot/request" "$testroot/reply"
+wire_test "$testroot/request" "$testroot/reply"
+echo 'Java / C input, invalid packets, replay and authenticated replies OK'

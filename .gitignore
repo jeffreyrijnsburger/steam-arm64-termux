@@ -62,3 +62,19 @@ loginusers.vdf
 registry.vdf
 ssfn*
 
+
+# Local controller builds and private device pairing data
+*.apk
+*.idsig
+*.p12
+*.jks
+*.keystore
+*.pass
+*.pem
+*.class
+*.dex
+**/Secret.java
+**/token
+**/token-v2
+/winbox-pad/build/
+/winbox-pad/android/tools/

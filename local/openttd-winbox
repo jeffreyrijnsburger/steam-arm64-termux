@@ -1,0 +1,13 @@
+#!/bin/bash
+set -eu
+s=/root/.local/opt/steam-arm64
+g=$s/testgame/openttd-16.0-windows-win32
+umask 077
+export BOX64_LOG=0
+case "${1:-}" in
+    ""|--opengl) flags=(-v win32-opengl -b 32bpp-simple) ;;
+    --dxvk) flags=() ;;
+    --software) flags=(-v win32 -b 32bpp-simple) ;;
+    *) echo "openttd-winbox [--software|--dxvk|--opengl]" >&2; exit 2 ;;
+esac
+exec nice -n 10 "$s/client/compatibilitytools.d/WinBoxAdreno/launch" waitforexitandrun "$g/openttd.exe" -r 640x480 -s null -m null "${flags[@]}" > "$s/logs/openttd" 2>&1

@@ -1,0 +1,85 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+ulimit -c 0
+s=/root/.local/opt/steam-arm64
+b=$s/client/steamrtarm64
+w=/root/.local/opt/winbox
+[[ "${DISPLAY:-:1}" == :1 ]] || { echo 'Gebruik display :1' >&2; exit 2; }
+# The PRoot login maps the Termux app UID to root by default. Run Steam
+# as the actual UID of this Android app, including its CEF children.
+uid=$(awk '/^Uid:/ {print $2}' /proc/self/status)
+gid=$(awk '/^Gid:/ {print $2}' /proc/self/status)
+[[ $uid =~ ^[0-9]+$ && $gid =~ ^[0-9]+$ && $uid -ge 10000 && $gid -ge 10000 ]]
+if [[ $EUID -eq 0 ]]; then
+    exec /usr/bin/setpriv --reuid="$uid" --regid="$gid" --clear-groups --no-new-privs /bin/bash "$0" "$@"
+fi
+[[ $EUID -eq $uid ]]
+export DISPLAY=:1 TMPDIR="$s/tmp"
+[[ $# == 0 || ( $# == 1 && $1 == --status ) ]] || exit 2
+pid=
+if [[ -f $s/home/.steam/steam.pid ]]; then
+    read -r pid < "$s/home/.steam/steam.pid" || :
+fi
+if [[ $pid =~ ^[0-9]+$ && /proc/$pid/exe -ef $b/steam ]]; then
+    if [[ $# == 0 ]]; then
+        echo 'Steam draait al.'
+        exit 0
+    fi
+    echo "Steam draait met procesnummer $pid."
+    count=0
+    for socket in "$s/run/loopback/"[0-9]*; do
+        [[ -f $socket ]] || continue
+        if "$s/bin/lsof" -P -F upnR -i "TCP@127.0.0.1:${socket##*/}" >/dev/null; then
+            ((count+=1))
+        fi
+    done
+    echo "Bevestigde lokale verbindingen: $count"
+    state=$(awk '/WebUITransportStore: Connection status:/ {last=$NF} END {gsub(/\r/,"",last); print last}' "$s/client/logs/webhelper_js.txt")
+    echo "Steam-interface: ${state:-onbekend}"
+    echo 'Let op, Chromium-isolatie is op dit toestel niet gegarandeerd.'
+    [[ $count -ge 2 && $state == connected ]]
+    exit
+fi
+# PRoot can report a successful unshare without a new namespace.
+# No graphical start unless the kernel exposes both and a child proves
+# that it received different user and PID namespaces.
+blocked() {
+    local msg=$'Steam is uit veiligheid gestopt.\nDe browserisolatie is hier niet aangetoond.\nDe grafische client blijft uit.\nGebruik steamcmd-winbox voor de console.'
+    printf '%s\n' "$msg" >&2
+    if [[ $# == 0 && ${STEAM_DESKTOP_NOTICE:-0} == 1 && -x /usr/bin/xmessage ]]; then
+        /usr/bin/xmessage -center -title 'Steam ARM64' -buttons 'OK:0' "$msg" || :
+    fi
+    exit 78
+}
+userns=$(readlink /proc/self/ns/user) || blocked "$@"
+pidns=$(readlink /proc/self/ns/pid) || blocked "$@"
+if ! timeout 4 unshare --user --map-root-user --pid --fork /bin/bash -ec '
+    u=$(readlink /proc/self/ns/user)
+    p=$(readlink /proc/self/ns/pid)
+    [[ -n $u && -n $p && $u != "$1" && $p != "$2" ]]
+' -- "$userns" "$pidns"; then
+    blocked "$@"
+fi
+# A previous automatic CEF fallback is a hard stop, even on a new kernel.
+if [[ -f $s/client/logs/webhelper.txt ]] &&
+    grep -qi 'Disabling sandbox' "$s/client/logs/webhelper.txt"; then
+    blocked "$@"
+fi
+if [[ $# == 1 ]]; then echo 'Steam draait niet.'; exit 1; fi
+timeout 3 xdpyinfo >/dev/null
+mkdir -p "$s"/{home/.steam,home/.cache,client/logs,client/compatibilitytools.d,run/dumps}
+for prefix in .steam/steam .steam/root Steam; do
+    if [[ ! -e $s/home/$prefix ]]; then ln -s "$s/client" "$s/home/$prefix"; fi
+done
+[[ -x $b/steam && -x $s/bin/lsof && -r $s/lib/paths.so && -r $s/lib/robust.so ]]
+cd "$s/client"
+exec nice -n 8 env -i HOME="$s/home" USER=steam LOGNAME=steam PATH="$s/bin:/usr/bin:/bin:$b/pv-runtime/steam-runtime-steamrt/bin" \
+    LANG=C.UTF-8 DISPLAY=:1 XAUTHORITY="${XAUTHORITY:-$s/home/.Xauthority}" \
+    TMPDIR="$s/tmp" TEMP="$s/tmp" TMP="$s/tmp" STEAM_TMP="$s/tmp" \
+    XDG_RUNTIME_DIR="$s/run" XDG_CACHE_HOME="$s/home/.cache" \
+    PULSE_SERVER="${PULSE_SERVER:-127.0.0.1}" DBUS_SESSION_BUS_ADDRESS="unix:path=$s/run/no-bus" \
+    BREAKPAD_DUMP_LOCATION="$s/run/dumps" STEAM_RUNTIME=0 \
+    VK_DRIVER_FILES="$w/compat.json" MESA_VK_WSI_DEBUG=sw LP_NUM_THREADS=2 \
+    TGCOMPAT_ROBUST_LIST=1 LD_PRELOAD="$s/lib/robust.so:$s/lib/paths.so:libXrandr.so.2" LD_LIBRARY_PATH="$s/lib:$b:$b/libs:$s/extra/usr/lib/aarch64-linux-gnu" \
+    "$b/steam" -cef-disable-gpu -no-child-update-ui >>"$s/logs/launch" 2>&1

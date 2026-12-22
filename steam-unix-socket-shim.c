@@ -29,7 +29,7 @@ static int is_update_ui_child(void)
 }
 
 static int rewrite_address(const struct sockaddr *address, socklen_t length,
-        struct sockaddr_un *mapped, socklen_t *mapped_length)
+        struct sockaddr_un *mapped, socklen_t *mapped_length, int is_connect)
 {
     static const char x11_prefix[] = "/tmp/.X11-unix/";
     const struct sockaddr_un *unix_address;
@@ -41,6 +41,7 @@ static int rewrite_address(const struct sockaddr *address, socklen_t length,
     if (address == NULL || address->sa_family != AF_UNIX ||
             length <= offsetof(struct sockaddr_un, sun_path))
         return 0;
+    if (length > sizeof(*unix_address)) { errno = EINVAL; return -1; }
     unix_address = (const struct sockaddr_un *)address;
     if (unix_address->sun_path[0] == '\0') {
         address_path_length = (size_t)length -
@@ -62,15 +63,16 @@ static int rewrite_address(const struct sockaddr *address, socklen_t length,
         }
         return 0;
     }
-    if ((strcmp(unix_address->sun_path, "/tmp") != 0 &&
-             strncmp(unix_address->sun_path, "/tmp/", 5) != 0))
-        return 0;
-    if (strncmp(unix_address->sun_path, x11_prefix,
-            sizeof(x11_prefix) - 1) == 0 && is_update_ui_child()) {
-        errno = ECONNREFUSED;
+    if (!memchr(unix_address->sun_path, 0,
+            length - offsetof(struct sockaddr_un, sun_path))) {
+        errno = EINVAL;
         return -1;
     }
-
+    if (is_connect && strcmp(unix_address->sun_path, "/tmp/.X11-unix/X1") == 0)
+        return 0;
+    if (strcmp(unix_address->sun_path, "/tmp") != 0 &&
+            strncmp(unix_address->sun_path, "/tmp/", 5) != 0)
+        return 0;
     tmp_root = getenv("STEAM_TMP");
     if (tmp_root == NULL || tmp_root[0] != '/')
         return 0;
@@ -90,22 +92,35 @@ static int rewrite_address(const struct sockaddr *address, socklen_t length,
     return 1;
 }
 
-#define DEFINE_SOCKET_CALL(name)                                             \
-    int name(int fd, const struct sockaddr *address, socklen_t length)       \
-    {                                                                        \
-        static int (*next)(int, const struct sockaddr *, socklen_t);          \
-        struct sockaddr_un mapped;                                           \
-        socklen_t mapped_length;                                             \
-        int result;                                                          \
-        if (next == NULL)                                                    \
-            next = dlsym(RTLD_NEXT, #name);                                  \
-        result = rewrite_address(address, length, &mapped, &mapped_length);   \
-        if (result < 0)                                                      \
-            return -1;                                                       \
-        if (result > 0)                                                      \
-            return next(fd, (const struct sockaddr *)&mapped, mapped_length);\
-        return next(fd, address, length);                                    \
-    }
+void remember_connection(int fd, const struct sockaddr *address, socklen_t length);
 
-DEFINE_SOCKET_CALL(connect)
-DEFINE_SOCKET_CALL(bind)
+static int dispatch(int fd, const struct sockaddr *address, socklen_t length,
+        int is_connect, int (*next)(int, const struct sockaddr *, socklen_t))
+{
+    struct sockaddr_un mapped;
+    socklen_t mapped_length;
+    int result = rewrite_address(address, length, &mapped, &mapped_length, is_connect);
+    if (result < 0) return -1;
+    if (result > 0) return next(fd, (const struct sockaddr *)&mapped, mapped_length);
+    result = next(fd, address, length);
+    if (is_connect && (result == 0 || errno == EINPROGRESS)) {
+        int saved = errno;
+        remember_connection(fd, address, length);
+        errno = saved;
+    }
+    return result;
+}
+
+int connect(int fd, const struct sockaddr *address, socklen_t length)
+{
+    static int (*next)(int, const struct sockaddr *, socklen_t);
+    if (!next) next = dlsym(RTLD_NEXT, "connect");
+    return dispatch(fd, address, length, 1, next);
+}
+
+int bind(int fd, const struct sockaddr *address, socklen_t length)
+{
+    static int (*next)(int, const struct sockaddr *, socklen_t);
+    if (!next) next = dlsym(RTLD_NEXT, "bind");
+    return dispatch(fd, address, length, 0, next);
+}

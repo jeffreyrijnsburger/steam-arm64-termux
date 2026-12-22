@@ -1,0 +1,27 @@
+#!/bin/bash
+set -eo pipefail
+umask 077
+ulimit -c 0
+pad=$(dirname "$(realpath "$0")")
+root=/root/.local/opt/winbox
+[[ -s $root/env.sh && -x $root/bin/box64 && -x $root/wine/bin/wine ]] || {
+    echo 'Requires the WinBox runtime. See winbox-pad/README.md.' >&2; exit 1; }
+[[ -r $pad/build/lib/libSDL2-2.0.so.0 ]] || { echo 'Run build-receiver first.' >&2; exit 1; }
+export WINBOX_PAD_KEY="${WINBOX_PAD_KEY:-$HOME/.config/winbox-pad-2/token-v2}"
+[[ -f $WINBOX_PAD_KEY && ! -L $WINBOX_PAD_KEY && $(stat -c '%s %a' "$WINBOX_PAD_KEY") == '16 600' ]] || {
+    echo 'Create a private key with pair.py first.' >&2; exit 1; }
+export WINBOX_CONTROLLER=1
+source "$root/env.sh"
+export LD_LIBRARY_PATH="$pad/build/lib:${LD_LIBRARY_PATH:-}"
+export DXVK_LOG_LEVEL=warn BOX64_LOG=0
+case "${1:-}" in
+    --test) set -- control joy.cpl ;;
+    *.[eE][xX][eE])
+        exe=$(realpath -e -- "$1")
+        [[ -f $exe ]]
+        shift
+        cd "$(dirname "$exe")"
+        set -- "$exe" "$@";;
+    *) echo 'Usage: winbox-pad/run --test | game.exe [args...]' >&2; exit 2 ;;
+esac
+exec "$root/bin/box64" "$root/wine/bin/wine" "$@"

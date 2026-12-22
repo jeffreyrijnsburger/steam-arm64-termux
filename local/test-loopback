@@ -1,0 +1,14 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+s=${TEST_ROOT:-/root/.local/opt/steam-arm64}
+mkdir -p "$s"/{build,tmp}
+export TMPDIR="$s/tmp"
+testroot=$(mktemp -d "$s/build/loopback.XXXXXX")
+mkdir -p "$testroot/run/loopback" "$testroot/client/steamrtarm64"
+gcc -Wall -O1 -fPIC -shared "-DROOT=\"$testroot\"" steam-unix-socket-shim.c local/loopback.c -ldl -o "$testroot/connect.so"
+gcc -Wall -O1 -DLOOKUP "-DROOT=\"$testroot\"" local/loopback.c -o "$testroot/lookup"
+gcc -Wall -O1 "-DROOT=\"$testroot\"" local/test-loopback.c -o "$testroot/client/steamrtarm64/steam"
+cp "$testroot/client/steamrtarm64/steam" "$testroot/client/steamrtarm64/steamwebhelper"
+LD_PRELOAD="$testroot/connect.so" STEAM_TMP="$s/tmp" "$testroot/client/steamrtarm64/steam"
