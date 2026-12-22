@@ -2,13 +2,14 @@
 
 | Symptom | First check | Next step |
 | --- | --- | --- |
-| Android says “App not installed” | Use WinBox-Pad-2.0.2.apk from v0.2.2. The old 2.0 release failed resource alignment checks. | Verify the [digest, signature and alignment](RELEASE.md). Keep device protections enabled. If installation fails, record the exact message and Android version. |
+| Android says “App not installed” | Use WinBox-Pad-2.1.0.apk from v0.3.0. The old 2.0 release failed resource alignment checks. | Verify the [digest, signature and alignment](RELEASE.md). Keep device protections enabled. If installation fails, record the exact message and Android version. |
 | “Unexpected Transport Error” | Run `steam-arm64 --status`. When running, the reference client showed two confirmed local sockets and `connected`. | Check `local/test-loopback` and the private helper in `/root/.local/opt/steam-arm64/bin/lsof`. Never install a fake system-wide lsof or replace every response with a fixed port. |
 | The command stops with exit 78 | Read the terminal message. Missing user or PID namespaces or a previous sandbox fallback are blockers. | Keep the GUI closed. Use the independent game path or SteamCMD for public metadata. More browser launch flags will not provide missing kernel isolation. |
 | SteamCMD prints “No subscription” | Check whether the session is anonymous. | Respect the title's entitlement rules. For free projects, check their official standalone download. |
 | Missing `GLIBC_2.38` | Check which executable is loading which Vulkan library. | Keep the newer loader and its matching libraries together in WinBox. Do not replace Debian's glibc. |
 | Broken letters in OpenTTD | Check the selected video driver and blitter. | On the reference build use `openttd-winbox --opengl` or `--software` at the next normal launch. Avoid a second concurrent session. |
 | A window is wider than the phone | The Steam sign-in window requested 700 by 440 pixels. | Rotate the device or use a wider view without restarting the current desktop. |
+| Touch goes to the panel | Tap **OSD uit** to hide the buttons. | Use **Stop** to close the panel. Reopen **WinBox Pad 2** from Quick Settings. |
 | No controller response | Check the version, pairing key, focus and receiver. | Use the [pairing checklist](../winbox-pad/README.md). A running Wine session may still have the previous controller driver or key. |
 | A session exits with status 143 | The process received a termination signal. This alone does not identify who sent it. | Check available memory, application logs and process state. Do not attribute it to a GPU fault without evidence. |
 

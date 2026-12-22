@@ -37,7 +37,7 @@ public class Setup extends Activity{
             code.setText("");
             pad=new Pad(status);pad.start();
         });
-        text(l,"1. Verbind één controller via Bluetooth of USB. Beweeg de sticks om ze hier te testen.",16);
+        text(l,"1. Gebruik het aanraakscherm of verbind een controller via Bluetooth of USB.",16);
         text(l,"2. Voeg WinBox Pad toe aan Snelle instellingen. Lukt het niet met de knop? Veeg tweemaal omlaag, kies Bewerken en sleep de knop naar boven.",16);
         if(Build.VERSION.SDK_INT>=33){
             Button add=new Button(this);add.setText("Knop toevoegen");l.addView(add);
@@ -52,7 +52,7 @@ public class Setup extends Activity{
             });
         }
         text(l,"3. Start je game in Debian met de WinBox Pad 2-ontvanger. Tik daarna op de knop WinBox Pad 2 boven de game.",16);
-        text(l,"Het kleine venster rechtsboven ontvangt de invoer. Tik erop om te stoppen. Je kunt deze app ook in gesplitst scherm naast Termux:X11 gebruiken. Houd dan de focus op WinBox Pad.",16);
+        text(l,"Tik op OSD voor aanraakknoppen en live invoer. OSD uit verbergt ze en laat je controller verbonden. Tik op Stop om de invoer te beëindigen.",16);
         text(l,"Alleen gamepadinvoer gaat via dit toestel naar WinBox. Er is geen externe server.",14);
     }
     @Override protected void onResume(){super.onResume();pad=new Pad(status);pad.start();}

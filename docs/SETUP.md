@@ -7,7 +7,7 @@ These scripts target an existing Debian 12 ARM64 environment in Termux:X11. The 
 ```bash
 git clone https://github.com/jeffreyrijnsburger/steam-arm64-termux.git
 cd steam-arm64-termux
-git switch --detach v0.2.2
+git switch --detach v0.3.0
 ```
 
 Keep the checkout inside private Linux storage. The Android shared Downloads folder cannot preserve all required Linux modes and symbolic links. Use a new checkout if the destination already exists. The following commands assume the repository root as the working directory.

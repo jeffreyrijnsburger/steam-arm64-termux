@@ -35,6 +35,8 @@ The optional [AAudio route](AUDIO.md) selects one of two cookie-authenticated lo
 
 In 2.0.1 a Quick Settings service owned the input dialog. Destroying that service dismissed the dialog and stopped the sender. A user observed a stop after about a minute. Android lifecycle logs were unavailable, so the cause on that device is unconfirmed. In 2.0.2 the service [launches an activity](https://developer.android.com/develop/ui/views/quicksettings-tiles#handle-taps) using an explicit intent and, on Android 14+, an immutable PendingIntent. Only this app can directly launch the panel. The panel is separate from the setup task. It sends while resumed, clears input on pause and has no background capture service. The sender retries I/O failures after about one second while active. Other errors still stop it. A check mark reports fresh authenticated replies.
 
+Version 2.1.0 draws the controls inside the same foreground activity. Each pointer owns one control. Touch and physical buttons combine into the existing mask. Touch triggers use the two trigger axes, leaving the acknowledgement bit free. Each stick returns to its current hardware position on touch release. Hiding the controls clears touch input. Focus loss and pause clear both sources. A Bluetooth or USB pad is optional.
+
 The Android app sends to `127.0.0.1:44784`. The Linux receiver binds only to that address. All integers use little-endian byte order. Each installation shares a randomly generated 16-byte key through manual pairing. The key stays off the wire.
 
 | Offset | Length | Controller snapshot |
