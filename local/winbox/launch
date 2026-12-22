@@ -22,6 +22,7 @@ if [[ -f $WINBOX_PAD_KEY && ! -L $WINBOX_PAD_KEY && -f $pad/build/lib/libSDL2-2.
     export WINBOX_CONTROLLER=1
 fi
 source "$w/env.sh"
+if [[ ${WINBOX_AAUDIO:-0} == 1 ]]; then source "$(dirname "$(realpath "$0")")/../audio/select"; fi
 if [[ ${WINBOX_CONTROLLER:-0} == 1 ]]; then
     export LD_LIBRARY_PATH="$pad/build/lib:${LD_LIBRARY_PATH:-}"
 fi

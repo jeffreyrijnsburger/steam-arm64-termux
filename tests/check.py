@@ -77,3 +77,16 @@ with tempfile.TemporaryDirectory(dir=os.environ["TMPDIR"]) as td:
         else:
             assert valid and offset == 48
 print("Aligned, unaligned and compressed Android resource fixtures OK")
+
+# A Quick Settings binding can end while the user is still playing.
+panel = manifest.find("application/activity[@"+ns+"name='.PadPanel']")
+assert panel is not None
+assert panel.get(ns+"exported") == "false" and panel.get(ns+"taskAffinity") == ""
+assert panel.get(ns+"excludeFromRecents") == "true"
+tile = Path("winbox-pad/android/src/PadTile.java").read_text()
+assert "PadPanel.class" in tile and "PendingIntent.FLAG_IMMUTABLE" in tile
+assert "showDialog(" not in tile and "new Pad(" not in tile
+activity = Path("winbox-pad/android/src/PadPanel.java").read_text()
+assert "onPause()" in activity and "pad.stop()" in activity
+assert "onResume()" in activity and "pad.start()" in activity
+print("Controller panel lifetime and visibility checks OK")

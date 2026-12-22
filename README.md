@@ -4,9 +4,13 @@
 
 This community fork explores two ways to play Windows games on an ARM64 Android device. The first runs a trusted Windows executable through Box64, Wine and the Adreno GPU. The second connects Valve's Linux ARM64 Steam client to the same runtime. WinBox Pad 2 turns one Android gamepad into a virtual controller for Wine.
 
-**Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. No account login, Steam library launch or Proton game has been verified. This is an experimental integration for an existing setup. It is independent of Valve.
+**Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. A separate Windows Steam client hosted by Madeira Dock reached the [Devil May Cry 4 SE menu](docs/DMC4SE.md). The new fullscreen viewer supports existing installations. Proton remains untested. This is an experimental integration for an existing setup. It is independent of Valve.
 
-**Android installation** — Choose `WinBox-Pad-2.0.1.apk`. Version 2.0 had a misaligned resource table. The receiver and pairing format are unchanged. Keep device security enabled.
+**Android installation** — Choose `WinBox-Pad-2.0.2.apk`. Version 2.0 had a misaligned resource table. The receiver and pairing format are unchanged. Keep device security enabled.
+
+**Pre-release 2.0.2** opens a small controller window independent of the Quick Settings service. It retries local I/O failures. See the [build and test instructions](winbox-pad/README.md) before updating.
+
+[Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
 
 ## What changes in this fork?
 
@@ -25,7 +29,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use a USB or Bluetooth controller | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1) **and** build its Linux receiver. |
+| Use a USB or Bluetooth controller | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.2) **and** build its Linux receiver. |
 | Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
@@ -34,7 +38,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 ## What has been tested?
 
 - **Graphics** — 32-bit and 64-bit Windows Direct3D 11 probes and a windowed test selected the Adreno 830. The standalone 32-bit Windows version of OpenTTD 16.0 displayed a readable menu using OpenGL. Early runs terminated unexpectedly. This is a startup test, not a long gameplay benchmark.
-- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. USB, Bluetooth, Quick Settings and the APK still need physical-device testing. One controller is supported. There is no rumble support.
+- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. There is no rumble support.
 - **Steam** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.
 - **Security** — The reference device lacks the Linux user and PID namespaces used by the browser sandbox. PRoot and Wine share the Android app's permissions. Do not treat either as a security boundary.
 
