@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 (pre-release)
+
+- Launch the private controller panel from WinBox Pad 2.3.0 with **Controller starten**, including when Quick Settings is unavailable.
+- Keep saved pairing visible as a status. Offer explicit paste and an optional replacement form. Accept grouped hexadecimal input.
+- Test pairing input validation and the direct panel entry. No new permissions or receiver changes.
+
 ## v0.4.0 (pre-release)
 
 - Add opt-in controller vibration and a short local motor test in WinBox Pad 2.2.0. Android VIBRATE is the only additional permission.

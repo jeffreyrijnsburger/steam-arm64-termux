@@ -6,11 +6,11 @@ This community fork explores two ways to play Windows games on an ARM64 Android 
 
 **Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. A separate Windows Steam client hosted by Madeira Dock reached the [Devil May Cry 4 SE menu](docs/DMC4SE.md). The new fullscreen viewer supports existing installations. Proton remains untested. This is an experimental integration for an existing setup. It is independent of Valve.
 
-**Android installation** — Choose `WinBox-Pad-2.2.0.apk`. Version 2.0 had a misaligned resource table. Pairing is unchanged. Earlier receivers still handle the controls. Keep device security enabled.
+**Android installation** — Choose `WinBox-Pad-2.3.0.apk`. Version 2.0 had a misaligned resource table. Pairing is unchanged. Earlier receivers still handle the controls. Keep device security enabled.
 
-**WinBox Pad 2.2.0** adds optional physical controller vibration. Update the APK and rebuild the receiver. Enable **Controllertrilling** in the app and use **Trilling testen** to check the controller. Android must expose a motor on the connected gamepad. The phone itself stays silent.
+**WinBox Pad 2.3.0** opens the gamepad panel from the Android app. On DeX, launch **WinBox Pad 2** and choose **Controller starten**. Your saved pairing remains available between sessions. Update the APK and rebuild the receiver. Enable **Controllertrilling** in the app and use **Trilling testen** to check the controller. Android must expose a motor on the connected gamepad. The phone itself stays silent.
 
-The on-screen controls also work without a physical controller. Open WinBox Pad 2 from Android Quick Settings. Tap **OSD** to play with touch or see your physical inputs. **OSD uit** hides the controls while the physical pad stays connected. [Controls and limitations](winbox-pad/README.md#english).
+The on-screen controls also work without a physical controller. The Quick Settings button is optional. Tap **OSD** to play with touch or see your physical inputs. **OSD uit** hides the controls while the physical pad stays connected. [Controls and limitations](winbox-pad/README.md#english).
 
 [Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
 
@@ -31,7 +31,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.4.0) **and** build its Linux receiver. |
+| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.5.0) **and** build its Linux receiver. |
 | Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
@@ -40,7 +40,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 ## What has been tested?
 
 - **Graphics** — 32-bit and 64-bit Windows Direct3D 11 probes and a windowed test selected the Adreno 830. The standalone 32-bit Windows version of OpenTTD 16.0 displayed a readable menu using OpenGL. Early runs terminated unexpectedly. This is a startup test, not a long gameplay benchmark.
-- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. There is no rumble support.
+- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. Physical motor feedback still needs a device test.
 - **Steam** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.
 - **Security** — The reference device lacks the Linux user and PID namespaces used by the browser sandbox. PRoot and Wine share the Android app's permissions. Do not treat either as a security boundary.
 

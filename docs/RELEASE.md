@@ -1,25 +1,25 @@
 # Build, verify and release
 
-The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.4.0` ships WinBox Pad 2.2.0, version code 6, package `io.github.jeffreyrijnsburger.winboxpad`.
+The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.5.0` ships WinBox Pad 2.3.0, version code 7, package `io.github.jeffreyrijnsburger.winboxpad`.
 
-The certificate matches 2.1.0. The resource table starts at byte 1756. The app ID and pairing format are unchanged. The new VIBRATE permission supports physical controller feedback. Game vibration is off by default. In separate Wine tests, 32-bit and 64-bit XInput programs produced two distinct motor values and a stop command at a simulated receiver peer. The Android motor output still requires a physical test. See the [test steps](../winbox-pad/README.md#controller-vibration).
+The certificate matches 2.2.0. The resource table starts at byte 1760. The app ID and pairing format are unchanged. Permissions are unchanged from 2.2.0. Open the app and choose **Controller starten** to test panel launch on DeX. Hardware and DeX testing for 2.3.0 remains open. Game vibration is off by default. In separate Wine tests, 32-bit and 64-bit XInput programs produced two distinct motor values and a stop command at a simulated receiver peer. The Android motor output still requires a physical test. See the [test steps](../winbox-pad/README.md#controller-vibration).
 
 ## Verify the public Android package
 
-Download `WinBox-Pad-2.2.0.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.4.0). Run the following in a directory containing those files.
+Download `WinBox-Pad-2.3.0.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.5.0). Run the following in a directory containing those files.
 
 ```bash
 sha256sum --check SHA256SUMS
-zipalign -c -v 4 WinBox-Pad-2.2.0.apk
-apksigner verify --verbose --print-certs WinBox-Pad-2.2.0.apk
+zipalign -c -v 4 WinBox-Pad-2.3.0.apk
+apksigner verify --verbose --print-certs WinBox-Pad-2.3.0.apk
 ```
 
 | Identity | SHA-256 |
 | --- | --- |
-| APK | `8a43e13ce7dc3fc62ce5d835c2c355ea7df98cd5f0369c943085649857d3e648` |
+| APK | `c39c7a39313013b88a604e19f45b36eae221d2be902c34d4a3f71d4adbfa8e43` |
 | Signing certificate | `752eb35887cb817d032e05e314985a527589af592274dafe76e5fe367a857503` |
 
-Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.2.0.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
+Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.3.0.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
 
 ## Local and CI tests
 

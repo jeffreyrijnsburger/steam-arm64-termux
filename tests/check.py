@@ -98,3 +98,11 @@ sender=Path("winbox-pad/android/src/Pad.java").read_text()
 assert 'getBoolean("rumble",false)' in sender and 'feedbackDevice=-1;rumble.stop()' in sender
 assert 'wire.validRumble(' in sender
 print("Controller-only rumble and opt-in checks OK")
+
+setup=Path("winbox-pad/android/src/Setup.java").read_text()
+assert 'new Intent(this,PadPanel.class)' in setup and 'Controller starten' in setup
+assert 'Pairing.normalize(code.getText())' in setup and 'code.setSaveEnabled(false)' in setup
+assert 'FLAG_SECURE' in setup and 'IMPORTANT_FOR_AUTOFILL_NO' in setup
+assert 'getPrimaryClip' not in setup and 'android.R.id.pasteAsPlainText' in setup
+assert 'form.setVisibility(saved?View.GONE:View.VISIBLE)' in setup
+print("Direct controller launch, stored pairing and explicit paste checks OK")
