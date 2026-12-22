@@ -6,7 +6,7 @@ mkdir -p winbox-pad/build
 testroot=$(mktemp -d "$PWD/winbox-pad/build/ci.XXXXXXXX")
 export TMPDIR="$testroot" TEST_ROOT="$testroot"
 export JAVA_TOOL_OPTIONS="-XX:ActiveProcessorCount=2 -XX:+UseSerialGC -Xmx288m -Djava.io.tmpdir=$testroot"
-for script in local/{bootstrap,build,check,steam-arm64,steam-x11,steamcmd-winbox,test-loopback,openttd-winbox,openttd-winbox-x11,winbox/launch} \
+for script in local/{bootstrap,build,check,steam-arm64,steam-x11,steamcmd-bootstrap,steamcmd-winbox,test-loopback,openttd-winbox,openttd-winbox-x11,winbox/launch} \
     winbox-pad/{android/build.sh,build-receiver,run} setup-apt-repository.sh install-minimal-steam.sh run-steam-tgcompat.sh; do
     bash -n "$script"
 done

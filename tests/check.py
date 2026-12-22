@@ -32,3 +32,24 @@ files=subprocess.check_output(["git","ls-files","--","winbox-pad","local","tests
 for name in files:
     assert not name.endswith((".apk",".jks",".p12",".pass",".key",".pem",".exe",".so",".dll","/token","/token-v2","Secret.java")),name
 print("Archive, launch, manifest and repository checks OK")
+import os
+import tempfile
+prepare=runpy.run_path("local/prepare-prefix.py")["prepare"]
+with tempfile.TemporaryDirectory(dir=os.environ["TMPDIR"]) as td:
+    source=Path(td)/"source"
+    (source/"drive_c/windows").mkdir(parents=True)
+    (source/"drive_c/users").mkdir()
+    (source/"system.reg").touch()
+    (source/"drive_c/users/external").symlink_to("/")
+    root=Path(td)/"output"
+    cli=prepare(source,root,"cli")
+    assert not (cli/"drive_c/users/external").is_symlink()
+    assert [p.name for p in (cli/"dosdevices").iterdir()]==["c:"]
+    assert (prepare(source,root,"games")/"dosdevices/z:").is_symlink()
+    try:
+        prepare(source,root,"cli")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Overwrote existing prefix")
+print("Wine prefix separation OK")
