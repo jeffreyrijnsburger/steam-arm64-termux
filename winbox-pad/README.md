@@ -72,3 +72,20 @@ The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a 
 ## Limits
 
 Only gamepad events handled by the activity or Quick Settings panel are forwarded. The app uses the Android INTERNET permission for a loopback UDP socket. The protocol authenticates messages and does not encrypt button data. Android focus behavior varies by manufacturer. The release was tested with simulated controller packets and Wine probes. Physical Bluetooth, USB and Quick Settings testing remains open.
+
+## 32-bit Xbox input check
+
+With Clang, llvm-dlltool and lld-link on PATH, build a small Windows console program from source. Run it from a separate terminal after pairing. Open **WinBox Pad 2** in Quick Settings so the terminal does not receive stick events. The probe samples controller 0 for 150 seconds. It prints the XInput result, button mask, left and right triggers, then the X/Y axes of both sticks. A zero result means XInput read the controller. Check that the values change after two minutes. No automatic log file is written.
+
+```bash
+winbox-pad/build-xinput-check
+winbox-pad/run "$PWD/winbox-pad/build/padcheck.exe"
+```
+
+| Xbox | A | B | X | Y | Start |
+| --- | --- | --- | --- | --- | --- |
+| Decimal mask | 4096 | 8192 | 16384 | 32768 | 16 |
+
+### Xbox-knoppen testen
+
+Voer bovenstaande opdrachten na het koppelen uit in een aparte terminal. De bouwstap gebruikt Clang, llvm-dlltool en lld-link. Open de knop **WinBox Pad 2** naast wifi, zodat de stick de terminal niet bedient. De test duurt 150 seconden. De eerste kolom is nul bij een geslaagde uitlezing. De tweede toont de knoppen als getal. Daarna volgen beide triggers en de vier stickassen. Probeer A en B ook na twee minuten en kijk of de waarde verandert. De test slaat geen invoer op.

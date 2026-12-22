@@ -20,6 +20,8 @@ wire_test "$testroot/request"
 "$testroot/controller" "$testroot/request" "$testroot/reply"
 wire_test "$testroot/request" "$testroot/reply"
 echo 'Java / C input, invalid packets, replay and authenticated replies OK'
+for script in local/audio/{select,server} winbox-pad/build-xinput-check; do bash -n "$script"; done
+python3 -B tests/audio.py
 bash -n local/view/build
 gcc -std=gnu11 -Wall -Wextra -Werror tests/view-fit.c -o "$testroot/fit"
 "$testroot/fit"

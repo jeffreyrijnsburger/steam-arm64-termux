@@ -1,0 +1,20 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -eu
+umask 077
+prefix=/data/data/com.termux/files/usr
+base=$(dirname "$0")
+case "$base" in
+    /data/data/com.termux/files/home/.local/state/winbox-aaudio/output) ;;
+    /data/data/com.termux/files/home/.local/state/winbox-aaudio/spare) ;;
+    *) exit 2 ;;
+esac
+exec 8>"$base/audio.lock"
+"$prefix/bin/flock" -n 8 || exit 0
+if env PULSE_CLIENTCONFIG="$base/client.conf" PULSE_COOKIE=/data/data/com.termux/files/home/.config/pulse/cookie "$prefix/bin/timeout" 2 "$prefix/bin/pactl" -s "unix:$base/pulse/native" info >/dev/null 2>&1; then
+    exit 0
+fi
+exec env -u PULSE_SERVER -u PULSE_COOKIE -u PULSE_CLIENTCONFIG \
+    PULSE_RUNTIME_PATH="$base/pulse" PULSE_STATE_PATH="$base/state" \
+    DBUS_SESSION_BUS_ADDRESS="unix:path=$base/pulse/no-session-bus" \
+    "$prefix/bin/pulseaudio" --daemonize=no --exit-idle-time=240 --disable-shm=1 \
+    --log-target="file:$base/pulse.log" -n -F "$base/server.pa"

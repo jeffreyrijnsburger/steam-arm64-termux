@@ -2,6 +2,7 @@
 
 ## v0.2.2 (unreleased)
 
+- Add optional AAudio selection with a second private endpoint and a 150-second XInput check for Android controllers.
 - Present the DMC4SE game surface in a separate fullscreen viewer with touch menu controls and a preserved aspect ratio. Document the reference Steam installation and physical XInput observations.
 - Open a dedicated controller activity from Quick Settings in WinBox Pad 2.0.2. Retry local I/O errors while active. Keep pairing, the receiver and Android permissions unchanged.
 - Verify panel registration and viewer selection in CI. The Android panel still needs an extended on-device controller test.

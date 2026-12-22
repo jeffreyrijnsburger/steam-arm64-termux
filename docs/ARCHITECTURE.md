@@ -5,6 +5,7 @@
 ```text
 Local Windows EXE → Box64 + x86-64 Wine/WoW64 → DXVK or Zink → Turnip → Adreno
 Steam ARM64 → SteamWebHelper → two localhost connections → Steam client and UI
+Wine → private PulseAudio Unix socket → Termux AAudio sink → Android media output
 Android gamepad → WinBox Pad 2 → loopback UDP → virtual SDL2 controller → Wine XInput
 ```
 
@@ -27,6 +28,8 @@ The helper is a compatibility check for cooperating processes. A process with th
 - The robust-list shim supplies the pthread-compatible list expected by Steam when the kernel call is unavailable. The synthetic list does not give the process full kernel robust-futex semantics.
 - The GPU query uses the WinBox dynamic loader because the Vulkan driver requires a newer glibc than Debian 12 supplies. This keeps the loader change local to `steamsysinfo`. That query reported Turnip and the Adreno 830. Other Steam graphics probes reported missing ARM32 components or initialization errors. The game tests are independent.
 - [The launcher](../local/steam-arm64) runs under the actual nonzero app UID, sets no-new-privileges, and requires evidence that a child obtained new user and PID namespaces. A recorded automatic browser fallback blocks startup. The reference phone failed the namespace check. The login window predates this final guard.
+
+The optional [AAudio route](AUDIO.md) selects one of two cookie-authenticated local endpoints before launching Wine. It uses a separate native Termux process to reach Android audio.
 
 ## Controller protocol
 

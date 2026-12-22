@@ -1,0 +1,18 @@
+#!/bin/bash
+# Cross-compile the 32-bit console probe without a Windows SDK or C runtime.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+mkdir -p build
+out=$(mktemp -d "$PWD/build/xinput.XXXXXXXX")
+export TMPDIR="$out"
+printf 'LIBRARY KERNEL32.dll\nEXPORTS\nExitProcess@4\nSleep@4\nGetStdHandle@4\nWriteFile@20\n' >"$out/kernel.def"
+printf 'LIBRARY xinput1_3.dll\nEXPORTS\nXInputGetState@8\n' >"$out/pad.def"
+for lib in kernel pad; do
+    llvm-dlltool -m i386 -k -d "$out/$lib.def" -l "$out/$lib.lib"
+done
+clang --target=i686-pc-windows-msvc -O1 -ffreestanding -fno-stack-protector \
+    -Wall -Wextra -Werror -c xinput-check.c -o "$out/check.obj"
+lld-link /entry:entry /subsystem:console /nodefaultlib /timestamp:0 \
+    "/out:$out/padcheck.exe" "$out/check.obj" "$out/kernel.lib" "$out/pad.lib"
+install -m700 "$out/padcheck.exe" build/padcheck.exe

@@ -10,6 +10,8 @@ This community fork explores two ways to play Windows games on an ARM64 Android 
 
 **Development build 2.0.2** opens a small controller window independent of the Quick Settings service. It retries local I/O failures. See the [build and test instructions](winbox-pad/README.md) before updating. The public link below still points to 2.0.1.
 
+[Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
+
 ## What changes in this fork?
 
 | Problem | Original port | What this fork does and why |

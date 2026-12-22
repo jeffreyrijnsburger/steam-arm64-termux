@@ -10,6 +10,8 @@ Deze onafhankelijke fork onderzoekt hoe je Windows-games op een ARM64-telefoon s
 
 **Testversie 2.0.2** opent een eigen klein venster voor de controller en probeert na een verbindingsfout opnieuw contact te maken. Zie de [uitleg en teststappen](winbox-pad/README.md#nederlands). De openbare download hieronder bevat nog 2.0.1.
 
+[Geluid via Android](docs/AUDIO.md#nederlands) · [Xbox-knoppen 150 seconden testen](winbox-pad/README.md#xbox-knoppen-testen)
+
 ## Wat is er anders en wat heb ik eraan?
 
 | Onderdeel | Wat verandert er? | Wat merk je daarvan? |
