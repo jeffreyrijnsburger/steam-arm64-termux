@@ -43,6 +43,8 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 ## What has been tested?
 
+- **Elite Dangerous** — The [Android Wi-Fi guide](docs/ELITE.md) covers the private route fix that made Solo Play and Open Play available on the reference device. Flight performance remains untested.
+
 - **Graphics** — 32-bit and 64-bit Windows Direct3D 11 probes and a windowed test selected the Adreno 830. The standalone 32-bit Windows version of OpenTTD 16.0 displayed a readable menu using OpenGL. Early runs terminated unexpectedly. This is a startup test, not a long gameplay benchmark.
 - **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. Physical motor feedback still needs a device test.
 - **Steam** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.

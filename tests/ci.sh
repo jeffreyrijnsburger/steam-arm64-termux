@@ -27,6 +27,7 @@ wire_test "$testroot/request" "$testroot/reply" "$testroot/poll" "$testroot/feed
 echo 'Java / C input, invalid packets, replay, acknowledgements and both authenticated motors OK'
 for script in local/audio/{select,server} winbox-pad/build-xinput-check; do bash -n "$script"; done
 python3 -B tests/audio.py
+python3 -B tests/elite.py
 bash -n local/view/build
 gcc -std=gnu11 -Wall -Wextra -Werror tests/view-fit.c -o "$testroot/fit"
 "$testroot/fit"

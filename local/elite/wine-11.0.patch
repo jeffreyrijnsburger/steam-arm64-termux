@@ -1,0 +1,78 @@
+SPDX-License-Identifier: LGPL-2.1-or-later
+Wine 11.0 Android compatibility changes for the private Elite runtime.
+Keep the Wine source notices. See LICENSING.md and licenses/LGPL-2.1.txt.
+
+--- a/dlls/nsiproxy.sys/ndis.c
++++ b/dlls/nsiproxy.sys/ndis.c
+@@ -26,4 +26,5 @@
+
+ #include <stdarg.h>
++#include <errno.h>
+ #include <sys/types.h>
+ #include <sys/socket.h>
+@@ -161,4 +162,14 @@
+     if (ioctl( fd, SIOCGIFHWADDR, &ifr ))
+     {
++        /* Android keeps link addresses private. Report known interface types
++         * from the local names and flags only. Leave the address empty. */
++        if ((errno == EACCES || errno == EPERM) && !ioctl( fd, SIOCGIFFLAGS, &ifr ))
++        {
++            if (ifr.ifr_flags & IFF_LOOPBACK)
++                *type = MIB_IF_TYPE_LOOPBACK;
++            else if (!strcmp( name, "wlan0" ))
++                *type = IF_TYPE_IEEE80211;
++            if (*type != MIB_IF_TYPE_OTHER) goto err;
++        }
+         ret = STATUS_DEVICE_DATA_ERROR;
+         goto err;
+--- a/dlls/ws2_32/unixlib.c
++++ b/dlls/ws2_32/unixlib.c
+@@ -695,4 +695,17 @@
+ }
+
++/* PRoot on Android sets the Unix host name to localhost. Use an alias
++ * in the private hosts file for the game. Leave literal loopback untouched. */
++static int game_name(void)
++{
++    char comm[32] = {0};
++    FILE *f = fopen("/proc/self/comm", "r");
++    if (!f) return 0;
++    int match = fgets(comm, sizeof(comm), f) &&
++        (!strcmp(comm, "EliteDangerous6\n") || !strcmp(comm, "namecheck.exe\n"));
++    fclose(f);
++    return match;
++}
++
+ static NTSTATUS unix_getaddrinfo( void *args )
+ {
+@@ -752,5 +765,19 @@
+     }
+
+-    ret = getaddrinfo( params->node, service, hints ? &unix_hints : NULL, &unix_info );
++    const char *node = params->node;
++    int game = game_name();
++    /* Match only the default PRoot FQDN used in Wine's local address
++     * enumeration. Keep explicit service lookups and localhost intact. */
++    if (game && node && !service && !strcasecmp(node, "localhost.localdomain"))
++        node = "winbox-elite";
++    ret = getaddrinfo( node, service, hints ? &unix_hints : NULL, &unix_info );
++    if (game) {
++        static unsigned checks;
++        if (__atomic_fetch_add(&checks,1,__ATOMIC_RELAXED)<24)
++            fprintf(stderr, "ED host lookup %s family %d result %d\n",
++                !node?"null":!strcasecmp(node,"localhost")?"loopback":
++                !strcasecmp(node,"winbox-elite")?"local":"remote",
++                unix_hints.ai_family, ret);
++    }
+     if (ret)
+         return addrinfo_err_from_unix( ret );
+@@ -1045,4 +1072,9 @@
+     struct gethostname_params *params = args;
+
++    if (game_name() && params->size >= sizeof("winbox-elite"))
++    {
++        strcpy(params->name, "winbox-elite");
++        return 0;
++    }
+     if (!gethostname( params->name, params->size ))
+         return 0;

@@ -56,3 +56,7 @@ service terms continue to apply.
 See `THIRD-PARTY-NOTICES.md` for upstream locations and component notices.  The
 project name does not imply endorsement by Valve, Canonical, CodeWeavers, or
 any other upstream project.
+
+## Elite network compatibility
+
+[The Wine 11.0 patch](local/elite/wine-11.0.patch) modifies Wine's nsiproxy and Winsock sources under [LGPL-2.1-or-later](licenses/LGPL-2.1.txt). Preserve the source notices and see [the integration notes](docs/ELITE.md) for the corresponding upstream version. The standalone Python route helper is original MIT-licensed code.
