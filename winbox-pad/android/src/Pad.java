@@ -9,6 +9,13 @@ import static android.view.MotionEvent.*;
 
 final class Pad {
     private final TextView label;
+    private TextView deviceLabel, inputLabel;
+    private boolean ps;
+    void details(TextView device,TextView input){deviceLabel=device;inputLabel=input;}
+    void playstation(boolean value){ps=value;}
+    private static void update(TextView view,String text){
+        if(!android.text.TextUtils.equals(view.getText(),text))view.setText(text);
+    }
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final short[] axes={0,0,0,0,-32768,-32768};
     private int buttons,hat,dev=-1;
@@ -65,20 +72,21 @@ final class Pad {
             }
             refreshOutput();
             boolean ok=ack!=0 && now-ack<1400;
-            String state=issue.isEmpty()?(ok?"WinBox ✓":"Wacht op game"):issue;
-            String data=dev<0?"Geen controller":name;
-            if(buttons!=0||hat!=0)data="Knoppen  "+Integer.toHexString(buttons|hat).toUpperCase();
-            else if(Math.abs((int)axes[0])+Math.abs((int)axes[1])>2000)data="Linkerstick";
-            else if(Math.abs((int)axes[2])+Math.abs((int)axes[3])>2000)data="Rechterstick";
-            else if(axes[4]>-30000||axes[5]>-30000)data="Trigger";
-            if(data.length()>23)data=data.substring(0,22)+"…";
-            if(enabled&&dev>=0&&issue.isEmpty()&&ok){
-                if(feedbackDevice<0)data="Geen trilmotor";
-                else if(now-lastFeedback>1500)data="Geen trilantwoord";
+            String state=issue.isEmpty()?(ok?"Verbonden":"Wacht op game"):issue;
+            if(deviceLabel!=null){
+                update(deviceLabel,dev<0?"Geen controller":name);
+                String input=PadLabels.input(buttons|hat,axes,ps);
+                if(input.isEmpty()){
+                    if(dev<0)input="Gebruik OSD of verbind een controller.";
+                    else if(!focused)input="Tik hier om de controller te gebruiken.";
+                    else if(enabled&&feedbackDevice<0)input="Geen trilmotor gevonden";
+                    else if(enabled&&ok&&now-lastFeedback>1500)input="Geen trilantwoord";
+                    else input="Druk op een knop of beweeg een stick.";
+                }
+                update(inputLabel,input);
             }
-            boolean expanded=touch!=null&&repaint!=null;
-            label.setText(expanded?state:state+"  ·  "+data);
-            label.setTextColor(ok&&(dev>=0||expanded)?0xff7cf2c8:0xffffce82);
+            update(label,state);
+            label.setTextColor(ok&&issue.isEmpty()?0xff72edd4:0xffffce82);
             send();ui.postDelayed(this,250);
         }
     };
@@ -92,7 +100,7 @@ final class Pad {
     void start(){
         if(active)return;
         if(!code(label.getContext()).matches("[0-9a-fA-F]{32}")){
-            label.setText("Koppel eerst via WinBox Pad 2");return;
+            label.setText("Nog niet gekoppeld");return;
         }
         active=true;new Thread(this::stream,"Pad local").start();render.run();
     }

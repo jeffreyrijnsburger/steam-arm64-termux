@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.0 (pre-release)
+
+- Ship WinBox Pad 2.4.0 with a new adaptive launcher icon, a responsive layout and separate pairing, connection and controller status.
+- Show button names and optional PlayStation symbols while keeping the original game input and Android permissions.
+- Add an SDL2 receiver for Linux PPSSPP, a Debian audio check and synthetic input tests.
+- Maintain a single English documentation set. Quote localized interface labels where useful.
+
 ## v0.5.0 (pre-release)
 
 - Launch the private controller panel from WinBox Pad 2.3.0 with **Controller starten**, including when Quick Settings is unavailable.

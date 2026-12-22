@@ -5,8 +5,8 @@ Humans and AI agents may use, modify and redistribute original code under [LICEN
 ## Development
 
 - Use a feature branch, semantic English commits and a pull request to this fork. Do not push directly to main. Do not change upstream or other repositories as part of a routine fix.
-- Run `bash tests/ci.sh` before publishing. Report the exact checks and any missing device coverage. For a release, update `VERSION`, `CHANGELOG.md`, the bilingual guides, and the digest and certificate in [docs/RELEASE.md](docs/RELEASE.md).
-- Keep UI and CLI documentation in sync. Explain user-visible changes in English and Dutch. Do not mark Steam login, hardware input or gaming as tested on the basis of a socket test.
+- Run `bash tests/ci.sh` before publishing. Report the exact checks and any missing device coverage. For a release, update `VERSION`, `CHANGELOG.md`, the English guides, and the digest and certificate in [docs/RELEASE.md](docs/RELEASE.md).
+- Keep UI and CLI documentation in sync. Write all project documentation, contribution guides and release notes in English. Quote localized UI labels only when needed to identify an on-screen control. Do not mark Steam login, hardware input or gaming as tested on the basis of a socket test.
 - Never commit keys, code generated from a device secret, local logs, identifying screenshots, APKs, game files, Wine prefixes or downloaded Valve binaries. Verify a public APK separately before attaching it to a release.
 
 ## Desktop operations
