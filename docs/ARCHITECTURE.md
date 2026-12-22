@@ -1,6 +1,6 @@
 # Architecture and evidence
 
-## Two independent paths
+## Independent paths
 
 ```text
 Local Windows EXE → Box64 + x86-64 Wine/WoW64 → DXVK or Zink → Turnip → Adreno
@@ -51,6 +51,7 @@ The reference system used Debian 12 ARM64 under PRoot, Termux:X11 with LXQt, Box
 | Check | Observation | Unverified |
 | --- | --- | --- |
 | Steam build 1797451042 | Eight core files matched pinned archives. Both IPC channels connected. | Safe browser login, Steam library gameplay, Proton |
-| SteamCMD build 1797452023 | Valve signatures verified for the client and steamclient64.dll. Anonymous metadata lookup succeeded. | Personal account downloads |
+| SteamCMD build 1797452023 | Valve signatures verified for the client and steamclient64.dll. Anonymous metadata lookup and a licensed DMC4SE download succeeded. | Other games |
 | Direct3D and OpenGL | Direct3D 11 probes passed in x86 and x86-64. The OpenTTD 16.0 Windows x86 menu rendered through OpenGL. | Long sessions and other games |
-| WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. | Physical controllers, Android tile behavior and input latency |
+| WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. Physical A, B, X, Start, left stick and right trigger reached a 32-bit XInput reader. | Transport type and latency |
+| [Windows client and viewer](DMC4SE.md) | Valve verified the license. The menu and loading screen rendered through DXVK. The green touch control advanced a prompt. | Long gameplay sessions, sound and cloud saves |

@@ -20,3 +20,9 @@ wire_test "$testroot/request"
 "$testroot/controller" "$testroot/request" "$testroot/reply"
 wire_test "$testroot/request" "$testroot/reply"
 echo 'Java / C input, invalid packets, replay and authenticated replies OK'
+bash -n local/view/build
+gcc -std=gnu11 -Wall -Wextra -Werror tests/view-fit.c -o "$testroot/fit"
+"$testroot/fit"
+python3 -B tests/view.py
+local/view/build "$testroot/winbox-view"
+echo 'WinBox viewer build, dimensions and window selection OK'

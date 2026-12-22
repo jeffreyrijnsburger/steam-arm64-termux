@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+cc -std=gnu11 -Wall -Wextra -Werror -O2 view.c -lXrender -lX11 -l:libXcomposite.so.1 -l:libXdamage.so.1 -l:libXtst.so.6 -o "${1:-winbox-view}"
