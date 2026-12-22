@@ -24,7 +24,7 @@ assert "exit 78" in launcher and "/proc/self/ns/user" in launcher and "/proc/sel
 assert launcher.index("blocked()") < launcher.index('"$b/steam" -cef')
 manifest=ElementTree.parse("winbox-pad/android/AndroidManifest.xml")
 ns="{http://schemas.android.com/apk/res/android}"
-assert [p.get(ns+"name") for p in manifest.findall("uses-permission")]==["android.permission.INTERNET"]
+assert [p.get(ns+"name") for p in manifest.findall("uses-permission")]==["android.permission.INTERNET","android.permission.VIBRATE"]
 assert manifest.find("application").get(ns+"allowBackup")=="false"
 assert manifest.find("application/service").get(ns+"permission")=="android.permission.BIND_QUICK_SETTINGS_TILE"
 assert "Secret.BYTES" not in Path("winbox-pad/android/src/Pad.java").read_text()
@@ -90,3 +90,11 @@ activity = Path("winbox-pad/android/src/PadPanel.java").read_text()
 assert "onPause()" in activity and "pad.stop()" in activity
 assert "onResume()" in activity and "pad.start()" in activity
 print("Controller panel lifetime and visibility checks OK")
+
+rumble=Path("winbox-pad/android/src/Rumble.java").read_text()
+assert "InputDevice.getDevice(id)" in rumble and "Pad.isPad" in rumble
+assert "getSystemService" not in rumble and "createOneShot(145," in rumble
+sender=Path("winbox-pad/android/src/Pad.java").read_text()
+assert 'getBoolean("rumble",false)' in sender and 'feedbackDevice=-1;rumble.stop()' in sender
+assert 'wire.validRumble(' in sender
+print("Controller-only rumble and opt-in checks OK")

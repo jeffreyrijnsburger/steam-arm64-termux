@@ -36,7 +36,7 @@ else
 fi
 aapt_bin package -f -M AndroidManifest.xml -I "$framework" -S res -F "$out/base.apk" -J "$out/generated"
 javac -encoding UTF-8 -source 8 -target 8 -classpath "$platform" -d "$out/classes" \
-    src/{Controls,PadOverlay,Pad,PadTile,PadPanel,Setup,Wire}.java "$out"/generated/R.java
+    src/{Controls,PadOverlay,Rumble,Pad,PadTile,PadPanel,Setup,Wire}.java "$out"/generated/R.java
 dex_bin --min-api 26 --thread-count 1 --lib "$platform" --output "$out/dex" "$out"/classes/io/github/jeffreyrijnsburger/winboxpad/*.class
 python3 - "$out" <<'PY'
 import sys, zipfile
@@ -51,11 +51,11 @@ if [[ ! -e $keys/pad.p12 ]]; then
         -alias winboxpad -keyalg RSA -keysize 3072 -validity 10000 -dname 'CN=WinBox Pad 2'
 fi
 align_bin 4 "$out/base.apk" "$out/aligned.apk"
-apk="$out/WinBox-Pad-2.1.0.apk"
+apk="$out/WinBox-Pad-2.2.0.apk"
 sign_bin sign --ks "$keys/pad.p12" --ks-pass "file:$keys/signing.pass" --out "$apk" "$out/aligned.apk"
 sign_bin verify --verbose --print-certs "$apk"
 align_bin -c -v 4 "$apk"
 python3 check_resources.py "$apk"
 aapt_bin dump badging "$apk" | head -16 || test "${PIPESTATUS[0]}" = 141
-install -m600 "$apk" ../build/WinBox-Pad-2.1.0.apk
-sha256sum ../build/WinBox-Pad-2.1.0.apk
+install -m600 "$apk" ../build/WinBox-Pad-2.2.0.apk
+sha256sum ../build/WinBox-Pad-2.2.0.apk

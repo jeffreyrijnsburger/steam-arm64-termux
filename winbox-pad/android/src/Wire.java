@@ -27,6 +27,19 @@ final class Wire {
         mac.update(msg,0,26);
         mac.doFinal(msg,26);
     }
+    void poll(byte[] msg,long ticks) throws GeneralSecurityException {
+        if(msg.length!=44)throw new IllegalArgumentException();
+        ByteBuffer.wrap(msg).order(ByteOrder.LITTLE_ENDIAN).putInt(0x32464257).putLong(ticks);
+        mac.update(msg,0,12);
+        mac.doFinal(msg,12);
+    }
+    boolean validRumble(byte[] reply,int length,long ticks){
+        if(length!=48 || reply.length<48 || reply[0]!='W' || reply[1]!='B' ||
+           reply[2]!='R' || reply[3]!='2' ||
+           ByteBuffer.wrap(reply).order(ByteOrder.LITTLE_ENDIAN).getLong(4)!=ticks)return false;
+        mac.update(reply,0,16);
+        return MessageDigest.isEqual(mac.doFinal(),Arrays.copyOfRange(reply,16,48));
+    }
     boolean validAck(byte[] reply, int length, long ticks) {
         if (length!=44 || reply[0]!='W' || reply[1]!='B' || reply[2]!='A' || reply[3]!='2' ||
                 ByteBuffer.wrap(reply).order(ByteOrder.LITTLE_ENDIAN).getLong(4)!=ticks) return false;

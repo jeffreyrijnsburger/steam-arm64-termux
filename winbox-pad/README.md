@@ -6,9 +6,19 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 ## English
 
+### Controller vibration
+
+Update the signed APK and run `winbox-pad/build-receiver` in the same checkout before the next game session. The previous receiver still handles input. Only the new receiver sends game vibration. Pairing is unchanged.
+
+1. Connect the controller and open the paired Android app. Move a stick and tap **Trilling testen** for a short test, even when game vibration is off. This checks the Android output independently of Wine.
+2. Enable **Controllertrilling** to allow game feedback. It starts off. Open the panel from Quick Settings and enable vibration in the game. The panel must be focused. Hiding the touch controls keeps the controller active.
+3. **Geen trilmotor** means Android reports no motor. Try the other connection type, USB or Bluetooth. **Geen trilantwoord** means no recent feedback packet arrived. Check the receiver version. A successful test request does not prove that the controller moved.
+
+The app uses Android's VIBRATE permission for the active physical controller. It never requests the handset vibrator. Where available, it sends low and high levels to the first two reported motors. With one motor it sends the stronger level. Strength and timing depend on the Android driver. Very brief effects can fall between polls.
+
 ### Touch controls and live feedback
 
-Install 2.1.0 over the existing app with the same signing certificate to keep pairing. Open **WinBox Pad 2** in Android Quick Settings above a running game. Tap **OSD** to show both sticks, the D-pad, A/B/X/Y, View, Menu, L3/R3, bumpers and triggers. Hold a stick and tap a button with another finger. You can play without a physical controller.
+Install 2.2.0 over the existing app with the same signing certificate to keep pairing. Open **WinBox Pad 2** in Android Quick Settings above a running game. Tap **OSD** to show both sticks, the D-pad, A/B/X/Y, View, Menu, L3/R3, bumpers and triggers. Hold a stick and tap a button with another finger. You can play without a physical controller.
 
 The same display shows physical inputs. Stick markers move and triggers show their level. Touching a stick takes control of that stick until you lift your finger. Touch triggers give full pressure. Physical triggers retain their analog range. The center of the expanded panel also receives touch. Tap **OSD uit** to return touch to the game and keep physical input active, or **Stop** to end input. The check mark confirms a receiver reply. To test actual mapping, watch the controls in Wine or in the game.
 
@@ -18,7 +28,7 @@ The activity only listens while in the foreground. It uses no system overlay or 
 
 - Android 8 or later on the same device as Termux. An optional Bluetooth or USB controller must appear as an Android gamepad or joystick.
 - The [WinBox layout](../docs/SETUP.md#runtime-contract) in Debian ARM64, Python 3, Bash, GCC, pkg-config, patchelf, OpenSSL development headers and SDL2 development files at least 2.24. The wrapper expects Wine's SDL gamepad driver. Stock Wine configurations vary.
-- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.3.0) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
+- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.4.0) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
 
 ### Pair on the same phone
 
@@ -43,9 +53,19 @@ Run `python3 winbox-pad/pair.py --rotate`, enter the new code on Android and let
 
 ## Nederlands
 
+### Controllertrilling
+
+Installeer de ondertekende APK als update. Bouw voor de volgende spelsessie de ontvanger opnieuw met `winbox-pad/build-receiver` in dezelfde bronmap. Met een oude ontvanger blijven de knoppen werken. Trillen vanuit het spel vereist de nieuwe ontvanger. Je kunt je bestaande koppeling houden.
+
+1. Verbind de controller, open de gekoppelde Android-app en beweeg een stick. Tik op **Trilling testen** voor een korte puls. Dit kan zonder spel en ook met de schakelaar uit.
+2. Zet **Controllertrilling** aan. Standaard staat die uit. Open het paneel via de snelle instellingen en zet ook trillen in het spel aan. Geef het paneel focus. Met **OSD uit** blijft de controller actief.
+3. Bij **Geen trilmotor** meldt Android geen motor. Probeer USB in plaats van Bluetooth of andersom. Bij **Geen trilantwoord** heeft de app geen recent antwoord op de trilvraag ontvangen. Controleer de ontvangerversie. Voel zelf of de motor echt reageert.
+
+De app gebruikt de Android-toestemming VIBRATE voor de fysieke controller. De telefoon zelf trilt niet. Bij twee beschikbare motoren krijgt elk een apart niveau. Bij één motor gebruikt de app het hoogste niveau. De sterkte en timing hangen af van de Android-driver. Heel korte effecten kunnen tussen twee metingen vallen.
+
 ### Aanraakbediening en live invoer
 
-Installeer 2.1.0 als update met dezelfde handtekening om de koppeling te behouden. Open **WinBox Pad 2** via de snelle instellingen van Android boven een draaiend spel. Tik op **OSD** om beide sticks, het richtingskruis, A/B/X/Y, View, Menu, L3/R3, schouderknoppen en triggers te tonen. Houd een stick vast en tik met een andere vinger op een knop. Dit werkt ook zonder fysieke controller.
+Installeer 2.2.0 als update met dezelfde handtekening om de koppeling te behouden. Open **WinBox Pad 2** via de snelle instellingen van Android boven een draaiend spel. Tik op **OSD** om beide sticks, het richtingskruis, A/B/X/Y, View, Menu, L3/R3, schouderknoppen en triggers te tonen. Houd een stick vast en tik met een andere vinger op een knop. Dit werkt ook zonder fysieke controller.
 
 De knoppen lichten op bij invoer van je controller. Je ziet de stickposities en hoeveel je de triggers indrukt. Raak je een stick aan, dan bedien je die tot je loslaat. Een tik op een trigger telt als volledig indrukken. De fysieke triggers blijven analoog. Ook het midden van het grote paneel vangt aanrakingen op. Tik op **OSD uit** om het spel weer direct aan te raken terwijl je controller verbonden blijft. **Stop** beëindigt de invoer. Het vinkje bevestigt een antwoord van de ontvanger. Controleer de indeling in Wine of het spel.
 
@@ -53,7 +73,7 @@ Het paneel begint klein en ontvangt alleen op de voorgrond invoer. Het heeft gee
 
 ### Installeren en koppelen
 
-Gebruik Android 8 of nieuwer, een bestaande WinBox-omgeving en eventueel één controller. Kies `WinBox-Pad-2.1.0.apk`. De [nieuwe APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.3.0) werkt alleen met de ontvanger van versie 2. Je oude app en instellingen blijven apart. Voer de volgende opdrachten uit vanuit de hoofdmap van de fork in Debian.
+Gebruik Android 8 of nieuwer, een bestaande WinBox-omgeving en eventueel één controller. Kies `WinBox-Pad-2.2.0.apk`. De [nieuwe APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.4.0) werkt alleen met de ontvanger van versie 2. Je oude app en instellingen blijven apart. Voer de volgende opdrachten uit vanuit de hoofdmap van de fork in Debian.
 
 ```bash
 winbox-pad/build-receiver
@@ -79,7 +99,7 @@ bash winbox-pad/android/build.sh
 
 On Debian ARM64 the alternate `PAD_TOOLS` layout accepts a private tool tree containing `android.jar`, `r8.jar`, Debian's `usr/bin/aapt` and `usr/bin/zipalign` with their libraries, `usr/share/android-framework-res/framework-res.apk` and `usr/share/java/apksigner.jar`. This was the build route used for the published APK. Java compiles against the supplied Android API jar. The Debian resource compiler reports API 29 for the framework resources. The manifest targets API 35 and requires API 26.
 
-The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.1.0.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
+The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.2.0.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
 
 ## Limits
 

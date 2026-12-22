@@ -38,6 +38,20 @@ public class Setup extends Activity{
             pad=new Pad(status);pad.start();
         });
         text(l,"1. Gebruik het aanraakscherm of verbind een controller via Bluetooth of USB.",16);
+        Switch vibration=new Switch(this);
+        vibration.setText("Controllertrilling");
+        vibration.setChecked(getSharedPreferences("private-pad",0).getBoolean("rumble",false));
+        vibration.setOnCheckedChangeListener((button,checked)->{
+            getSharedPreferences("private-pad",0).edit().putBoolean("rumble",checked).apply();
+            if(pad!=null)pad.enableRumble(checked);
+        });
+        l.addView(vibration);
+        Button test=new Button(this);
+        test.setText("Trilling testen");l.addView(test);
+        test.setOnClickListener(v->{
+            if(pad!=null)Toast.makeText(this,pad.testRumble(),Toast.LENGTH_LONG).show();
+        });
+        text(l,"Alleen de controller trilt. Ondersteuning hangt af van Android en de verbinding. Voor trillen in games heb je ook de nieuwe ontvanger nodig.",14);
         text(l,"2. Voeg WinBox Pad toe aan Snelle instellingen. Lukt het niet met de knop? Veeg tweemaal omlaag, kies Bewerken en sleep de knop naar boven.",16);
         if(Build.VERSION.SDK_INT>=33){
             Button add=new Button(this);add.setText("Knop toevoegen");l.addView(add);
@@ -57,6 +71,10 @@ public class Setup extends Activity{
     }
     @Override protected void onResume(){super.onResume();pad=new Pad(status);pad.start();}
     @Override protected void onPause(){if(pad!=null)pad.stop();pad=null;super.onPause();}
+    @Override public void onWindowFocusChanged(boolean focus){
+        super.onWindowFocusChanged(focus);
+        if(pad!=null)pad.focus(focus);
+    }
     @Override public boolean dispatchKeyEvent(KeyEvent e){return (pad!=null&&pad.key(e))||super.dispatchKeyEvent(e);}
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e){return (pad!=null&&pad.motion(e))||super.dispatchGenericMotionEvent(e);}
 }

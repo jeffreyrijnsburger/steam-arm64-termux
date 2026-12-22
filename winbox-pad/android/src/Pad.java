@@ -22,7 +22,27 @@ final class Pad {
     }
     void changed(){send();}
     void resetInput(){if(touch!=null)touch.reset();clear();}
-    private boolean lt,rt,dirty;
+    private boolean lt,rt,dirty,enabled,focused=true;
+    private final Rumble rumble=new Rumble();
+    private volatile int feedbackDevice=-1;
+    private volatile long lastFeedback;
+    void focus(boolean value){
+        focused=value;
+        if(!value)resetInput();
+        refreshOutput();
+    }
+    void enableRumble(boolean value){enabled=value;refreshOutput();}
+    private void refreshOutput(){
+        int next=active&&enabled&&focused&&rumble.select(dev)?dev:-1;
+        if(next!=feedbackDevice){
+            rumble.stop();lastFeedback=0;feedbackDevice=next;
+        }
+    }
+    String testRumble(){
+        if(dev<0)return "Geen controller gevonden";
+        if(!rumble.select(dev))return "Android meldt geen trilmotor op de controller";
+        return rumble.apply(0x60006000)?"Korte test naar de controller gestuurd":"Trillen niet beschikbaar";
+    }
     private volatile boolean active;
     private long sent;
     private volatile long ack;
@@ -43,6 +63,7 @@ final class Pad {
                     if(isPad(d)){dev=id;name=d.getName();break;}
                 }
             }
+            refreshOutput();
             boolean ok=ack!=0 && now-ack<1400;
             String state=issue.isEmpty()?(ok?"WinBox ✓":"Wacht op game"):issue;
             String data=dev<0?"Geen controller":name;
@@ -51,13 +72,20 @@ final class Pad {
             else if(Math.abs((int)axes[2])+Math.abs((int)axes[3])>2000)data="Rechterstick";
             else if(axes[4]>-30000||axes[5]>-30000)data="Trigger";
             if(data.length()>23)data=data.substring(0,22)+"…";
+            if(enabled&&dev>=0&&issue.isEmpty()&&ok){
+                if(feedbackDevice<0)data="Geen trilmotor";
+                else if(now-lastFeedback>1500)data="Geen trilantwoord";
+            }
             boolean expanded=touch!=null&&repaint!=null;
             label.setText(expanded?state:state+"  ·  "+data);
             label.setTextColor(ok&&(dev>=0||expanded)?0xff7cf2c8:0xffffce82);
             send();ui.postDelayed(this,250);
         }
     };
-    Pad(TextView v){label=v;}
+    Pad(TextView v){
+        label=v;
+        enabled=v.getContext().getSharedPreferences("private-pad",0).getBoolean("rumble",false);
+    }
     static String code(android.content.Context ctx){
         return ctx.getSharedPreferences("private-pad",0).getString("pairing","");
     }
@@ -69,6 +97,7 @@ final class Pad {
         active=true;new Thread(this::stream,"Pad local").start();render.run();
     }
     void stop(){
+        feedbackDevice=-1;rumble.stop();
         resetInput();
         ui.removeCallbacks(render);
         synchronized(lock){active=false;lock.notifyAll();}
@@ -112,12 +141,21 @@ final class Pad {
             socket.connect(ip,44784);
             issue="";
             sent=0;
-            byte[] copy=new byte[58],reply=new byte[45];
+            byte[] copy=new byte[58],reply=new byte[49],question=new byte[44];
+            DatagramPacket query=new DatagramPacket(question,question.length,ip,44784);
+            long polled=0;
             DatagramPacket tx=new DatagramPacket(copy,copy.length,ip,44784),rx=new DatagramPacket(reply,reply.length);
             while(true){
                 boolean end;
                 synchronized(lock){
-                    while(!dirty&&active)lock.wait();
+                    while(!dirty&&active){
+                        if(feedbackDevice<0)lock.wait();
+                        else{
+                            long delay=polled+40-SystemClock.elapsedRealtime();
+                            if(delay<=0)break;
+                            lock.wait(delay);
+                        }
+                    }
                     end=!active;dirty=false;
                     System.arraycopy(packet,0,copy,0,packet.length);
                 }
@@ -142,6 +180,30 @@ final class Pad {
                             }
                         }
                     }catch(SocketTimeoutException | PortUnreachableException ignored){}
+                }
+                final int target=feedbackDevice;
+                if(target>=0 && active && SystemClock.elapsedRealtime()-polled>=40){
+                    polled=SystemClock.elapsedRealtime();
+                    final long stamp=SystemClock.elapsedRealtimeNanos();
+                    wire.poll(question,stamp);
+                    try{
+                        socket.send(query);
+                        for(int i=0;i<6;i++){
+                            long left=polled+18-SystemClock.elapsedRealtime();
+                            if(left<=0)break;
+                            socket.setSoTimeout((int)left);
+                            rx.setLength(reply.length);
+                            socket.receive(rx);
+                            if(!wire.validRumble(reply,rx.getLength(),stamp))continue;
+                            final int value=ByteBuffer.wrap(reply).order(ByteOrder.LITTLE_ENDIAN).getInt(12);
+                            lastFeedback=SystemClock.elapsedRealtime();
+                            ui.post(()->{
+                                if(active&&feedbackDevice==target&&dev==target&&
+                                   SystemClock.elapsedRealtimeNanos()-stamp<150000000L)rumble.apply(value);
+                            });
+                            break;
+                        }
+                    }catch(SocketTimeoutException|PortUnreachableException ignored){}
                 }
                 Thread.sleep(8);
             }

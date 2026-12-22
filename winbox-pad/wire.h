@@ -33,4 +33,23 @@ static int pad_ack(const unsigned char key[16], const unsigned char data[58],
     memcpy(reply+4,data+4,8);
     return pad_mac(key,reply,12,reply+12);
 }
+
+/* Independent, authenticated motor poll. Never reinterpret an input as a poll. */
+static int pad_feedback(const unsigned char key[16], const unsigned char *data,
+                        size_t len, uint64_t now, uint64_t *last_poll,
+                        uint32_t motors, unsigned char reply[48]) {
+    uint64_t tick;
+    unsigned char mac[32];
+    if(len!=44 || memcmp(data,"WBF2",4)!=0)return 0;
+    memcpy(&tick,data+4,8);
+    tick=le64toh(tick);
+    if(tick<=*last_poll || tick>now || now-tick>150000000ULL)return 0;
+    if(!pad_mac(key,data,12,mac) || CRYPTO_memcmp(mac,data+12,32))return 0;
+    *last_poll=tick;
+    memcpy(reply,"WBR2",4);
+    memcpy(reply+4,data+4,8);
+    motors=htole32(motors);
+    memcpy(reply+12,&motors,4);
+    return pad_mac(key,reply,16,reply+16);
+}
 #endif
