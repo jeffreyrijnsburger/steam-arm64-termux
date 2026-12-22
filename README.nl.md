@@ -14,6 +14,8 @@ De aanraakknoppen werken ook zonder fysieke controller. De knop in de snelle ins
 
 [Geluid via Android](docs/AUDIO.md#nederlands) · [Xbox-knoppen 150 seconden testen](winbox-pad/README.md#xbox-knoppen-testen)
 
+Gebruik [WinBox Pad 2 met PPSSPP](docs/PPSSPP.md#nederlands) voor een Bluetooth- of USB-controller in de Linux-emulator. De gids behandelt ook geluid en wisselen naar Windows-games.
+
 ## Wat is er anders en wat heb ik eraan?
 
 | Onderdeel | Wat verandert er? | Wat merk je daarvan? |

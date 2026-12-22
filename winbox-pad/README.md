@@ -4,6 +4,8 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 [English setup](#english) · [Nederlands](#nederlands) · [Build the APK](#build-the-apk) · [Protocol](../docs/ARCHITECTURE.md#controller-protocol)
 
+[PPSSPP for Linux](../docs/PPSSPP.md#english) · [PPSSPP voor Linux](../docs/PPSSPP.md#nederlands)
+
 ## English
 
 **Opnieuw verbinden…** means the app is retrying a local connection. Check that the game or test receiver is running. A stored code survives an offline receiver. **WinBox ✓** indicates a fresh authenticated reply.

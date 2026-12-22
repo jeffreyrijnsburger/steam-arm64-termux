@@ -14,6 +14,8 @@ The on-screen controls also work without a physical controller. The Quick Settin
 
 [Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
 
+Use [WinBox Pad 2 with PPSSPP](docs/PPSSPP.md) for a Bluetooth or USB controller on the Linux SDL2 emulator. The guide covers Debian audio and switching back to Windows games.
+
 ## What changes in this fork?
 
 | Problem | Original port | What this fork does and why |
