@@ -34,6 +34,12 @@ DISPLAY=:1 python3 local/view/watch.py /absolute/path/to/xe.auth
 
 The example requires the host X11 display on `:1` and an already authorized Xephyr on `:63` titled `DMC4SE | WinBox`. Keep the authority file private with mode 0600. The viewer expects the game's own Wine window and a visible game surface. It only works with this arrangement. Use a dedicated display and trusted programs. X11 clients with the same authority are not isolated. A window name is a selection aid, not proof of identity. Never remove X11 sockets to free a display.
 
+### Audio on the reference device
+
+Wine logged an unavailable default ALSA device when the original private PulseAudio endpoint stopped accepting connections. The desktop only exposed a null sink. The local launcher now checks for an AAudio output on a private, cookie-authenticated Unix socket before starting Wine. It can select a second private endpoint if the first fails. Selection happens at launch. No changes to the desktop audio server are needed.
+
+Separate 32-bit WinMM and XAudio2 probes produced nonzero samples on the private AAudio sink monitor at 48 kHz stereo. The second probe used the signed Microsoft XAudio2 library from the installed game. The probes did not start the game. Speaker output, real game music and effects still need a listening test. Check Android media volume and the selected output if the game stays silent. The viewer itself carries no audio.
+
 ## Nederlands
 
 De code in deze repository voegt een schermvullende weergave toe aan een bestaand spelvenster. De lokale installatie op het testtoestel bevat ook een aparte spelstarter. Die starter en de Steam-aanmelding worden niet meegeleverd.
@@ -54,3 +60,9 @@ Het smalle staande scherm gaf bij twee pogingen een geheugenfout. Een eigen Xeph
 Het menu en een laadscherm waren zichtbaar. De fysieke linkerstick, rechtertrigger, A, B, X en Start werden door de 32-bits XInput-test binnen de Wine-sessie herkend. Het verbindingstype is niet vastgesteld. Overige knoppen, geluid, trilling, vertraging en langdurig spelen zijn nog onvoldoende getest.
 
 Volg de [bouwstappen](#build-the-viewer) met de bestaande displays `:1` en `:63`. Gebruik voor het tweede scherm een privé-autorisatiebestand met modus 0600. Beperk het tot vertrouwde programma’s. De vensternaam biedt geen beveiliging. Laat bestaande X11-sockets intact.
+
+### Geluid op het testtoestel
+
+De eerste privéverbinding voor geluid reageerde niet meer. Wine kon geen standaardapparaat openen. De lokale starter controleert nu vóór het spelen of Androids AAudio-uitgang reageert en kan bij een storing een reserve-uitgang kiezen. De desktop behoudt zijn eigen geluidsinstellingen.
+
+Twee losse 32-bits tests stuurden een toon via WinMM en via de meegeleverde XAudio2-bibliotheek. Bij beide tests was een signaal meetbaar op de privé-uitgang in stereo op 48 kHz. De game bleef dicht. Of de muziek en effecten hoorbaar zijn via de luidspreker of koptelefoon moet nog in het spel worden getest. Controleer bij stilte het Android-mediavolume en de gekozen media-uitgang.
