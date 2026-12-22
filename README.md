@@ -8,6 +8,8 @@ This community fork explores two ways to play Windows games on an ARM64 Android 
 
 **Android installation** — Choose `WinBox-Pad-2.0.1.apk`. Version 2.0 had a misaligned resource table. The receiver and pairing format are unchanged. Keep device security enabled.
 
+**Development build 2.0.2** opens a small controller window independent of the Quick Settings service. It retries local I/O failures. See the [build and test instructions](winbox-pad/README.md) before updating. The public link below still points to 2.0.1.
+
 ## What changes in this fork?
 
 | Problem | Original port | What this fork does and why |

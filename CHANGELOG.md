@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.2 (unreleased)
+
+- Present the DMC4SE game surface in a separate fullscreen viewer with touch menu controls and a preserved aspect ratio. Document the reference Steam installation and physical XInput observations.
+- Open a dedicated controller activity from Quick Settings in WinBox Pad 2.0.2. Retry local I/O errors while active. Keep pairing, the receiver and Android permissions unchanged.
+- Verify panel registration and viewer selection in CI. The Android panel still needs an extended on-device controller test.
+
 ## v0.2.1
 
 - Correct APK alignment before signing WinBox Pad 2.0.1. The v2.0 resource table started at byte 1594 and failed the Android 11 installation requirement. The corrected file passes at byte 1612.

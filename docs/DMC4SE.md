@@ -9,7 +9,7 @@ This is a device report and a viewer for an existing installation. The public vi
 ### Playing
 
 1. On the configured device, open **Games → Devil May Cry 4 SE (Steam)** in LXQt. The local launcher is called `dmc4se`. Startup took up to two minutes. Keep the game windowed. The working game settings were 960 × 540 and 60 Hz. No FPS benchmark was run.
-2. Open Android Quick Settings by swiping down from the top, twice if necessary. On some devices, start at the upper right. Choose **WinBox Pad 2** next to controls such as Wi-Fi. To add this shortcut, open the paired app and tap **Tegel toevoegen**. Keep the small panel open above the game.
+2. Open Android Quick Settings by swiping down from the top, twice if necessary. On some devices, start at the upper right. Choose **WinBox Pad 2** next to controls such as Wi-Fi. To add this shortcut, open the paired app and tap **Knop toevoegen**. Keep the small panel open above the game.
 3. The fullscreen viewer keeps the aspect ratio. Tap green **A** to send Enter or red **B** to send Escape. The buttons provide menu controls. The physical controller still goes through WinBox Pad and XInput. Press F11 to leave the viewer. This keeps the original game session alive. Exit the game from its own menu after saving.
 4. If controller movement goes to a terminal, bring the game forward and reopen the small Android panel. A check mark only confirms communication. Test the actual buttons. The game can also run with a keyboard.
 
@@ -41,7 +41,7 @@ De code in deze repository voegt een schermvullende weergave toe aan een bestaan
 ### Spelen op het testtoestel
 
 1. Kies **Spellen → Devil May Cry 4 SE (Steam)** in LXQt of typ `dmc4se` in Debian. Geef het spel tot twee minuten. Laat volledig scherm in het spel uit. De werkende instelling was 960 × 540 bij 60 Hz.
-2. Veeg vanaf de bovenkant van het Android-scherm omlaag, zo nodig tweemaal. Begin op sommige toestellen rechtsboven. Tik op **WinBox Pad 2** naast wifi en Bluetooth. Ontbreekt de knop, open dan de gekoppelde app en kies **Tegel toevoegen**. Laat het kleine paneel boven het spel open.
+2. Veeg vanaf de bovenkant van het Android-scherm omlaag, zo nodig tweemaal. Begin op sommige toestellen rechtsboven. Tik op **WinBox Pad 2** naast wifi en Bluetooth. Ontbreekt de knop, open dan de gekoppelde app en kies **Knop toevoegen**. Laat het kleine paneel boven het spel open.
 3. Tik in de schermvullende weergave op de groene **A** voor Enter en de rode **B** voor Escape. De fysieke controller gebruikt WinBox Pad en XInput. Met F11 verlaat je de weergave en blijft het spel open. Sluit het spel zelf via het menu af zodra het opslaan klaar is.
 4. Reageert de terminal op de stick, breng het spel naar voren en open het kleine paneel opnieuw. Een vinkje betekent dat de verbinding werkt. Controleer de knoppen ook in het spel.
 

@@ -6,6 +6,8 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 ## English
 
+The development build 2.0.2 separates the controller window from the Quick Settings service. The published 2.0.1 app calls the add button **Tegel toevoegen**. Install an update signed with the same certificate over the installed version to retain pairing. Open the small window above a running game. Leave it visible for two minutes, then try the left stick and A/B again. Tap its status to stop. If it disappears, note when and whether another app came forward. If it stays open, note the status text.
+
 ### Requirements
 
 - Android 8 or later on the same device as Termux. A Bluetooth or USB controller must appear as an Android gamepad or joystick.
@@ -23,7 +25,7 @@ python3 winbox-pad/pair.py
 
 1. Open **WinBox Pad 2** on Android. Type the 32 hexadecimal characters from the terminal into **Koppelcode** and tap **Koppelen**. Treat the code like a password. Do not send it to a support chat or put it in a screenshot.
 2. Connect one gamepad and move the sticks. The status shows the controller name or **Geen controller** if Android cannot see it. **Wacht op game** means the receiver has not acknowledged a recent message.
-3. Add the **WinBox Pad 2** tile to Quick Settings. On Android 13 and later, try **Tegel toevoegen**. If the device does not offer a tile, open the app alongside Termux:X11 in split screen and give it focus.
+3. Add the **WinBox Pad 2** tile to Quick Settings. On Android 13 and later, try **Knop toevoegen**. If the device does not offer a tile, open the app alongside Termux:X11 in split screen and give it focus.
 4. Run `winbox-pad/run --test`. With the Wine control panel visible, open the tile. The small panel receives the gamepad events. **WinBox ✓** means an authenticated response arrived. Test buttons and axes in Wine. Tap the panel to stop sending.
 5. Exit the test normally. Once the Wine session is idle, run `winbox-pad/run "/sdcard/Download/Example/Game.exe"` and activate the tile again. Keep WinBox Pad focused if Android routes input to the foreground app only.
 
@@ -34,6 +36,8 @@ The wrapper uses the existing WinBox prefix. Avoid switching controller drivers 
 Run `python3 winbox-pad/pair.py --rotate`, enter the new code on Android and let any running Wine session finish normally before launching the receiver again. A running receiver retains its old key in memory until it exits. Clearing the Android app's storage removes its saved key. The Debian copy is `~/.config/winbox-pad-2/token-v2` with mode 0600. The pairing tool refuses redirected output.
 
 ## Nederlands
+
+In testversie 2.0.2 opent de knop naast wifi een apart controllervenster. In 2.0.1 heet de knop in de app nog **Tegel toevoegen**. Installeer de update met dezelfde handtekening over de bestaande app om de koppeling te behouden. Open het kleine venster boven het spel. Laat het twee minuten staan en probeer de linkerstick en A/B opnieuw. Tik op de status om te stoppen. Verdwijnt het venster, noteer dan na hoeveel tijd dat gebeurt en of er een andere app naar voren kwam. Blijft het staan, kijk dan welke tekst erin staat.
 
 ### Installeren en koppelen
 
@@ -46,9 +50,9 @@ python3 winbox-pad/pair.py
 
 1. Open **WinBox Pad 2** en typ de 32 tekens van de koppelcode in het afgeschermde veld. Tik op **Koppelen**. Houd de code privé.
 2. Sluit de controller via USB aan of koppel hem met Android via Bluetooth. Beweeg de sticks. **Geen controller** betekent dat Android geen geschikte controller aan de app doorgeeft.
-3. Voeg de tegel **WinBox Pad 2** toe aan Snelle instellingen. Probeer op Android 13 of nieuwer de knop **Tegel toevoegen** of sleep de tegel zelf naar het actieve gedeelte.
-4. Start `winbox-pad/run --test` vanuit Debian. Open de tegel zodra het Wine-venster verschijnt. Een vinkje betekent dat de Linux-ontvanger een geldig antwoord heeft gestuurd. Test knoppen en assen in Wine. Tik op de statusbalk om de invoer te stoppen.
-5. Sluit je test normaal af. Zodra de Wine-sessie klaar is, start je `winbox-pad/run "/sdcard/Download/Spel/Spel.exe"` en open je de tegel opnieuw. Werkt de tegel niet, zet de app en Termux:X11 naast elkaar in gesplitst scherm en geef de app focus.
+3. Voeg de knop **WinBox Pad 2** toe aan Snelle instellingen. Probeer op Android 13 of nieuwer de knop **Knop toevoegen** of sleep de knop zelf naar het actieve gedeelte.
+4. Start `winbox-pad/run --test` vanuit Debian. Open de knop zodra het Wine-venster verschijnt. Een vinkje betekent dat de Linux-ontvanger een geldig antwoord heeft gestuurd. Test knoppen en assen in Wine. Tik op de statusbalk om de invoer te stoppen.
+5. Sluit je test normaal af. Zodra de Wine-sessie klaar is, start je `winbox-pad/run "/sdcard/Download/Spel/Spel.exe"` en open je de knop opnieuw. Werkt de knop niet, zet de app en Termux:X11 naast elkaar in gesplitst scherm en geef de app focus.
 
 **Wacht op game** betekent dat de app geen recente bevestiging heeft. Gebruik aan beide kanten versie 2. Controleer of je de juiste code hebt ingevuld. Met `python3 winbox-pad/pair.py --rotate` maak je een nieuwe code. Een al gestarte ontvanger kent de oude code tot de Wine-sessie normaal eindigt. Er is geen ondersteuning voor trilling of meerdere gamepads tegelijk.
 
@@ -63,7 +67,7 @@ bash winbox-pad/android/build.sh
 
 On Debian ARM64 the alternate `PAD_TOOLS` layout accepts a private tool tree containing `android.jar`, `r8.jar`, Debian's `usr/bin/aapt` and `usr/bin/zipalign` with their libraries, `usr/share/android-framework-res/framework-res.apk` and `usr/share/java/apksigner.jar`. This was the build route used for the published APK. Java compiles against the supplied Android API jar. The Debian resource compiler reports API 29 for the framework resources. The manifest targets API 35 and requires API 26.
 
-The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.0.1.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
+The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.0.2.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
 
 ## Limits
 

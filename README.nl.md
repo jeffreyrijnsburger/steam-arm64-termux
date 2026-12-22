@@ -8,6 +8,8 @@ Deze onafhankelijke fork onderzoekt hoe je Windows-games op een ARM64-telefoon s
 
 **Installatie op Android** — Kies `WinBox-Pad-2.0.1.apk`. In versie 2.0 stond de resourcetabel op de verkeerde positie. Je kunt dezelfde ontvanger en koppelcode blijven gebruiken. Laat de beveiliging van je toestel aan.
 
+**Testversie 2.0.2** opent een eigen klein venster voor de controller en probeert na een verbindingsfout opnieuw contact te maken. Zie de [uitleg en teststappen](winbox-pad/README.md#nederlands). De openbare download hieronder bevat nog 2.0.1.
+
 ## Wat is er anders en wat heb ik eraan?
 
 | Onderdeel | Wat verandert er? | Wat merk je daarvan? |

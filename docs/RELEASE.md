@@ -2,6 +2,10 @@
 
 The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.2.1` ships WinBox Pad 2.0.1, version code 3, package `io.github.jeffreyrijnsburger.winboxpad`.
 
+## Development build for v0.2.2
+
+WinBox Pad 2.0.2 (code 4) has the same package and signing certificate as 2.0.1. The signed candidate SHA-256 is `d5c57e0c9a9d78a9c649943572a9b04f73c4c0c39381293c4a5f01dd7d06e192`. The uncompressed resource table starts at byte 1732. Use the same checks below with the candidate filename. Verify pairing survives an in-place update and check physical button input after two minutes with Quick Settings collapsed. The candidate still needs that on-device test and public download verification.
+
 ## Verify the public Android package
 
 Download `WinBox-Pad-2.0.1.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1). Run the following in a directory containing those files.
@@ -21,7 +25,7 @@ Compare the **certificate** digest. Check the final signed APK with `python3 win
 
 ## Local and CI tests
 
-From the checkout run `bash tests/ci.sh`. Requirements are Python 3.11+, Bash, Git, GCC, glibc, JDK 17, SDL2 2.24+ and libcrypto development files. The suite validates the pinned manifest format, unsafe archive path rejection, the GUI guard, the Android permission list, Wine prefix separation and the live/closed localhost fixture. Java generates a sample frame, C checks it and returns an authenticated acknowledgement for Java to verify. Tests include stale, malformed, tampered and duplicate messages.
+From the checkout run `bash tests/ci.sh`. Requirements are Python 3.11+, Bash, Git, GCC, glibc, JDK 17, SDL2 2.24+ and libcrypto, X11, XRender, XComposite, XDamage and XTest development files. The suite validates the pinned manifest format, unsafe archive path rejection, the GUI guard, the Android permission list, Wine prefix separation and the live/closed localhost fixture. Java generates a sample frame, C checks it and returns an authenticated acknowledgement for Java to verify. Tests include stale, malformed, tampered and duplicate messages.
 
 The `test` workflow runs on Ubuntu 24.04 with read-only repository access. It does not sign Android releases or authenticate to Steam. A green check does not stand in for a real device test.
 

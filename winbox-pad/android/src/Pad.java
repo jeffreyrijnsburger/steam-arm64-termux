@@ -12,7 +12,8 @@ final class Pad {
     private final Handler ui=new Handler(Looper.getMainLooper());
     private final short[] axes={0,0,0,0,-32768,-32768};
     private int buttons,hat,dev=-1;
-    private boolean lt,rt,dirty,active;
+    private boolean lt,rt,dirty;
+    private volatile boolean active;
     private long sent;
     private volatile long ack;
     private volatile String issue="";
@@ -74,12 +75,31 @@ final class Pad {
         }
     }
     private void stream(){
+        try{
+            while(active){
+                try{
+                    connected();
+                    return;
+                }catch(java.io.IOException transientError){
+                    ack=0;
+                    issue="Opnieuw verbinden…";
+                    for(int i=0;i<10 && active;i++)Thread.sleep(100);
+                }
+            }
+        }catch(InterruptedException stopped){
+            Thread.currentThread().interrupt();
+        }catch(Exception fatal){
+            issue="Verbinding mislukt";
+        }
+    }
+    private void connected() throws Exception {
         try(DatagramSocket socket=new DatagramSocket(null)){
             InetAddress ip=InetAddress.getByAddress(new byte[]{127,0,0,1});
             Wire wire=new Wire(code(label.getContext()));
             socket.bind(new InetSocketAddress(ip,0));
             socket.connect(ip,44784);
-            socket.setSoTimeout(16);
+            issue="";
+            sent=0;
             byte[] copy=new byte[58],reply=new byte[45];
             DatagramPacket tx=new DatagramPacket(copy,copy.length,ip,44784),rx=new DatagramPacket(reply,reply.length);
             while(true){
@@ -113,7 +133,7 @@ final class Pad {
                 }
                 Thread.sleep(8);
             }
-        }catch(Exception e){issue="Verbinding mislukt";}
+        }
     }
     boolean key(KeyEvent e){
         if(!active || !isPad(e.getDevice()))return false;
