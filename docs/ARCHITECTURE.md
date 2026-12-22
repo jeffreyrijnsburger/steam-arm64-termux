@@ -31,6 +31,8 @@ The helper is a compatibility check for cooperating processes. A process with th
 
 The optional [AAudio route](AUDIO.md) selects one of two cookie-authenticated local endpoints before launching Wine. It uses a separate native Termux process to reach Android audio.
 
+The [PPSSPP adapter](PPSSPP.md) shares the local receiver with Wine. It drains a bounded number of packets on SDL event calls, releases input on a timeout and checks keyboard focus before forwarding snapshots. A separate library directory keeps the original SDL bundle intact.
+
 ## Controller protocol
 
 In 2.0.1 a Quick Settings service owned the input dialog. Destroying that service dismissed the dialog and stopped the sender. A user observed a stop after about a minute. Android lifecycle logs were unavailable, so the cause on that device is unconfirmed. In 2.0.2 the service [launches an activity](https://developer.android.com/develop/ui/views/quicksettings-tiles#handle-taps) using an explicit intent and, on Android 14+, an immutable PendingIntent. Only this app can directly launch the panel. The panel is separate from the setup task. It sends while resumed, clears input on pause and has no background capture service. The sender retries I/O failures after about one second while active. Other errors still stop it. A check mark reports fresh authenticated replies.

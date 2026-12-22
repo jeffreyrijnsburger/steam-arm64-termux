@@ -32,3 +32,19 @@ gcc -std=gnu11 -Wall -Wextra -Werror tests/view-fit.c -o "$testroot/fit"
 python3 -B tests/view.py
 local/view/build "$testroot/winbox-view"
 echo 'WinBox viewer build, dimensions and window selection OK'
+bash -n local/ppsspp/build
+gcc -O2 -Wall -Wextra -Werror tests/ppsspp.c -o "$testroot/ppsspp-test" -lSDL2 -lcrypto -ldl
+"$testroot/ppsspp-test"
+(
+    export HOME="$testroot/psp-home"
+    source local/ppsspp/session.sh
+    ini="$HOME/.config/ppsspp/PSP/SYSTEM/controls.ini"
+    mkdir -p "$(dirname "$ini")"
+    printf 'L = 1-45,10-194\nR = custom\n' >"$ini"
+    ppsspp_shoulders
+    ppsspp_shoulders
+    grep -Fxq 'L = 1-45,10-194,10-193' "$ini"
+    grep -Fxq 'R = custom' "$ini"
+    grep -Fxq 'L = 1-45,10-194' "$ini.before-pad"
+    if ppsspp_controller; then exit 1; fi
+)

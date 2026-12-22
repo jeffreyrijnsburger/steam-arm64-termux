@@ -1,0 +1,21 @@
+#!/bin/bash
+# Build against a private copy of the exact SDL2 used by the emulator.
+set -euo pipefail
+umask 077
+cd "$(dirname "$(realpath "$0")")"
+sdl=${1:-/opt/emu/ppsspp/shared/lib/libSDL2-2.0.so.0}
+out=${2:-"$HOME/.local/opt/ppsspp-pad/sdl"}
+[[ $sdl = /* && $out = /* && -f $sdl && -r $sdl && ! -L $out ]]
+patcher=${PATCHELF:-patchelf}
+[[ $("$patcher" --print-soname "$sdl") == libSDL2-2.0.so.0 ]]
+pkg-config --atleast-version=2.24 sdl2
+mkdir -p "$out"
+export TMPDIR="$out"
+dir=$(mktemp -d "$out/build.XXXXXXXX")
+cp -L "$sdl" "$dir/pad-original.so"
+"$patcher" --set-soname pad-original.so "$dir/pad-original.so"
+gcc -O2 -Wall -Wextra -Werror -fPIC -shared controller.c -o "$dir/libSDL2-2.0.so.0" \
+    -L"$dir" -Wl,-soname,libSDL2-2.0.so.0 -Wl,-rpath,'$ORIGIN' -Wl,-z,relro,-z,now \
+    -l:pad-original.so -ldl -lcrypto
+mv "$dir/pad-original.so" "$dir/libSDL2-2.0.so.0" "$out/"
+rmdir "$dir"
