@@ -1,61 +1,23 @@
 # Contributing
 
-This project is an experimental compatibility layer for running the official
-ARM64 Steam client and legitimately owned games on Termux. Keep changes small,
-reviewable, and reproducible.
+People and AI agents are welcome to contribute code, documentation, tests, translations and reviews. AI assistance is explicitly allowed. The person submitting a change remains responsible for the result, its licenses and its test evidence.
 
-## Never commit private or redistributable inputs
+## Before opening a pull request
 
-Do not commit or attach:
+1. Read [README.md](README.md), [SECURITY.md](SECURITY.md) and [AGENTS.md](AGENTS.md). Use a feature branch in this fork. Check the base repository before submitting a PR. GitHub may otherwise suggest the original project.
+2. Keep the change focused. Use an English semantic title such as `fix(pad): drain delayed acknowledgements`. Explain the user-visible difference and what you tested. Distinguish a device test from a simulation. List untested hardware.
+3. Run `bash tests/ci.sh` with Bash, Python 3.11+, JDK 17, GCC, SDL2 development headers and OpenSSL development headers. This uses synthetic data. No Steam account, Android device or signing key is needed. Hardware-specific changes need the relevant manual checks described in [docs/RELEASE.md](docs/RELEASE.md).
+4. Update English and Dutch guides for user-facing changes. Keep command names, file paths and security warnings consistent. Do not copy upstream installation advice into this fork without checking it against the current launcher.
+5. Review the diff for tokens, cookies, personal paths, APKs and private material. Never upload captures of login screens. Use [private reporting](SECURITY.md) for security issues.
 
-- Steam login data, sentry files, cookies, account identifiers, auth tickets,
-  private keys, or unredacted user logs;
-- Valve client binaries, installed games, Ubuntu package payloads, DXVK or
-  vkd3d-proton release binaries;
-- a copied `steamworks_sdk_*` tree or locally built `lsteamclient.so`;
-- build caches, Wine prefixes, core dumps, `.orig`/`.rej` files, or test output.
+## Protected main
 
-Upstream components must stay download-only and be pinned by revision, size,
-and SHA-256 where the upstream format permits it.
+Every change goes through a pull request, including changes by admins. The branch must be current with main. The GitHub Actions `test` job must succeed and conversations must be resolved. Squash merge keeps history linear. No second person's approval is required by the branch rule. Force pushes and branch deletion are disabled. Do not bypass these settings or weaken the checks to land a change.
 
-## Steamworks bridge boundary
+## Licensing and account integrity
 
-Bridge methods may marshal calls to the user's real, authenticated Steam
-session. They must not fabricate ownership, CD keys, account identity,
-authentication tickets, entitlements, or anti-cheat state. Do not add
-credential interception or a Steam service reimplementation. Tests should use
-the caller's own account and software and should log only bounded,
-non-sensitive diagnostics.
+Contributions to original code follow the [MIT license](LICENSE). Keep original third-party notices and the [licensing map](LICENSING.md). Do not publish Valve client binaries, Steamworks SDKs, game files, Wine prefixes, system packages or private runtime dumps. Do not fabricate game ownership, tickets, entitlements, process ownership or anti-cheat state. Changes to the Steam bridge require independent review. The bridge remains disabled in this fork.
 
-## Before proposing a change
+## Nederlands
 
-Run the source-only checks:
-
-```sh
-bash -n ./*.sh public-source/glibc/*.sh public-source/lsteamclient/*.sh
-./make-public-package.sh --check
-./make-glibc-source-package.sh --check
-./build-public-native.sh --check
-./make-public-source-tree.sh --check
-```
-
-Native bridge changes also require a clean reproducible rebuild with a legally
-obtained Steamworks SDK 1.54 header directory supplied through
-`STEAMWORKS_SDK_DIR`. `lsteamclient` changes must be regenerated as the
-standalone public patch, applied to the locked pristine Proton revision, and
-built successfully without an SDK tree in the public checkout.
-
-After the implementation has stopped changing, maintainers refresh and verify
-the two publication locks explicitly:
-
-```sh
-./refresh-public-lsteamclient-patch.sh --write
-./refresh-public-lsteamclient-patch.sh --check
-./refresh-public-native-locks.sh --write
-./refresh-public-native-locks.sh --check
-```
-
-The top-level `LICENSE` covers original project contributions unless a file
-states another license. Contributors must only submit material they have the
-right to license and distribute. Upstream-derived files retain their upstream
-terms.
+Bijdragen met AI zijn toegestaan. Controleer zelf de wijzigingen, licenties en tests. Werk op een aparte branch en open een pull request naar deze fork. Beschrijf duidelijk wat er verandert en wat je op een toestel of met simulatie hebt getest. De beveiliging van `main` geldt ook voor beheerders.

@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eo pipefail
+umask 077
+ulimit -c 0
+s=/root/.local/opt/steam-arm64
+w=/root/.local/opt/winbox
+case "${1:-}" in
+    run|waitforexitandrun) shift ;;
+    getcompatpath) echo "$s/games/prefix"; exit 0 ;;
+    *) echo 'Alleen run of waitforexitandrun met een lokale .exe wordt ondersteund.' >&2; exit 2 ;;
+esac
+[[ $# -ge 1 && -f $1 && ${1,,} == *.exe ]] || exit 2
+exe=$(realpath -e -- "$1")
+shift
+[[ -d $s/games/prefix/drive_c && -x $w/bin/box64 ]] || exit 1
+# Do not inject client libraries or Steam overlay into Wine.
+unset LD_PRELOAD LD_LIBRARY_PATH STEAM_TMP STEAM_RUNTIME
+pad=$(realpath "$(dirname "$(realpath "$0")")/../../winbox-pad")
+export WINBOX_PAD_KEY="$HOME/.config/winbox-pad-2/token-v2"
+unset WINBOX_CONTROLLER
+if [[ -f $WINBOX_PAD_KEY && ! -L $WINBOX_PAD_KEY && -f $pad/build/lib/libSDL2-2.0.so.0 ]]; then
+    export WINBOX_CONTROLLER=1
+fi
+source "$w/env.sh"
+if [[ ${WINBOX_CONTROLLER:-0} == 1 ]]; then
+    export LD_LIBRARY_PATH="$pad/build/lib:${LD_LIBRARY_PATH:-}"
+fi
+export HOME="$s/games/home" WINEPREFIX="$s/games/prefix" TMPDIR="$s/games/tmp"
+export XDG_RUNTIME_DIR="$s/games/run" XDG_CACHE_HOME="$HOME/.cache"
+export DXVK_LOG_PATH="$s/games/logs" BOX64_NORCFILES=1
+export TEMP="$TMPDIR" TMP="$TMPDIR" BOX64_MAXCPU=3
+cd -- "$(dirname -- "$exe")"
+# Use the prefix’s Windows path for the PE file. Wine may still use start.exe.
+[[ $(readlink "$WINEPREFIX/dosdevices/z:") == / ]] || exit 1
+exec "$w/bin/box64" "$w/wine/bin/wine" "Z:${exe//\//\\}" "$@"

@@ -42,7 +42,7 @@ int open(const char *path, int flags, ...)
     char mapped[4096];
     mode_t mode = 0;
     RESOLVE(open);
-    if (flags & (O_CREAT | O_TMPFILE)) {
+    if ((flags & O_CREAT) || (flags & O_TMPFILE) == O_TMPFILE) {
         va_list ap;
         va_start(ap, flags);
         mode = va_arg(ap, mode_t);
@@ -60,7 +60,7 @@ int open64(const char *path, int flags, ...)
     char mapped[4096];
     mode_t mode = 0;
     RESOLVE(open64);
-    if (flags & (O_CREAT | O_TMPFILE)) {
+    if ((flags & O_CREAT) || (flags & O_TMPFILE) == O_TMPFILE) {
         va_list ap;
         va_start(ap, flags);
         mode = va_arg(ap, mode_t);
@@ -224,4 +224,41 @@ int rename(const char *oldpath, const char *newpath)
     oldpath = redirect_path(oldpath, old_mapped, sizeof(old_mapped));
     newpath = redirect_path(newpath, new_mapped, sizeof(new_mapped));
     return oldpath && newpath ? real_rename(oldpath, newpath) : -1;
+}
+
+
+int remove(const char *path)
+{
+    static int (*real_remove)(const char *);
+    char mapped[4096];
+    RESOLVE(remove);
+    path = redirect_path(path, mapped, sizeof(mapped));
+    return path ? real_remove(path) : -1;
+}
+
+int unlinkat(int fd, const char *path, int flags)
+{
+    static int (*real_unlinkat)(int, const char *, int);
+    char mapped[4096];
+    RESOLVE(unlinkat);
+    path = redirect_path(path, mapped, sizeof(mapped));
+    return path ? real_unlinkat(fd, path, flags) : -1;
+}
+
+int stat64(const char *path, struct stat64 *st)
+{
+    static int (*real_stat64)(const char *, struct stat64 *);
+    char mapped[4096];
+    RESOLVE(stat64);
+    path = redirect_path(path, mapped, sizeof(mapped));
+    return path ? real_stat64(path, st) : -1;
+}
+
+int lstat64(const char *path, struct stat64 *st)
+{
+    static int (*real_lstat64)(const char *, struct stat64 *);
+    char mapped[4096];
+    RESOLVE(lstat64);
+    path = redirect_path(path, mapped, sizeof(mapped));
+    return path ? real_lstat64(path, st) : -1;
 }

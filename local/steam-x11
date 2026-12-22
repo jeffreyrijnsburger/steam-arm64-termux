@@ -1,0 +1,12 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+umask 077
+prefix=/data/data/com.termux/files/usr
+base=$prefix/var/lib/proot-distro/containers/debian/rootfs/root/.local/opt/steam-arm64
+[[ -d $base/tmp && -S $prefix/tmp/.X11-unix/X1 && ${DISPLAY:-:1} == :1 ]] || exit 1
+args=(--no-kill-on-exit --work-dir /root --env DISPLAY=:1 --env STEAM_DESKTOP_NOTICE=1
+      --bind "$base/tmp:/tmp" --bind "$prefix/tmp/.X11-unix/X1:/tmp/.X11-unix/X1")
+if [[ -n ${XAUTHORITY:-} && -r $XAUTHORITY ]]; then
+    args+=(--bind "$XAUTHORITY:/mnt/steam-xauthority" --env XAUTHORITY=/mnt/steam-xauthority)
+fi
+exec "$prefix/bin/proot-distro" login "${args[@]}" debian -- /root/.local/bin/steam-arm64

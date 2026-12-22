@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Steam ARM64 (experimenteel)
+Comment=Steam voor de Adreno 830. De browserisolatie werkt op dit toestel niet.
+Exec=/data/data/com.termux/files/home/.local/bin/steam-arm64-x11
+Icon=applications-games
+Terminal=false
+Categories=Game;
+StartupNotify=false

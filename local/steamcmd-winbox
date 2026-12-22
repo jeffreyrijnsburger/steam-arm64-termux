@@ -1,0 +1,14 @@
+#!/bin/bash
+set -eo pipefail
+umask 077
+ulimit -c 0
+s=/root/.local/opt/steam-arm64/cli
+w=/root/.local/opt/winbox
+[[ $# == 0 || ( $# == 1 && $1 == +quit ) ]] || { echo 'Start interactief met steamcmd-winbox. Geef geen inloggegevens mee als argument.' >&2; exit 2; }
+unset LD_PRELOAD LD_LIBRARY_PATH STEAM_TMP STEAM_RUNTIME WINBOX_CONTROLLER
+source "$w/env.sh"
+export HOME="$s/home" WINEPREFIX="$s/prefix" TMPDIR="$s/tmp" TEMP="$s/tmp" TMP="$s/tmp"
+export XDG_RUNTIME_DIR="$s/run" XDG_CACHE_HOME="$HOME/.cache"
+export DXVK_LOG_PATH="$s/logs" BOX64_NORCFILES=1 BOX64_MAXCPU=2 WINEDEBUG=-all BOX64_LOG=0 DXVK_LOG_LEVEL=error
+cd "$s/prefix/drive_c/SteamCMD"
+exec nice -n 10 "$w/bin/box64" "$w/wine/bin/wine" 'C:\SteamCMD\steamcmd.exe' "$@"

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=OpenTTD (Windows x86)
+Comment=Start OpenTTD 16.0 via WinBox
+Exec=/data/data/com.termux/files/home/.local/bin/openttd-winbox-x11
+Icon=applications-games
+Terminal=false
+Categories=Game;StrategyGame;
+StartupNotify=false
+Actions=Software;
+
+[Desktop Action Software]
+Name=Start met softwareweergave
+Exec=/data/data/com.termux/files/home/.local/bin/openttd-winbox-x11 --software

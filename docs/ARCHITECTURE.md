@@ -1,0 +1,56 @@
+# Architecture and evidence
+
+## Two independent paths
+
+```text
+Local Windows EXE → Box64 + x86-64 Wine/WoW64 → DXVK or Zink → Turnip → Adreno
+Steam ARM64 → SteamWebHelper → two localhost connections → Steam client and UI
+Android gamepad → WinBox Pad 2 → loopback UDP → virtual SDL2 controller → Wine XInput
+```
+
+The Steam transport is a control path. A working transport alone says nothing about a particular game's license or GPU compatibility. Standalone games can run without Steam. Valve's Proton uses Wine plus additional runtime integration. The WinBox tool here supplies a launcher, not a complete Proton implementation.
+
+## Why Steam rejected the interface
+
+Steam accepted TCP connections from localhost, then asked which process had opened them. The original launch reported a missing `lsof`. Android denied access to the normal connection table on this device. The upstream diagnostic helper identifies a process by its command line and emits a fixed target port. The two real destination ports in the successful test were different.
+
+1. [steam-unix-socket-shim.c](../steam-unix-socket-shim.c) observes the result of the browser network service's own `connect` call. It leaves network traffic intact.
+2. [local/loopback.c](../local/loopback.c) limits recording to IPv4 loopback TCP from Chromium's NetworkService. It stores two ports, the PID, the file descriptor and the socket inode in a private directory. It records no request payload.
+3. A helper named `lsof` in the Steam-only PATH understands one exact query. It checks the helper and parent executable identities, process ancestry, UID and live socket inode. Unknown or closed connections return failure. Nothing is installed in `/usr/bin`.
+4. The test recorded two live connections, a connected UI status and the sign-in window. No credentials were entered. A standalone fixture checks both the live socket and rejection after closure.
+
+The helper is a compatibility check for cooperating processes. A process with the same Android app UID and write access to this installation can tamper with its files. The helper is not an operating-system isolation boundary.
+
+## Runtime details
+
+- The path shim redirects supported temporary-file operations into the Steam directory. The X11 client can connect to display `:1`. The host launcher uses a separate temporary directory and binds the active X11 socket. These measures reduce accidental interference. They do not confine malicious processes.
+- The robust-list shim supplies the pthread-compatible list expected by Steam when the kernel call is unavailable. The synthetic list does not give the process full kernel robust-futex semantics.
+- The GPU query uses the WinBox dynamic loader because the Vulkan driver requires a newer glibc than Debian 12 supplies. This keeps the loader change local to `steamsysinfo`. That query reported Turnip and the Adreno 830. Other Steam graphics probes reported missing ARM32 components or initialization errors. The game tests are independent.
+- [The launcher](../local/steam-arm64) runs under the actual nonzero app UID, sets no-new-privileges, and requires evidence that a child obtained new user and PID namespaces. A recorded automatic browser fallback blocks startup. The reference phone failed the namespace check. The login window predates this final guard.
+
+## Controller protocol
+
+The Android app sends to `127.0.0.1:44784`. The Linux receiver binds only to that address. All integers use little-endian byte order. Each installation shares a randomly generated 16-byte key through manual pairing. The key stays off the wire.
+
+| Offset | Length | Controller snapshot |
+| --- | --- | --- |
+| 0 | 4 | ASCII `WBP2` |
+| 4 | 8 | Android elapsed realtime in nanoseconds, including sleep |
+| 12 | 2 | Button mask, with bit 15 requesting acknowledgement |
+| 14 | 12 | Six signed 16-bit axes in left X, left Y, right X, right Y, left trigger, right trigger order |
+| 26 | 32 | HMAC-SHA-256 of the preceding 26 bytes |
+
+The receiver checks the length, version, clock, message tag and monotonic order for the running process. Messages older than 800 ms, duplicates and future timestamps are rejected. After an input gap the virtual controller returns to neutral. The acknowledgement contains `WBA2`, the received timestamp and an HMAC over those 12 bytes. The app drains delayed replies while checking that the timestamp matches its current request. It limits waiting to eight replies within roughly 24 ms.
+
+The tag authenticates the message. Button data is not confidential. An application controlling the same device may interfere with availability. Pairing cannot protect a compromised Android or Termux environment.
+
+## Evidence and limits
+
+The reference system used Debian 12 ARM64 under PRoot, Termux:X11 with LXQt, Box64, Wine 11 WoW64, DXVK 2.7.1 and an Adreno 830. The public source integrates those components. It does not redistribute the runtime.
+
+| Check | Observation | Unverified |
+| --- | --- | --- |
+| Steam build 1797451042 | Eight core files matched pinned archives. Both IPC channels connected. | Safe browser login, Steam library gameplay, Proton |
+| SteamCMD build 1797452023 | Valve signatures verified for the client and steamclient64.dll. Anonymous metadata lookup succeeded. | Personal account downloads |
+| Direct3D and OpenGL | Direct3D 11 probes passed in x86 and x86-64. The OpenTTD 16.0 Windows x86 menu rendered through OpenGL. | Long sessions and other games |
+| WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. | Physical controllers, Android tile behavior and input latency |

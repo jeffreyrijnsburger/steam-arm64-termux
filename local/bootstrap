@@ -1,0 +1,20 @@
+#!/bin/bash
+# Only for initial installation on this Debian/Termux system.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+s=/root/.local/opt/steam-arm64
+[[ ! -e $s/client && ! -L $s/client ]] || { echo "Steam client directory already exists" >&2; exit 1; }
+local/build
+export TMPDIR="$s/tmp"
+debian_library() {
+    local package=$s/downloads/${1##*/}
+    curl --proto '=https' -fsS --max-time 120 -o "$package" "https://deb.debian.org/debian/pool/main/$1"
+    echo "$2  $package" | sha256sum --check -
+    dpkg-deb -x "$package" "$s/extra"
+}
+debian_library g/gtk+2.0/libgtk2.0-0_2.24.33-2+deb12u1_arm64.deb d035cfd259b330a641a6b7310748ba2f42903b795d4923fa4fb23bacb872ac07
+debian_library n/network-manager/libnm0_1.42.4-1+deb12u1_arm64.deb 8a5742ae8c61479bffc17759875bf2a3e28666e1704099282d9dd9d18e200674
+debian_library v/vulkan-loader/libvulkan1_1.3.239.0-1_arm64.deb 3a21d49fef3a9799a21ffd5faa5bd7a1bd35604417cd9f5cf74155afd3b5282e
+python3 reference-steamclienttermux/scripts/bootstrap-steam-arm64-client.py --lock local/arm64.json install --cache "$s/downloads" --destination "$s/client"
+chmod 700 "$s/client/steamrtarm64/steam"

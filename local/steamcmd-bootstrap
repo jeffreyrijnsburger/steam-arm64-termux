@@ -1,0 +1,18 @@
+#!/bin/bash
+# Checked Windows x64 SteamCMD seed from Valve's public steam_cmd_win64 manifest.
+set -euo pipefail
+umask 077
+s=/root/.local/opt/steam-arm64/cli
+d=$s/prefix/drive_c/SteamCMD
+[[ -d $s/prefix/drive_c/windows && ! -e $d && ! -L $d ]] || { echo 'Missing prefix or existing SteamCMD directory' >&2; exit 1; }
+export TMPDIR="$s/tmp"
+work=$(mktemp -d "$TMPDIR/bootstrap.XXXXXXXX")
+cd "$work"
+curl --proto '=https' --max-time 120 --max-filesize 3249916 -fsS \
+  https://client-update.steamstatic.com/steamcmd_win64.zip.a71e16b747e6b803c3789dd8f04e17286cf0508f -o cli.zip
+echo '61b6275470ae04f70d21c8a1407085cb755113e4bf4ef857ef68a74f91c4a8aa  cli.zip' | sha256sum -c -
+unzip -p cli.zip steamcmd.exe > steamcmd.exe
+echo 'db8237d62580852a2d8e963a968a965efee3f859bf9d7dd289499da6c1a3b788  steamcmd.exe' | sha256sum -c -
+osslsigncode verify -CAfile /etc/ssl/certs/ca-certificates.crt -in steamcmd.exe
+mkdir "$d"
+install -m700 steamcmd.exe "$d/steamcmd.exe"

@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+s=/root/.local/opt/steam-arm64
+export TMPDIR="$s/tmp"
+for script in local/{bootstrap,build,steam-arm64,steam-x11,steamcmd-winbox,openttd-winbox,winbox/launch}; do
+    bash -n "$script"
+done
+if grep -Eq -- 'no-sandbox|no-cef-sandbox|noverifyfiles|trusted=yes' local/{bootstrap,steam-arm64,steam-x11,steamcmd-winbox,openttd-winbox,winbox/launch}; then exit 1; fi
+python3 - <<'PY'
+from pathlib import Path
+import runpy
+b = runpy.run_path('reference-steamclienttermux/scripts/bootstrap-steam-arm64-client.py')
+b['load_lock'](Path('local/arm64.json'))
+for path in ('../etc/test','c:/Windows','/tmp/foo',r'root\..\x','a//b'):
+    try:
+        b['normalized_member'](path)
+    except b['BootstrapError']:
+        continue
+    raise SystemExit('Unsafe member accepted')
+print('Archive paths OK')
+PY
+export LD_PRELOAD="$s/lib/paths.so" STEAM_TMP="$s/tmp"
+timeout 3 xdpyinfo -display :1 >/dev/null
+# Redirect inspection uses stat only. Never create or remove a shared temporary file.
+python3 - <<'PY'
+import os
+if not os.path.samefile('/tmp',os.environ['STEAM_TMP']):
+    raise SystemExit('Unexpected tmp directory')
+print('Temp and display OK')
+PY

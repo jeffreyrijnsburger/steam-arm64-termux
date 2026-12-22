@@ -1,0 +1,14 @@
+"compatibilitytools"
+{
+    "compat_tools"
+    {
+        "winbox_adreno830"
+        {
+            "install_path" "."
+            "display_name" "WinBox Adreno 830 + Pad (experimenteel)"
+            "from_oslist" "windows"
+            "to_oslist" "linux"
+            "priority" "-90"
+        }
+    }
+}

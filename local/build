@@ -1,0 +1,16 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+s=/root/.local/opt/steam-arm64
+mkdir -p "$s"/{build,downloads,run,logs,home,tmp,lib}
+export TMPDIR="$s/tmp"
+for n in libvulkan.so libvulkan.so.1; do ln -sfn "$s/extra/usr/lib/aarch64-linux-gnu/libvulkan.so.1" "$s/lib/$n"; done
+gcc -Wall -O2 -fPIC -shared -o "$s/lib/paths.so.new" steam-{path,unix-socket,sysv}-shim.c local/loopback.c local/topology.c -ldl
+mv "$s/lib/paths.so.new" "$s/lib/paths.so"
+gcc -Wall -O2 -fPIC -shared -o "$s/lib/robust.so.new" \
+    reference-termux-glibc-compat/src/robust_shim{.c,_aarch64.S} -ldl
+mv "$s/lib/robust.so.new" "$s/lib/robust.so"
+mkdir -p "$s/bin" "$s/run/loopback"
+gcc -Wall -O2 -DLOOKUP local/loopback.c -o "$s/bin/lsof.new"
+mv "$s/bin/lsof.new" "$s/bin/lsof"
