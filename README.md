@@ -1,14 +1,16 @@
 # Steam ARM64 for Termux · Adreno and WinBox Pad
 
-[Lees dit in het Nederlands](README.nl.md) · [WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
+[WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
 
 This community fork explores two ways to play Windows games on an ARM64 Android device. The first runs a trusted Windows executable through Box64, Wine and the Adreno GPU. The second connects Valve's Linux ARM64 Steam client to the same runtime. WinBox Pad 2 turns one Android gamepad into a virtual controller for Wine.
 
 **Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. A separate Windows Steam client hosted by Madeira Dock reached the [Devil May Cry 4 SE menu](docs/DMC4SE.md). The new fullscreen viewer supports existing installations. Proton remains untested. This is an experimental integration for an existing setup. It is independent of Valve.
 
-**Android installation** — Choose `WinBox-Pad-2.3.0.apk`. Version 2.0 had a misaligned resource table. Pairing is unchanged. Earlier receivers still handle the controls. Keep device security enabled.
+<img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
-**WinBox Pad 2.3.0** opens the gamepad panel from the Android app. On DeX, launch **WinBox Pad 2** and choose **Controller starten**. Your saved pairing remains available between sessions. Update the APK and rebuild the receiver. Enable **Controllertrilling** in the app and use **Trilling testen** to check the controller. Android must expose a motor on the connected gamepad. The phone itself stays silent.
+**Android installation** — Choose `WinBox-Pad-2.4.0.apk`. Version 2.0 had a misaligned resource table. Pairing is unchanged. Earlier receivers still handle the controls. Keep device security enabled.
+
+**WinBox Pad 2.4.0** shows the local connection, controller name and live inputs separately. Choose **PlayStation-symbolen** to use DualSense labels on the touch panel. On DeX, launch **WinBox Pad 2** and choose **Controller starten**. Your saved pairing remains available between sessions. Update the APK and rebuild the receiver. Enable **Controllertrilling** in the app and use **Trilling testen** to check the controller. Android must expose a motor on the connected gamepad. The phone itself stays silent.
 
 The on-screen controls also work without a physical controller. The Quick Settings button is optional. Tap **OSD** to play with touch or see your physical inputs. **OSD uit** hides the controls while the physical pad stays connected. [Controls and limitations](winbox-pad/README.md#english).
 
@@ -33,7 +35,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.5.0) **and** build its Linux receiver. |
+| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.6.0) **and** build its Linux receiver. |
 | Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |

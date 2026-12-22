@@ -1,8 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.jeffreyrijnsburger.winboxpad" android:versionCode="7" android:versionName="2.3.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.jeffreyrijnsburger.winboxpad" android:versionCode="8" android:versionName="2.4.0">
  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
  <uses-permission android:name="android.permission.INTERNET"/>
  <uses-permission android:name="android.permission.VIBRATE"/>
- <application android:allowBackup="false" android:label="WinBox Pad 2" android:icon="@drawable/pad" android:theme="@android:style/Theme.Material.NoActionBar">
+ <application android:allowBackup="false" android:label="WinBox Pad 2" android:icon="@mipmap/launcher" android:roundIcon="@mipmap/launcher" android:theme="@android:style/Theme.Material.NoActionBar">
   <activity android:name=".Setup" android:exported="true" android:resizeableActivity="true">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>

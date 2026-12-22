@@ -19,10 +19,10 @@ public final class PadPanel extends Activity {
     private TextView chip(String title,int color){
         TextView view=new TextView(this);
         GradientDrawable bg=new GradientDrawable();
-        bg.setColor(color);bg.setCornerRadius(dp(13));
+        bg.setColor(color);bg.setCornerRadius(dp(16));
         view.setBackground(bg);
         view.setPadding(dp(9),0,dp(9),0);view.setGravity(Gravity.CENTER);
-        view.setMinHeight(dp(44));view.setMinimumWidth(dp(54));
+        view.setMinHeight(dp(48));view.setMinimumWidth(dp(54));
         view.setTextSize(13);view.setSingleLine(true);view.setTextColor(0xfff0f7ff);
         view.setText(title);view.setFilterTouchesWhenObscured(true);
         return view;
@@ -44,12 +44,12 @@ public final class PadPanel extends Activity {
         root.setFitsSystemWindows(true);
         LinearLayout bar=new LinearLayout(this);
         bar.setMotionEventSplittingEnabled(true);
-        status=chip("WinBox",0xda132436);
+        status=chip("WinBox",0xeb171c33);
         status.setEllipsize(TextUtils.TruncateAt.END);
-        status.setMaxWidth(dp(158));
-        toggle=chip("OSD",0xe2225260);
+        status.setMaxWidth(dp(145));
+        toggle=chip("OSD",0xff5240c9);
         toggle.setOnClickListener(v->showControls(!expanded));
-        TextView stop=chip("Stop",0xe2512532);
+        TextView stop=chip("Stop",0xf16a283d);
         stop.setOnClickListener(v->finish());
         bar.addView(status,new LinearLayout.LayoutParams(-2,-2,1));
         for(TextView view:new TextView[]{toggle,stop}){
@@ -70,6 +70,7 @@ public final class PadPanel extends Activity {
         }else if(pad!=null)overlay.attach(pad);
         overlay.setVisibility(show?View.VISIBLE:View.GONE);
         toggle.setText(show?"OSD uit":"OSD");
+        toggle.setSelected(show);
         toggle.setContentDescription(show?"Verberg aanraakknoppen":"Toon aanraakknoppen");
         int size=show?WindowManager.LayoutParams.MATCH_PARENT:WindowManager.LayoutParams.WRAP_CONTENT;
         getWindow().setLayout(size,size);

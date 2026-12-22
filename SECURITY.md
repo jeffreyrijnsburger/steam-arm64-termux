@@ -17,7 +17,3 @@ Do not post account credentials, QR codes, auth tickets, SteamIDs, pairing codes
 - **Updates.** Review changed checksums against trusted sources. Steam updates itself after bootstrap. The local audit covers a subset of files from a particular build. It is not an audit of every dependency or future update.
 
 The Android app's setup field is masked, excluded from autofill and saved instance state, and protected against ordinary screenshots. Backup is disabled. Pairing data lives in private Android preferences and a mode-0600 file on Debian. Rooted or compromised devices and other code running with the same UID can still expose these files.
-
-## Nederlands
-
-Voer geen inloggegevens in als Steam de browserisolatie uitschakelt. De fout in de lokale verbinding is opgelost. Het geteste Android-systeem biedt onvoldoende isolatie voor het grafische aanmeldvenster. De starter stopt daarom met code 78. Een aparte Wine-map beschermt niet tegen schadelijke software. Deel nooit de koppelcode, QR-codes of onbewerkte logs. Meld beveiligingsproblemen via het besloten GitHub-formulier hierboven.

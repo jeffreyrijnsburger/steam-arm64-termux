@@ -106,3 +106,16 @@ assert 'FLAG_SECURE' in setup and 'IMPORTANT_FOR_AUTOFILL_NO' in setup
 assert 'getPrimaryClip' not in setup and 'android.R.id.pasteAsPlainText' in setup
 assert 'form.setVisibility(saved?View.GONE:View.VISIBLE)' in setup
 print("Direct controller launch, stored pairing and explicit paste checks OK")
+
+# Keep the adaptive launcher independent of the single-color Android tile.
+application=manifest.find("application")
+assert application.get(ns+"icon")=="@mipmap/launcher"
+assert application.find("service").get(ns+"icon")=="@drawable/pad"
+res=Path("winbox-pad/android/res")
+layers=ElementTree.parse(res/"mipmap-anydpi-v26/launcher.xml")
+for layer in ("foreground","background"):
+    icon=layers.find(layer).get(ns+"drawable")
+    assert icon.startswith("@drawable/")
+    assert ElementTree.parse(res/(icon[1:]+".xml")).getroot().tag=="vector"
+assert 'getBoolean("ps",false)' in Path("winbox-pad/android/src/PadOverlay.java").read_text()
+print("Adaptive launcher, Quick Settings icon and symbol option OK")
