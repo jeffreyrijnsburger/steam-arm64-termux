@@ -6,13 +6,13 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 ## English
 
-The development build 2.0.2 separates the controller window from the Quick Settings service. The published 2.0.1 app calls the add button **Tegel toevoegen**. Install an update signed with the same certificate over the installed version to retain pairing. Open the small window above a running game. Leave it visible for two minutes, then try the left stick and A/B again. Tap its status to stop. If it disappears, note when and whether another app came forward. If it stays open, note the status text.
+The pre-release build 2.0.2 separates the controller window from the Quick Settings service. The published 2.0.1 app calls the add button **Tegel toevoegen**. Install an update signed with the same certificate over the installed version to retain pairing. Open the small window above a running game. Leave it visible for two minutes, then try the left stick and A/B again. Tap its status to stop. If it disappears, note when and whether another app came forward. If it stays open, note the status text.
 
 ### Requirements
 
 - Android 8 or later on the same device as Termux. A Bluetooth or USB controller must appear as an Android gamepad or joystick.
 - The [WinBox layout](../docs/SETUP.md#runtime-contract) in Debian ARM64, Python 3, Bash, GCC, pkg-config, patchelf, OpenSSL development headers and SDL2 development files at least 2.24. The wrapper expects Wine's SDL gamepad driver. Stock Wine configurations vary.
-- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
+- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.2) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
 
 ### Pair on the same phone
 
@@ -41,7 +41,7 @@ In testversie 2.0.2 opent de knop naast wifi een apart controllervenster. In 2.0
 
 ### Installeren en koppelen
 
-Gebruik Android 8 of nieuwer, een bestaande WinBox-omgeving en één controller. Kies `WinBox-Pad-2.0.1.apk`. De [nieuwe APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1) werkt alleen met de ontvanger van versie 2. Je oude app en instellingen blijven apart. Voer de volgende opdrachten uit vanuit de hoofdmap van de fork in Debian.
+Gebruik Android 8 of nieuwer, een bestaande WinBox-omgeving en één controller. Kies `WinBox-Pad-2.0.2.apk`. De [nieuwe APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.2) werkt alleen met de ontvanger van versie 2. Je oude app en instellingen blijven apart. Voer de volgende opdrachten uit vanuit de hoofdmap van de fork in Debian.
 
 ```bash
 winbox-pad/build-receiver

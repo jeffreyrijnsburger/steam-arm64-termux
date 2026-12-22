@@ -1,31 +1,31 @@
 # Build, verify and release
 
-The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.2.1` ships WinBox Pad 2.0.1, version code 3, package `io.github.jeffreyrijnsburger.winboxpad`.
+The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.2.2` ships WinBox Pad 2.0.2, version code 4, package `io.github.jeffreyrijnsburger.winboxpad`.
 
-## Development build for v0.2.2
-
-WinBox Pad 2.0.2 (code 4) has the same package and signing certificate as 2.0.1. The signed candidate SHA-256 is `d5c57e0c9a9d78a9c649943572a9b04f73c4c0c39381293c4a5f01dd7d06e192`. The uncompressed resource table starts at byte 1732. Use the same checks below with the candidate filename. Verify pairing survives an in-place update and check physical button input after two minutes with Quick Settings collapsed. The candidate still needs that on-device test and public download verification.
+The signing certificate and pairing format are unchanged from 2.0.1. The uncompressed resource table starts at byte 1732. A clean rebuild matched the manifest, packaged resources and DEX. Check that pairing survives the update and try the physical buttons after two minutes with Quick Settings collapsed. The new panel still needs this device test.
 
 ## Verify the public Android package
 
-Download `WinBox-Pad-2.0.1.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.1). Run the following in a directory containing those files.
+Download `WinBox-Pad-2.0.2.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.2.2). Run the following in a directory containing those files.
 
 ```bash
 sha256sum --check SHA256SUMS
-zipalign -c -v 4 WinBox-Pad-2.0.1.apk
-apksigner verify --verbose --print-certs WinBox-Pad-2.0.1.apk
+zipalign -c -v 4 WinBox-Pad-2.0.2.apk
+apksigner verify --verbose --print-certs WinBox-Pad-2.0.2.apk
 ```
 
 | Identity | SHA-256 |
 | --- | --- |
-| APK | `7eab959d3e0de6e201dcf4f12a16eb8bd7a7ab3d03d591c87375adf7cea82d3c` |
+| APK | `d5c57e0c9a9d78a9c649943572a9b04f73c4c0c39381293c4a5f01dd7d06e192` |
 | Signing certificate | `752eb35887cb817d032e05e314985a527589af592274dafe76e5fe367a857503` |
 
-Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.0.1.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
+Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.0.2.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
 
 ## Local and CI tests
 
 From the checkout run `bash tests/ci.sh`. Requirements are Python 3.11+, Bash, Git, GCC, glibc, JDK 17, SDL2 2.24+ and libcrypto, X11, XRender, XComposite, XDamage and XTest development files. The suite validates the pinned manifest format, unsafe archive path rejection, the GUI guard, the Android permission list, Wine prefix separation and the live/closed localhost fixture. Java generates a sample frame, C checks it and returns an authenticated acknowledgement for Java to verify. Tests include stale, malformed, tampered and duplicate messages.
+
+The audio tests create private fixtures and simulate a silent sink, timeout and fallback. The workflow also runs `winbox-pad/build-xinput-check` with Clang, LLVM and LLD.
 
 The `test` workflow runs on Ubuntu 24.04 with read-only repository access. It does not sign Android releases or authenticate to Steam. A green check does not stand in for a real device test.
 
