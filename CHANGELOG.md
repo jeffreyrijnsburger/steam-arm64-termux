@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.7.0 (pre-release)
+
+- Ship WinBox Pad 2.5.0 with English as the default and a saved Dutch option for setup, feedback messages and the touch panel.
+- Add an offline Galaxy S25 game list for Termux:X11 on DeX. Include Devil May Cry 4 Special Edition and Elite Dangerous with their observed limitations.
+- Add the private IPv4 gateway helper, Wine 11 compatibility patch, tests and Elite setup notes.
+- Document player-confirmed vibration and show Xbox and PlayStation layouts in two clearly labeled fictional mock-ups.
+- Keep the signing identity, pairing format, permissions, controller mapping and receiver protocol unchanged.
+
 ## v0.6.0 (pre-release)
 
 - Ship WinBox Pad 2.4.0 with a new adaptive launcher icon, a responsive layout and separate pairing, connection and controller status.

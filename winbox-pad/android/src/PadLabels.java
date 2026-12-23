@@ -7,7 +7,7 @@ final class PadLabels {
     static String name(int index,boolean playstation){
         return playstation?PS[index]:Controls.NAMES[index];
     }
-    static String input(int mask,short[] axes,boolean ps){
+    static String input(int mask,short[] axes,boolean ps,String leftStick,String rightStick){
         StringBuilder text=new StringBuilder();
         for(int i=0;i<17;i++){
             boolean down=i<15?(mask&(1<<i))!=0:axes[i-11]>-26000;
@@ -17,8 +17,8 @@ final class PadLabels {
             }
         }
         if(text.length()>0)return text.toString();
-        if(Math.hypot(axes[0],axes[1])>3500)return "Linkerstick";
-        if(Math.hypot(axes[2],axes[3])>3500)return "Rechterstick";
+        if(Math.hypot(axes[0],axes[1])>3500)return leftStick;
+        if(Math.hypot(axes[2],axes[3])>3500)return rightStick;
         return "";
     }
 }

@@ -4,12 +4,16 @@
 
 This is a device report and a viewer for an existing installation. The public viewer works with an already running game. It never signs in, downloads games, reads Steam configuration or changes the X server resolution. It does not provide Proton or a Steam client.
 
+[Galaxy S25 game list and fictional overlay previews](GAMES.md)
+
+The player used Xbox controls in Termux:X11 on Samsung DeX. Performance was borderline at the original three-CPU limit. The launcher now allows four CPUs. The improvement has not been measured.
+
 ### Playing
 
 1. On the configured device, open **Games → Devil May Cry 4 SE (Steam)** in LXQt. The local launcher is called `dmc4se`. Startup took up to two minutes. Keep the game windowed. The working game settings were 960 × 540 and 60 Hz. No FPS benchmark was run.
-2. Open **WinBox Pad 2** and choose **Controller starten**. For a DualSense, select **PlayStation-symbolen** before opening the panel. You can also add a shortcut with **Knop in snelle instellingen** on supported devices. Keep the small panel open above the game.
+2. Open **WinBox Pad 2** and choose **Start controller**. For a DualSense, select **PlayStation symbols** before opening the panel. You can also add a shortcut with **Add to Quick Settings** on supported devices. Keep the small panel open above the game.
 3. The fullscreen viewer keeps the aspect ratio. Tap green **A** to send Enter or red **B** to send Escape. The buttons provide menu controls. The physical controller still goes through WinBox Pad and XInput. Press F11 to leave the viewer. This keeps the original game session alive. Exit the game from its own menu after saving.
-4. If controller movement goes to a terminal, bring the game forward and reopen the small Android panel. **Verbonden** confirms communication with the local receiver. Test the actual buttons. The game can also run with a keyboard.
+4. If controller movement goes to a terminal, bring the game forward and reopen the small Android panel. **Connected** confirms communication with the local receiver. Test the actual buttons. The game can also run with a keyboard.
 
 ### What changed
 
@@ -19,7 +23,7 @@ The device experiment used a separately built [Madeira Dock](https://github.com/
 
 The first two starts on a narrow portrait display exited with 0xC0000005. The successful run used a separate 1280 × 720 Xephyr display with local X authorization, TCP disabled and no host input grab. The game used its own window inside Wine. The viewer presents that window's rendering area through XComposite and XRender, avoiding a desktop-wide mode change. The viewer updates on damage, at most about 30 times per second. It targets the focused game on the separate display. The A and B touch controls send keyboard actions. Keyboard navigation is passed through while the viewer has focus.
 
-The menu and loading screen rendered. A separate 32-bit XInput reader in the running Wine session received a physical left stick, right trigger, A, B, X and Start. The transport type was not recorded. Other buttons, rumble, sound, latency and long gameplay sessions remain unverified.
+The menu and loading screen rendered. A separate 32-bit XInput reader in the running Wine session received a physical left stick, right trigger, A, B, X and Start. The transport type was not recorded. The player later confirmed controller vibration on this setup without naming a specific title. Game-specific vibration, sound, latency and long sessions remain unverified.
 
 ### Build the viewer
 

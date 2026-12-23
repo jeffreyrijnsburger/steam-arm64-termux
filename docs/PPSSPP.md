@@ -2,9 +2,9 @@
 
 ## English
 
-Use a paired Bluetooth or USB controller with the **Linux SDL2** edition of PPSSPP in an existing Debian PRoot desktop. The receiver works with the existing version 2 pairing. Open **WinBox Pad 2 → Controller starten** after opening the emulator and give the Android panel focus. On DeX you can hide the OSD and keep using the physical pad.
+Use a paired Bluetooth or USB controller with the **Linux SDL2** edition of PPSSPP in an existing Debian PRoot desktop. The receiver works with the existing version 2 pairing. Open **WinBox Pad 2 → Start controller** after opening the emulator and give the Android panel focus. On DeX you can hide the OSD and keep using the physical pad.
 
-The emulator reads a virtual SDL2 controller directly. The Windows route still presents XInput through Wine. Both receivers use the same local port and key. Exit the previous game normally before switching. If you see **Wacht op game**, check the launcher log for `WinBox Gamepad SDL ready (controller)`. A busy port or missing key leaves keyboard input available. Keep the existing pairing unless you have deliberately rotated the key.
+The emulator reads a virtual SDL2 controller directly. The Windows route still presents XInput through Wine. Both receivers use the same local port and key. Exit the previous game normally before switching. If you see **Waiting for game**, check the launcher log for `WinBox Gamepad SDL ready (controller)`. A busy port or missing key leaves keyboard input available. Keep the existing pairing unless you have deliberately rotated the key.
 
 ### Setup in Debian
 

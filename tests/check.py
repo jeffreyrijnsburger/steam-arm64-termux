@@ -100,7 +100,7 @@ assert 'wire.validRumble(' in sender
 print("Controller-only rumble and opt-in checks OK")
 
 setup=Path("winbox-pad/android/src/Setup.java").read_text()
-assert 'new Intent(this,PadPanel.class)' in setup and 'Controller starten' in setup
+assert 'new Intent(this,PadPanel.class)' in setup and 'R.string.start_pad' in setup
 assert 'Pairing.normalize(code.getText())' in setup and 'code.setSaveEnabled(false)' in setup
 assert 'FLAG_SECURE' in setup and 'IMPORTANT_FOR_AUTOFILL_NO' in setup
 assert 'getPrimaryClip' not in setup and 'android.R.id.pasteAsPlainText' in setup
@@ -119,3 +119,28 @@ for layer in ("foreground","background"):
     assert ElementTree.parse(res/(icon[1:]+".xml")).getroot().tag=="vector"
 assert 'getBoolean("ps",false)' in Path("winbox-pad/android/src/PadOverlay.java").read_text()
 print("Adaptive launcher, Quick Settings icon and symbol option OK")
+
+# Compare both languages and the resource references used by all Android entry points.
+import re
+def catalog(folder):
+    items=ElementTree.parse(res/folder/"strings.xml").findall("string")
+    strings={v.get("name"):v.text for v in items}
+    assert len(strings)==len(items) and all(t and t.strip() for t in strings.values())
+    return strings
+
+en,nl=catalog("values"),catalog("values-nl")
+src=Path("winbox-pad/android/src")
+used={key for f in src.glob("*.java") for key in re.findall(r"R\.string\.(\w+)", f.read_text())}
+assert set(en)==set(nl)==used, (set(en)^set(nl), set(en)^used)
+assert en["start_pad"]=="Start controller" and nl["start_pad"]=="Controller starten"
+assert en["osd_off"]=="OSD off" and nl["osd_off"]=="OSD uit"
+assert en["connected"]=="Connected" and nl["connected"]=="Verbonden"
+assert 'extends PadActivity' in setup and 'extends PadActivity' in activity
+base=(src/"PadActivity.java").read_text()
+assert 'getString(LANGUAGE,"en")' in base and 'putString(LANGUAGE,next).apply()' in base
+assert 'applyOverrideConfiguration(config)' in base and 'Locale.setDefault' not in base
+assert 'selectLanguage(tag)' in setup and 'getString(R.string.games)' in setup
+for lang in (en,nl):
+    assert 'Galaxy S25' in lang["device"] and 'DeX' in lang["device"] and 'Termux:X11' in lang["runtime"]
+    assert lang["dmc"]=="Devil May Cry 4 Special Edition" and lang["elite"]=="Elite Dangerous"
+print("English defaults, Dutch catalog, panel language and Galaxy S25 game list OK")

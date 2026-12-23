@@ -1,6 +1,6 @@
 # Steam ARM64 for Termux · Adreno and WinBox Pad
 
-[WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
+[Working games on Galaxy S25](docs/GAMES.md) · [WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
 
 This community fork explores two ways to play Windows games on an ARM64 Android device. The first runs a trusted Windows executable through Box64, Wine and the Adreno GPU. The second connects Valve's Linux ARM64 Steam client to the same runtime. WinBox Pad 2 turns one Android gamepad into a virtual controller for Wine.
 
@@ -8,11 +8,19 @@ This community fork explores two ways to play Windows games on an ARM64 Android 
 
 <img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
-**Android installation** — Choose `WinBox-Pad-2.4.0.apk`. Version 2.0 had a misaligned resource table. Pairing is unchanged. Earlier receivers still handle the controls. Keep device security enabled.
+**[Download WinBox Pad 2.5.0](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/download/v0.7.0/WinBox-Pad-2.5.0.apk)** · [Verify the APK](docs/RELEASE.md)
 
-**WinBox Pad 2.4.0** shows the local connection, controller name and live inputs separately. Choose **PlayStation-symbolen** to use DualSense labels on the touch panel. On DeX, launch **WinBox Pad 2** and choose **Controller starten**. Your saved pairing remains available between sessions. Update the APK and rebuild the receiver. Enable **Controllertrilling** in the app and use **Trilling testen** to check the controller. Android must expose a motor on the connected gamepad. The phone itself stays silent.
+WinBox Pad starts in **English**. Select **Nederlands** at the top to switch languages. The app remembers your choice. Install the update over a version signed with the same certificate to keep your pairing and controller settings.
 
-The on-screen controls also work without a physical controller. The Quick Settings button is optional. Tap **OSD** to play with touch or see your physical inputs. **OSD uit** hides the controls while the physical pad stays connected. [Controls and limitations](winbox-pad/README.md#english).
+### Working games on the Samsung Galaxy S25
+
+[Devil May Cry 4 Special Edition](docs/DMC4SE.md) and [Elite Dangerous](docs/ELITE.md) ran in Termux:X11 on Samsung DeX. Open **Working games** in the app or see [the game list, limitations and both controller previews](docs/GAMES.md).
+
+[![Xbox touch controls over a fictional action scene](docs/images/dmc4se-mockup.jpg)](docs/GAMES.md)
+
+*Fictional mock-up with simulated inputs and an AI-generated background.*
+
+Choose **Start controller** and tap **OSD** for touch controls. Turn on **PlayStation symbols** for the DualSense layout. **OSD off** hides touch controls and keeps physical input active. **Controller vibration** is opt-in. Use **Test vibration** to check the controller. [Setup and controls](winbox-pad/README.md#english).
 
 [Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
 
@@ -35,7 +43,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.6.0) **and** build its Linux receiver. |
+| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0) **and** build its Linux receiver. |
 | Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
@@ -46,7 +54,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 - **Elite Dangerous** — The [Android Wi-Fi guide](docs/ELITE.md) covers the private route fix that made Solo Play and Open Play available on the reference device. Flight performance remains untested.
 
 - **Graphics** — 32-bit and 64-bit Windows Direct3D 11 probes and a windowed test selected the Adreno 830. The standalone 32-bit Windows version of OpenTTD 16.0 displayed a readable menu using OpenGL. Early runs terminated unexpectedly. This is a startup test, not a long gameplay benchmark.
-- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. Physical motor feedback still needs a device test.
+- **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. The player confirmed working rumble on the reference setup.
 - **Steam** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.
 - **Security** — The reference device lacks the Linux user and PID namespaces used by the browser sandbox. PRoot and Wine share the Android app's permissions. Do not treat either as a security boundary.
 
