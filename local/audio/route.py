@@ -1,4 +1,4 @@
-"""Start the game's private AAudio sink using the active native LXQt session."""
+"""Start the game's private Android audio sink using the active native LXQt session."""
 import os, subprocess, sys, time
 from pathlib import Path
 
@@ -13,21 +13,27 @@ def setup(base=BASE):
     if base.resolve() != base:
         raise ValueError("Refusing a redirected state directory")
     base.mkdir(mode=0o700, parents=True, exist_ok=False)
-    template = Path(__file__).with_name("server")
     for name in SLOTS:
-        slot = base / name
-        for directory in (slot, slot / "pulse", slot / "state"):
-            directory.mkdir(mode=0o700)
-        (slot / "server.pa").write_text(
-            ".fail\nload-module module-native-protocol-unix auth-cookie=" + str(COOKIE)
-            + "\nload-module module-aaudio-sink\n")
-        (slot / "client.conf").write_text("enable-shm = no\nautospawn = no\n")
-        script = slot / "audio"
-        script.write_bytes(template.read_bytes())
-        script.chmod(0o700)
-        (slot / "audio.desktop").write_text(
-            "[Desktop Entry]\nType=Application\nName=WinBox AAudio\nExec="
-            + str(script) + "\nTerminal=false\n")
+        setup_slot(base / name)
+
+
+def setup_slot(slot):
+    template = Path(__file__).with_name("server")
+    for directory in (slot, slot / "pulse", slot / "state"):
+        directory.mkdir(mode=0o700)
+    module = "module-aaudio-sink"
+    if slot.name == "compat":
+        module += " rate=48000 no_close_hack=1"
+    (slot / "server.pa").write_text(
+        ".fail\nload-module module-native-protocol-unix auth-cookie=" + str(COOKIE)
+        + "\nload-module " + module + "\n")
+    (slot / "client.conf").write_text("enable-shm = no\nautospawn = no\n")
+    script = slot / "audio"
+    script.write_bytes(template.read_bytes())
+    script.chmod(0o700)
+    (slot / "audio.desktop").write_text(
+        "[Desktop Entry]\nType=Application\nName=WinBox AAudio\nExec="
+        + str(script) + "\nTerminal=false\n")
 
 
 def private(slot):
@@ -51,6 +57,7 @@ def session():
         except (OSError,ValueError,KeyError):
             continue
 
+
 def available(base):
     server=base/'pulse/native'
     if server.is_symlink() or not server.is_socket():
@@ -60,8 +67,9 @@ def available(base):
     try:
         result=subprocess.run(['/usr/bin/pactl','-s','unix:'+str(server),'list','short','sinks'],
                               env=env,capture_output=True,timeout=1.5)
-        return result.returncode==0 and any(row.split()[1:3]==[b'AAudio_sink',b'module-aaudio-sink.c']
-                                            for row in result.stdout.splitlines())
+        expected = [b'AAudio_sink', b'module-aaudio-sink.c']
+        return result.returncode == 0 and any(row.split()[1:3] == expected
+                                               for row in result.stdout.splitlines())
     except (OSError,subprocess.TimeoutExpired):
         return False
 
@@ -90,29 +98,49 @@ def launch(base):
         pass
     return False
 
-def start():
-    # Bound resource use. Never terminate an unresponsive server or remove its socket.
+
+def occupied(slot):
+    endpoint = slot / "pulse/native"
+    return endpoint.is_symlink() or endpoint.exists()
+
+
+def start(compat=False):
+    if BASE.resolve() != BASE:
+        return None
     slots = [BASE / name for name in SLOTS if private(BASE / name)]
+    if compat:
+        # Provision one separate AAudio slot in an existing private setup.
+        slot = BASE / "compat"
+        if len(slots) != len(SLOTS):
+            return None
+        try:
+            setup_slot(slot)
+        except FileExistsError:
+            pass
+        slots = [slot] if private(slot) else []
+
+    # Never start a second server over an occupied or stale socket.
     for path in slots:
         if available(path):
             return path.name
-    for path in sorted(slots,key=lambda x:(x/'pulse/native').is_socket()):
-        if launch(path):
+    for path in slots:
+        if not occupied(path) and launch(path):
             return path.name
     return None
+
 
 def main(args):
     os.umask(0o077)
     if args == ["--setup"]:
         setup()
         return 0
-    if args:
+    if args not in ([], ["--compat"]):
         return 2
     if COOKIE.is_symlink() or not COOKIE.is_file() or COOKIE.stat().st_mode & 0o077:
         sys.exit("A private Termux PulseAudio cookie is required.")
-    selected = start()
+    selected = start(compat=args == ["--compat"])
     if not selected:
-        sys.exit("No private AAudio output available. Check setup and the LXQt session on :1.")
+        sys.exit("No private Android audio output available. Check setup and the LXQt session on :1.")
     print(selected)
     return 0
 
