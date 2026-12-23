@@ -6,7 +6,7 @@ Run Windows games on an ARM64 Android phone using Box64, Wine and the Adreno GPU
 
 **New to Termux?** The [beginner guide](docs/FIRST-GAME.md) takes you from the Android apps to a playable OpenTTD menu, with separate instructions for Termux and Debian. A fresh Snapdragon Galaxy S25 can use the [optional runtime recipe](docs/S25-RUNTIME.md). Keep your existing WinBox setup if it already works.
 
-**Steam status** — The Linux client lost browser isolation after a crash. Its launcher blocks startup on the reference phone. The official 64-bit Windows client installed and started SteamWebHelper under Wine. A Windows permissions check failed, so testing stopped before sign-in. [Read the evidence for both clients](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). The two licensed game reports below used a separate Madeira Dock setup. Proton remains untested.
+**Graphical Steam** — The [Windows x64 guide](docs/WINDOWS-STEAM.md) uses the official Valve client in a separate Wine folder. It reached **Sign in to Steam** on the S25. Wine 11 prevented verification of one Windows browser protection. The Linux client separately recorded a sandbox fallback and remains blocked on the reference phone. [Compare the two tests](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). DMC4 SE and Elite used Madeira Dock. Proton remains untested.
 
 <img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
@@ -47,7 +47,8 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 | --- | --- |
 | Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0) **and** build its Linux receiver. |
 | Run a local Windows game | Start with the [first game guide](docs/FIRST-GAME.md) or check an [existing runtime](docs/SETUP.md). Runtime binaries are downloaded separately. |
-| Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
+| Try the Windows Steam interface | Follow the [separate Windows client experiment](docs/WINDOWS-STEAM.md) and review the account precautions first. |
+| Check the Linux Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
 | Review the implementation | See the [architecture and test evidence](docs/ARCHITECTURE.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release process](docs/RELEASE.md). |
 
@@ -57,7 +58,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 - **Graphics** — 32-bit and 64-bit Windows Direct3D 11 probes and a windowed test selected the Adreno 830. The standalone 32-bit Windows version of OpenTTD 16.0 displayed a readable menu using OpenGL. Early runs terminated unexpectedly. This is a startup test, not a long gameplay benchmark.
 - **Controller** — Simulated buttons, sticks and triggers crossed the Linux receiver into 32-bit and 64-bit XInput programs. A physical controller delivered A, B, X, Start, the left stick and right trigger to a 32-bit XInput reader during the game session. The connection type was not recorded. One controller is supported. The player confirmed working rumble on the reference setup.
-- **Steam** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.
+- **Linux Steam and SteamCMD** — Both loopback channels connected. Valve's client displayed its sign-in window without the earlier transport error. The test stopped before login. SteamCMD reached the public service anonymously and returned app metadata. It could not install OpenTTD anonymously.
 - **Security** — The reference device lacks the Linux user and PID namespaces used by the browser sandbox. PRoot and Wine share the Android app's permissions. Do not treat either as a security boundary.
 
 ## Contributing
