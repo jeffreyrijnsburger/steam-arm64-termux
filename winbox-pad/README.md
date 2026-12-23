@@ -14,7 +14,7 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 Version 2.5.0 starts in English, including on Dutch phones. Choose **Nederlands** or **English** at the top of setup. The choice applies to the app, the panel and its Quick Settings entry point. The app remembers it separately from pairing, button legends and vibration. Switching languages reloads the screen. Finish pairing before switching if you have already entered a code.
 
-Tap **Working games** for the offline Galaxy S25 list. In Dutch the button reads **Werkende games**. The [full list and controller mock-ups](../docs/GAMES.md) cover Devil May Cry 4 Special Edition and Elite Dangerous on Termux:X11 with Samsung DeX. Start the game from the desktop.
+Tap **Working games** for the offline Galaxy S25 list. In Dutch the button reads **Werkende games**. The [full list and controller mock-ups](../docs/GAMES.md) cover Devil May Cry 4 Special Edition, [Devil May Cry 5](../docs/DMC5.md) and Elite Dangerous on Termux:X11 with Samsung DeX. Start the game from the desktop.
 
 ### Find your controller
 

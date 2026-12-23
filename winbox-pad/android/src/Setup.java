@@ -103,6 +103,8 @@ public class Setup extends PadActivity {
         text(details,getString(R.string.games_intro),15,SUB);
         text(details,getString(R.string.dmc),18,TEXT).setPadding(0,dp(12),0,dp(6));
         text(details,getString(R.string.dmc_note),15,SUB);
+        text(details,getString(R.string.dmc5),18,TEXT).setPadding(0,dp(12),0,dp(6));
+        text(details,getString(R.string.dmc5_note),15,SUB);
         text(details,getString(R.string.elite),18,TEXT).setPadding(0,dp(12),0,dp(6));
         text(details,getString(R.string.elite_note),15,SUB);
         text(details,getString(R.string.rumble_report),14,MINT).setPadding(0,dp(8),0,0);

@@ -8,7 +8,7 @@
 | LXQt desktop already open | [3. Open Debian](#3-open-debian) |
 | WinBox already works in Debian | [4. Get the project](#4-get-the-project), then skip the runtime install |
 | Game already works, need a controller | [7. Connect a controller](#7-connect-a-controller) |
-| Looking for DMC4 SE, Elite or Steam | [9. Understand the Steam options](#9-understand-the-steam-options) |
+| Looking for DMC4 SE, DMC5, Elite or Steam | [9. Understand the Steam options](#9-understand-the-steam-options) |
 
 **What you need** — The tested setup uses a Snapdragon Galaxy S25 with Adreno 830, Android, Termux:X11, Debian 12 ARM64 and LXQt. A keyboard and mouse make setup easier. DeX and a physical controller are optional. Allow several gigabytes for Debian and its packages, then keep at least 4 GiB free for WinBox plus space for your games. Use Wi-Fi if data is limited.
 
@@ -216,6 +216,7 @@ WINBOX_AAUDIO=1 local/winbox/launch waitforexitandrun "/root/Games/Example Game/
 | --- | --- |
 | Check public Steam information | [SteamCMD](SETUP.md#steamcmd) uses a separate command-line environment. Try the anonymous query first. A download alone may leave a game unable to start. |
 | Play Devil May Cry 4 Special Edition | The [DMC4 SE report](DMC4SE.md) covers a licensed installation, the private Steam session, window settings and fullscreen viewer. The normal EXE alone returned error 53 on the reference phone. |
+| Play Devil May Cry 5 | Back up your progress first. The [DMC5 guide](DMC5.md) explains the 64-bit launch, DirectX 11, DeX fullscreen and how to restore a local save. |
 | Play Elite Dangerous | The [Elite guide](ELITE.md) covers a licensed installation, the Frontier launcher, Wi-Fi and the **Training**-only symptom. Check the game connection before changing a router. |
 | Try the Windows Steam interface | [Open the Windows client guide](WINDOWS-STEAM.md). Use a separate C drive. Read the [account precautions](WINDOWS-STEAM.md#before-you-use-an-account) first. |
 | Check the Linux Steam interface | [Compare both clients](ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). The Linux launcher blocks startup on the S25 after a recorded browser sandbox fallback. Leave the check enabled. |

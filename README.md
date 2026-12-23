@@ -6,7 +6,7 @@ Run Windows games on an ARM64 Android phone using Box64, Wine and the Adreno GPU
 
 **New to Termux?** The [beginner guide](docs/FIRST-GAME.md) takes you from the Android apps to a playable OpenTTD menu, with separate instructions for Termux and Debian. A fresh Snapdragon Galaxy S25 can use the [optional runtime recipe](docs/S25-RUNTIME.md). Keep your existing WinBox setup if it already works.
 
-**Graphical Steam** — The [Windows x64 guide](docs/WINDOWS-STEAM.md) uses the official Valve client in a separate Wine folder. It reached **Sign in to Steam** on the S25. Wine 11 prevented verification of one Windows browser protection. The Linux client separately recorded a sandbox fallback and remains blocked on the reference phone. [Compare the two tests](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). DMC4 SE and Elite used Madeira Dock. Proton remains untested.
+**Graphical Steam** — The [Windows x64 guide](docs/WINDOWS-STEAM.md) uses the official Valve client in a separate Wine folder. It reached **Sign in to Steam** on the S25. Wine 11 prevented verification of one Windows browser protection. The Linux client separately recorded a sandbox fallback and remains blocked on the reference phone. [Compare the two tests](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). DMC4 SE, DMC5 and Elite used Madeira Dock. Proton remains untested.
 
 <img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
@@ -16,7 +16,7 @@ WinBox Pad starts in **English**. Select **Nederlands** at the top to switch lan
 
 ### Working games on the Samsung Galaxy S25
 
-[Devil May Cry 4 Special Edition](docs/DMC4SE.md) and [Elite Dangerous](docs/ELITE.md) ran in Termux:X11 on Samsung DeX. Open **Working games** in the app or see [the game list, limitations and both controller previews](docs/GAMES.md).
+[Devil May Cry 4 Special Edition](docs/DMC4SE.md), [Devil May Cry 5](docs/DMC5.md) and [Elite Dangerous](docs/ELITE.md) ran in Termux:X11 on Samsung DeX. See [the game list, limitations and controller previews](docs/GAMES.md). The published WinBox Pad 2.5.0 APK predates the DMC5 entry.
 
 [![Xbox touch controls over a fictional action scene](docs/images/dmc4se-mockup.jpg)](docs/GAMES.md)
 
@@ -53,6 +53,8 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 | Review the implementation | See the [architecture and test evidence](docs/ARCHITECTURE.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release process](docs/RELEASE.md). |
 
 ## What has been tested?
+
+- **Devil May Cry 5** — The 64-bit Steam build reached the menu through DirectX 11, DXVK and Turnip. The [DMC5 guide](docs/DMC5.md) covers the Box64 CPU settings, F11 fullscreen viewer and local recovery of an existing Steam save.
 
 - **Elite Dangerous** — The [Android Wi-Fi guide](docs/ELITE.md) covers the private route fix that made Solo Play and Open Play available on the reference device. Flight performance remains untested.
 

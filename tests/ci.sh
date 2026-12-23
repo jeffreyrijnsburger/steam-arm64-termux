@@ -41,6 +41,9 @@ bash -n local/view/build
 gcc -std=gnu11 -Wall -Wextra -Werror tests/view-fit.c -o "$testroot/fit"
 "$testroot/fit"
 python3 -B tests/view.py
+bash -n local/dmc5/build
+python3 -B tests/dmc5.py
+local/dmc5/build "$testroot/dmc5-view"
 local/view/build "$testroot/winbox-view"
 echo 'WinBox viewer build, dimensions and window selection OK'
 bash -n local/ppsspp/build

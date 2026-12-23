@@ -142,5 +142,6 @@ assert 'applyOverrideConfiguration(config)' in base and 'Locale.setDefault' not 
 assert 'selectLanguage(tag)' in setup and 'getString(R.string.games)' in setup
 for lang in (en,nl):
     assert 'Galaxy S25' in lang["device"] and 'DeX' in lang["device"] and 'Termux:X11' in lang["runtime"]
+    assert lang["dmc5"]=="Devil May Cry 5" and "F11" in lang["dmc5_note"]
     assert lang["dmc"]=="Devil May Cry 4 Special Edition" and lang["elite"]=="Elite Dangerous"
 print("English defaults, Dutch catalog, panel language and Galaxy S25 game list OK")
