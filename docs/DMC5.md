@@ -30,12 +30,12 @@ In the game's `dmc5config.ini`, back up the original, then set `TargetPlatform=D
 Apply these settings only to the DMC5 launcher, after loading your WinBox environment and before starting Wine.
 
 ```sh
-export BOX64_NORCFILES=1 BOX64_MAXCPU=8
+export BOX64_NORCFILES=1 BOX64_MAXCPU=0
 export BOX64_AVX=0 BOX64_DYNAREC_SAFEFLAGS=2
 export BOX64_DYNAREC_STRONGMEM=1 BOX64_DYNAREC_BIGBLOCK=1
 ```
 
-The first runs used limits of four and six. The current launcher sets eight. This is a ceiling for Box64. Android can give the process fewer cores. The S25 reported eight online CPUs while its background group allowed only CPUs 0, 1, 4 and 5 during one launch. Neither the setting nor a thread count proves that the game uses all eight cores. No comparative frame rate measurement was made.
+Earlier tests used fixed limits of four, six and eight. The launcher now uses [automatic CPU detection](GAMES.md#cpu-access-on-dex). Android can give the process fewer cores. The S25 reported eight online CPUs while its background group allowed only CPUs 0, 1, 4 and 5 during one launch. Neither the setting nor a thread count proves that the game uses all eight cores. No comparative frame rate measurement was made.
 
 To see the current allowance from Debian, find the game's PID with `ps -Ao pid,comm | grep -i DevilMayCry` and substitute that number for `PID` in `grep Cpus_allowed_list /proc/PID/status`. Check again with Termux in the foreground. Leave Android scheduling and system services intact.
 

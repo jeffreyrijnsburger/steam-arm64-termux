@@ -57,7 +57,7 @@
     <string name="dmc">Devil May Cry 4 Special Edition</string>
     <string name="dmc_note">Speelbaar met Xbox-bediening. Getest op 960 × 540 bij 60 Hz. De prestaties wisselden.</string>
     <string name="dmc5">Devil May Cry 5</string>
-    <string name="dmc5_note">DirectX 11 met maximaal acht processorkernen in Box64. Android kan er minder toestaan. Met F11 schakel je volledig scherm in of uit. Maak voor de eerste start een back-up van je opgeslagen spel.</string>
+    <string name="dmc5_note">DirectX 11 met automatische CPU-detectie. Android bepaalt welke kernen de game mag gebruiken. Met F11 schakel je volledig scherm in of uit. Maak voor de eerste start een back-up van je opgeslagen spel.</string>
     <string name="elite">Elite Dangerous</string>
     <string name="elite_note">Online spelen werkte via wifi met vier processorkernen. Eerdere sessies liepen vast in het menu. Start de game opnieuw na een netwerkwissel.</string>
     <string name="hide_games">Games verbergen</string>

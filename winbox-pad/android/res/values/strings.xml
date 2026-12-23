@@ -57,7 +57,7 @@
     <string name="dmc">Devil May Cry 4 Special Edition</string>
     <string name="dmc_note">Playable with Xbox controls. The tested settings were 960 × 540 at 60 Hz. Performance varied.</string>
     <string name="dmc5">Devil May Cry 5</string>
-    <string name="dmc5_note">DirectX 11 with a Box64 limit of up to eight CPUs. Android may allow fewer. F11 toggles the fullscreen viewer. Back up your saves before the first launch.</string>
+    <string name="dmc5_note">DirectX 11 with automatic CPU detection. Android controls which cores the game can use. F11 toggles the fullscreen viewer. Back up your saves before the first launch.</string>
     <string name="elite">Elite Dangerous</string>
     <string name="elite_note">Online play worked on Wi-Fi with four CPU cores. Earlier sessions froze in the menu. Restart the game after changing networks.</string>
     <string name="hide_games">Hide games</string>

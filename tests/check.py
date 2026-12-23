@@ -19,6 +19,12 @@ for name in ("local/steam-arm64","local/steam-x11","local/steamcmd-winbox","loca
     source=Path(name).read_text()
     for flag in ("-no-cef-sandbox","--no-sandbox","-noverifyfiles","trusted=yes","killall ","pkill "):
         assert flag not in source, (name,flag)
+# Existing installations can still have a fixed value in the sourced env.sh.
+for name in ("local/winbox/launch", "winbox-pad/run"):
+    source = Path(name).read_text()
+    assert source.count("BOX64_MAXCPU=") == 1, name
+    assert source.index('env.sh"\n') < source.index("BOX64_MAXCPU=0") < source.rindex("exec "), name
+assert "BOX64_MAXCPU=0 " in Path("docs/examples/s25-runtime.sh").read_text()
 launcher=Path("local/steam-arm64").read_text()
 assert "exit 78" in launcher and "/proc/self/ns/user" in launcher and "/proc/self/ns/pid" in launcher
 assert launcher.index("blocked()") < launcher.index('"$b/steam" -cef')

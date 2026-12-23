@@ -1,6 +1,6 @@
 # Elite Dangerous on Android Wi-Fi
 
-The 64-bit Odyssey client reached **Continue → Open Play** and **Solo Play** on the reference phone. Its network log reported `ConnectToServerActivity: state=Succeeded`. The initial check stopped at mode selection. Earlier sessions later froze in the menu. With the Box64 CPU limit raised from three to four, a new session stayed connected beyond the earlier freezes. The player reported smooth play. Long-session stability and the cause of the freezes remain unverified.
+The 64-bit Odyssey client reached **Continue → Open Play** and **Solo Play** on the reference phone. Its network log reported `ConnectToServerActivity: state=Succeeded`. The initial check stopped at mode selection. Earlier sessions later froze in the menu. With the Box64 CPU limit raised from three to four, a new session stayed connected beyond the earlier freezes. The player reported smooth play. Long-session stability and the cause of the freezes remain unverified. The current launcher uses [automatic CPU detection](GAMES.md#cpu-access-on-dex). The earlier results apply to the fixed limits.
 
 [Galaxy S25 game list and fictional overlay previews](GAMES.md)
 
