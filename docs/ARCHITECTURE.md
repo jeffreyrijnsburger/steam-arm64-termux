@@ -52,6 +52,8 @@ The [PPSSPP adapter](PPSSPP.md) shares the local receiver with Wine. It drains a
 
 ## App language and game list
 
+Setup keeps Play, Games and Settings in one activity. Changing tabs does not restart the sender. Only a tab name is saved across recreation. A replacement form returns to Settings and drops its draft. The Play preview reads the existing button mask and axes. It redraws on changed input while visible and has no touch handler. The separate in-game panel continues to own the interactive overlay.
+
 Setup and the controller panel share one activity base. It reads a private language preference before loading resources. English is the fallback. The Dutch selection changes only these activities. The game list ships in both resource catalogs and requires no network access. Neither feature changes the receiver or packet format.
 
 ## Physical controller selection

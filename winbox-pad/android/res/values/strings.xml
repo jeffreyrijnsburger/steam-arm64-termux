@@ -1,13 +1,12 @@
 <resources>
-    <string name="saved">Code saved on this device</string>
-    <string name="once">Pair once</string>
+    <string name="once">Pair with WinBox</string>
     <string name="game_connection">GAME CONNECTION</string>
     <string name="connecting">Connecting…</string>
-    <string name="start_help">Open your game first. Keep the controller panel active on your phone or in DeX.</string>
+    <string name="start_help">Open the game in Termux, then keep the controller panel active.</string>
     <string name="start_pad">Start controller</string>
     <string name="pairing">PAIRING</string>
     <string name="change_code">Enter a different code</string>
-    <string name="pair_help">Copy the private code from WinBox. You can leave spaces and hyphens in place.</string>
+    <string name="pair_help">Paste the 32-character code from WinBox. Spaces and hyphens are fine.</string>
     <string name="code_hint">32 characters</string>
     <string name="code_label">Private WinBox code</string>
     <string name="paste">Paste code</string>
@@ -18,7 +17,6 @@
     <string name="invalid">Use 32 characters from 0 to 9 and A to F.</string>
     <string name="controller">CONTROLLER</string>
     <string name="not_paired">Not paired yet</string>
-    <string name="pair_first">Pair with WinBox first.</string>
     <string name="ps_symbols">PlayStation symbols</string>
     <string name="vibration">Controller vibration</string>
     <string name="test_vibration">Test vibration</string>
@@ -50,20 +48,21 @@
     <string name="ps_controls">PlayStation touch controls</string>
     <string name="xbox_controls">Xbox touch controls</string>
     <string name="language">Language</string>
-    <string name="games">Working games</string>
+    <string name="games">Games</string>
     <string name="device">Samsung Galaxy S25 · Samsung DeX</string>
     <string name="runtime">Termux:X11 · Box64 · Wine · DXVK</string>
-    <string name="games_intro">Tested on this setup. Start the game from the Termux desktop, then open the controller panel.</string>
+    <string name="games_intro">These games were tested on this setup. Launch them from the Termux desktop.</string>
     <string name="dmc">Devil May Cry 4 Special Edition</string>
     <string name="dmc_note">Playable with Xbox controls. The tested settings were 960 × 540 at 60 Hz. Performance varied.</string>
     <string name="dmc5">Devil May Cry 5</string>
     <string name="dmc5_note">DirectX 11 with automatic CPU detection. Android controls which cores the game can use. F11 toggles the fullscreen viewer. Back up your saves before the first launch.</string>
     <string name="elite">Elite Dangerous</string>
     <string name="elite_note">Online play worked on Wi-Fi with four CPU cores. Earlier sessions froze in the menu. Restart the game after changing networks.</string>
-    <string name="hide_games">Hide games</string>
     <string name="rumble_report">Controller vibration worked on this setup.</string>
     <string name="choose_controller">Choose controller</string>
     <string name="auto_controller">Automatic · controllers only</string>
     <string name="chosen_offline">Selected controller offline</string>
     <string name="reconnect_choice">Reconnect your controller or choose another one.</string>
+    <string name="play">Play</string>
+    <string name="settings">Settings</string>
 </resources>

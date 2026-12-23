@@ -1,6 +1,6 @@
 # Debian ARM64 setup
 
-**New install?** Start with [Your first Windows game](FIRST-GAME.md). The [Galaxy S25 runtime recipe](S25-RUNTIME.md) is optional. The steps below describe v0.8.0 with an existing runtime.
+**New install?** Start with [Your first Windows game](FIRST-GAME.md). The [Galaxy S25 runtime recipe](S25-RUNTIME.md) is optional. The steps below describe v0.9.0 with an existing runtime.
 
 The release scripts target an existing Debian 12 ARM64 environment in Termux:X11. The reference setup uses display `:1` and a Debian login as PRoot's simulated root. The Android app itself is unprivileged. The scripts do not install Termux, Debian, a desktop, GPU drivers, Wine or Box64. Choose the component you need. The controller does not require the graphical Steam client.
 
@@ -9,7 +9,7 @@ The release scripts target an existing Debian 12 ARM64 environment in Termux:X11
 ```bash
 git clone https://github.com/jeffreyrijnsburger/steam-arm64-termux.git
 cd steam-arm64-termux
-git switch --detach v0.8.0
+git switch --detach v0.9.0
 ```
 
 Keep the checkout inside private Linux storage. The Android shared Downloads folder cannot preserve all required Linux modes and symbolic links. Use a new checkout if the destination already exists. The following commands assume the repository root as the working directory.

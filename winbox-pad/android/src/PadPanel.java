@@ -1,5 +1,8 @@
 package io.github.jeffreyrijnsburger.winboxpad;
 
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -19,7 +22,8 @@ public final class PadPanel extends PadActivity {
         TextView view=new TextView(this);
         GradientDrawable bg=new GradientDrawable();
         bg.setColor(color);bg.setCornerRadius(dp(16));
-        view.setBackground(bg);
+        view.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33ffffff),bg,null));
+        view.setTypeface(Typeface.DEFAULT_BOLD);
         view.setPadding(dp(9),0,dp(9),0);view.setGravity(Gravity.CENTER);
         view.setMinHeight(dp(48));view.setMinimumWidth(dp(54));
         view.setTextSize(13);view.setSingleLine(true);view.setTextColor(0xfff0f7ff);
@@ -46,9 +50,10 @@ public final class PadPanel extends PadActivity {
         status=chip("WinBox",0xeb171c33);
         status.setEllipsize(TextUtils.TruncateAt.END);
         status.setMaxWidth(dp(145));
-        toggle=chip("OSD",0xff5240c9);
+        toggle=chip("OSD",0xff37335d);
         toggle.setOnClickListener(v->showControls(!expanded));
-        TextView stop=chip("Stop",0xf16a283d);
+        TextView stop=chip("Stop",0xff492538);
+        stop.setTextColor(0xffffb9c9);
         stop.setOnClickListener(v->finish());
         bar.addView(status,new LinearLayout.LayoutParams(-2,-2,1));
         for(TextView view:new TextView[]{toggle,stop}){
@@ -70,6 +75,7 @@ public final class PadPanel extends PadActivity {
         overlay.setVisibility(show?View.VISIBLE:View.GONE);
         toggle.setText(show?getString(R.string.osd_off):"OSD");
         toggle.setSelected(show);
+        toggle.setTextColor(show?0xff72edd4:0xffe3ddff);
         toggle.setContentDescription(show?getString(R.string.hide_buttons):getString(R.string.show_buttons));
         int size=show?WindowManager.LayoutParams.MATCH_PARENT:WindowManager.LayoutParams.WRAP_CONTENT;
         getWindow().setLayout(size,size);
