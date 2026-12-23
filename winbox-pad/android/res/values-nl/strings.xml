@@ -1,13 +1,12 @@
 <resources>
-    <string name="saved">Code opgeslagen op dit toestel</string>
-    <string name="once">Eén keer koppelen</string>
+    <string name="once">Koppelen met WinBox</string>
     <string name="game_connection">GAMEVERBINDING</string>
     <string name="connecting">Verbinden…</string>
-    <string name="start_help">Open eerst je game. Houd daarna het bedieningspaneel actief op je telefoon of DeX.</string>
+    <string name="start_help">Open je game in Termux en houd het bedieningspaneel actief.</string>
     <string name="start_pad">Controller starten</string>
     <string name="pairing">KOPPELING</string>
     <string name="change_code">Andere code invoeren</string>
-    <string name="pair_help">Kopieer de privécode uit WinBox. Spaties en streepjes mag je laten staan.</string>
+    <string name="pair_help">Plak de 32 tekens uit WinBox. Spaties en streepjes mag je laten staan.</string>
     <string name="code_hint">32 tekens</string>
     <string name="code_label">Privécode van WinBox</string>
     <string name="paste">Code plakken</string>
@@ -18,7 +17,6 @@
     <string name="invalid">Gebruik 32 tekens van 0 t/m 9 en A t/m F.</string>
     <string name="controller">CONTROLLER</string>
     <string name="not_paired">Nog niet gekoppeld</string>
-    <string name="pair_first">Koppel eerst met WinBox.</string>
     <string name="ps_symbols">PlayStation-symbolen</string>
     <string name="vibration">Controllertrilling</string>
     <string name="test_vibration">Trilling testen</string>
@@ -50,20 +48,21 @@
     <string name="ps_controls">PlayStation-aanraakknoppen</string>
     <string name="xbox_controls">Xbox-aanraakknoppen</string>
     <string name="language">Taal</string>
-    <string name="games">Werkende games</string>
+    <string name="games">Games</string>
     <string name="device">Samsung Galaxy S25 · Samsung DeX</string>
     <string name="runtime">Termux:X11 · Box64 · Wine · DXVK</string>
-    <string name="games_intro">Getest op deze configuratie. Start de game op het bureaublad van Termux en open daarna het bedieningspaneel.</string>
+    <string name="games_intro">Deze games zijn getest op deze opstelling. Start ze vanaf het Termux-bureaublad.</string>
     <string name="dmc">Devil May Cry 4 Special Edition</string>
     <string name="dmc_note">Speelbaar met Xbox-bediening. Getest op 960 × 540 bij 60 Hz. De prestaties wisselden.</string>
     <string name="dmc5">Devil May Cry 5</string>
     <string name="dmc5_note">DirectX 11 met automatische CPU-detectie. Android bepaalt welke kernen de game mag gebruiken. Met F11 schakel je volledig scherm in of uit. Maak voor de eerste start een back-up van je opgeslagen spel.</string>
     <string name="elite">Elite Dangerous</string>
     <string name="elite_note">Online spelen werkte via wifi met vier processorkernen. Eerdere sessies liepen vast in het menu. Start de game opnieuw na een netwerkwissel.</string>
-    <string name="hide_games">Games verbergen</string>
     <string name="rumble_report">Controllertrilling werkte op deze configuratie.</string>
     <string name="choose_controller">Controller kiezen</string>
     <string name="auto_controller">Automatisch · alleen controllers</string>
     <string name="chosen_offline">Gekozen controller offline</string>
     <string name="reconnect_choice">Verbind je controller opnieuw of kies een andere.</string>
+    <string name="play">Spelen</string>
+    <string name="settings">Instellingen</string>
 </resources>

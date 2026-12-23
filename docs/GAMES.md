@@ -2,7 +2,7 @@
 
 These three Windows games ran on a Galaxy S25 using **Termux:X11 on Samsung DeX**. The device used Debian ARM64, Box64, Wine 11, DXVK and Turnip on Adreno 830. These are observations from one setup. Results can vary with software versions, cooling and the network.
 
-Open **Working games** below the language selector to read the offline list. WinBox Pad 2.6.0 includes all three entries. With a DeX keyboard attached, select the gamepad under **Choose controller**. Launch a game from the Termux desktop, then choose **Start controller** in the app. **Connected** confirms that the local receiver replied. Elite checks its own server connection separately.
+Open **Games** in WinBox Pad to read the offline list. WinBox Pad 2.7.0 includes all three entries. With a DeX keyboard attached, select the gamepad under **Play → Choose controller**. Launch a game from the Termux desktop, then choose **Start controller** in the app. **Connected** confirms that the local receiver replied. Elite checks its own server connection separately.
 
 | Game | Result | Settings and limits |
 | --- | --- | --- |
@@ -40,4 +40,4 @@ These are fictional mock-ups. The backgrounds are AI-generated illustrations. Th
 
 ![Fictional spaceflight with PlayStation touch controls and an active right trigger](images/elite-mockup.jpg)
 
-Choose **PlayStation symbols** to change the legends. Games still receive the same input mapping. Tap **OSD off** to hide the controls while leaving a physical gamepad active.
+Choose **Settings → PlayStation symbols** to change the legends. Games still receive the same input mapping. Tap **OSD off** to hide the controls while leaving a physical gamepad active.

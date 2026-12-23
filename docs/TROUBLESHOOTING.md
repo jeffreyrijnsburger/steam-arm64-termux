@@ -2,7 +2,7 @@
 
 | Symptom | First check | Next step |
 | --- | --- | --- |
-| Android says “App not installed” | Use WinBox-Pad-2.6.0.apk from v0.8.0. The old 2.0 release failed resource alignment checks. | Verify the [digest, signature and alignment](RELEASE.md). Keep device protections enabled. If installation fails, record the exact message and Android version. |
+| Android says “App not installed” | Use WinBox-Pad-2.7.0.apk from v0.9.0. The old 2.0 release failed resource alignment checks. | Verify the [digest, signature and alignment](RELEASE.md). Keep device protections enabled. If installation fails, record the exact message and Android version. |
 | “Unexpected Transport Error” | Run `steam-arm64 --status`. When running, the reference client showed two confirmed local sockets and `connected`. | Check `local/test-loopback` and the private helper in `/root/.local/opt/steam-arm64/bin/lsof`. Never install a fake system-wide lsof or replace every response with a fixed port. |
 | The command stops with exit 78 | Read the terminal message. Missing user or PID namespaces or a previous sandbox fallback are blockers. | Keep the GUI closed. Use the independent game path or SteamCMD for public metadata. More browser launch flags will not provide missing kernel isolation. |
 | SteamCMD prints “No subscription” | Check whether the session is anonymous. | Respect the title's entitlement rules. For free projects, check their official standalone download. |
@@ -12,7 +12,7 @@
 | Quick Settings missing on DeX | Open the app and choose **Start controller**. | A saved code works after an update signed with the same key. |
 | Reconnecting… | The sender is retrying the local connection. | Check the game receiver first. Leave the saved code in place. |
 | Touch goes to the panel | Tap **OSD off** to hide the buttons. | Use **Stop** to close the panel. Choose **Start controller** in the app. |
-| DeX keyboard shown as the controller | Update to WinBox Pad 2.6.0 and open **Choose controller**. | Select the physical pad and move a stick. Leave the keyboard connected. If the selected pad is offline, reconnect it or switch back to automatic selection. |
+| DeX keyboard shown as the controller | Update to WinBox Pad 2.7.0 and open **Play → Choose controller**. | Select the physical pad and move a stick. Leave the keyboard connected. If the selected pad is offline, reconnect it or switch back to automatic selection. |
 | No controller response | Check the version, pairing key, focus and receiver. | Use the [pairing checklist](../winbox-pad/README.md). A running Wine session may still have the previous controller driver or key. |
 | A session exits with status 143 | The process received a termination signal. This alone does not identify who sent it. | Check available memory, application logs and process state. Do not attribute it to a GPU fault without evidence. |
 

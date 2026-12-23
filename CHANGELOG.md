@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 (pre-release)
+
+- Ship WinBox Pad 2.7.0. Play shows the game connection, controller selection and a live input preview. Games and Settings have separate tabs. Wide DeX windows use a side rail.
+- Show the private pairing form on first use or on request. Switching tabs clears unfinished input. Keep the existing app ID, signing certificate, controller selection, pairing format and permissions.
+- Add navigation tests and update both language catalogs and the English setup guides.
+- Include automatic CPU detection, fullscreen viewing for Elite Dangerous, a private 48 kHz audio compatibility mode and guidance for missing Wine video decoders.
+
 ## v0.8.0 (pre-release)
 
 - Ship WinBox Pad 2.6.0 with a controller picker in English and Dutch. Filter keyboards and virtual devices, prefer a DualSense in automatic mode and keep manual selection across reconnects.

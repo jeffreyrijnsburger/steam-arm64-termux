@@ -25,7 +25,8 @@ gcc -Wall -Wextra -Werror -fPIC -shared winbox-pad/pad.c -o "$testroot/receiver.
 gcc -Wall -Wextra -Werror -O2 tests/controller.c -o "$testroot/controller" -lcrypto
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Wire.java tests/WireTest.java
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/{Controls,PadLabels,ControllerChoice}.java tests/{ControlsTest,PadLabelsTest,ControllerChoiceTest}.java
-javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Pairing.java tests/PairingTest.java
+javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/{PadPage,Pairing}.java tests/{PadPageTest,PairingTest}.java
+java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.PadPageTest
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.PairingTest
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControlsTest
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControllerChoiceTest

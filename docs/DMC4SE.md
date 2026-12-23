@@ -11,7 +11,7 @@ The player used Xbox controls in Termux:X11 on Samsung DeX. Performance was bord
 ### Playing
 
 1. On the configured device, open **Games → Devil May Cry 4 SE (Steam)** in LXQt. The local launcher is called `dmc4se`. Startup took up to two minutes. Keep the game windowed. The working game settings were 960 × 540 and 60 Hz. No FPS benchmark was run.
-2. Open **WinBox Pad 2** and choose **Start controller**. For a DualSense, select **PlayStation symbols** before opening the panel. You can also add a shortcut with **Add to Quick Settings** on supported devices. Keep the small panel open above the game.
+2. Open **WinBox Pad 2** and choose **Start controller**. For a DualSense, select **Settings → PlayStation symbols** before opening the panel. You can also add a shortcut with **Add to Quick Settings** on supported devices. Keep the small panel open above the game.
 3. The fullscreen viewer keeps the aspect ratio. Tap green **A** to send Enter or red **B** to send Escape. The buttons provide menu controls. The physical controller still goes through WinBox Pad and XInput. Press F11 to leave the viewer. This keeps the original game session alive. Exit the game from its own menu after saving.
 4. If controller movement goes to a terminal, bring the game forward and reopen the small Android panel. **Connected** confirms communication with the local receiver. Test the actual buttons. The game can also run with a keyboard.
 

@@ -168,8 +168,8 @@ For a Direct3D game, look in `/root/.local/opt/steam-arm64/games/logs` for a DXV
 
 The controller has two halves. **WinBox Pad 2** is the Android app that sends the buttons. The **receiver** runs with the game in Debian. The same setup works with touch controls, one USB gamepad or one Bluetooth gamepad.
 
-1. **Android** — Download [WinBox Pad 2.6.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Nederlands** at the top if you prefer Dutch.
-2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. With a DeX keyboard attached, open **Choose controller** and select the gamepad. Move a stick and check the app for a response. Touch-only users can skip the hardware step.
+1. **Android** — Download [WinBox Pad 2.7.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.9.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Settings → Language → Nederlands** if you prefer Dutch.
+2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. Leave your DeX keyboard connected. You can select your gamepad after pairing WinBox. Touch-only users can skip the hardware step.
 3. **Debian** — Exit the previous game normally. From the project folder run the commands below. The second prints a private 32-character code in this terminal. Keep it off screenshots and out of chat. If you already paired this receiver, skip the second command.
 
 ```bash
@@ -178,7 +178,7 @@ winbox-pad/build-receiver
 python3 winbox-pad/pair.py
 ```
 
-4. **Android** — Tap **Paste code** or enter the code manually and tap **Pair**. Clear any clipboard history afterwards. **Code saved on this device** means the app remembers the code. You can keep it for the next game.
+4. **Android** — Open **Play**. If **Start controller** is visible, pairing is already saved. Otherwise tap **Paste code** or type the code, then tap **Pair**. Clear any clipboard history afterwards. Tap **Choose controller**, select your gamepad and move a stick. The drawing should respond. For touch only, skip the controller picker.
 5. **Debian** — Run the test below. It uses the WinBox template, so prepare your games copy first. A Wine controller window should open.
 
 ```bash
@@ -188,7 +188,7 @@ winbox-pad/run --test
 6. **Android or DeX** — Tap **Start controller** inside the app. No Quick Settings shortcut is required. Keep the small panel in front. **Connected** means the receiver replied. Confirm a button and both sticks move in Wine. Try **OSD** for on-screen buttons. **OSD off** hides them while the physical pad stays active.
 7. Tap **Stop**, close the Wine test normally and open your own game with the step 6 launcher. It detects the built receiver and pairing file automatically. Tap **Start controller** again. If moving the stick types in a terminal, bring the game forward and give the Android panel focus again.
 
-**DualSense tip** — Choose **PlayStation symbols**. Games may still show Xbox prompts. Cross is A, Circle is B, Square is X and Triangle is Y. Try **Test vibration** first. Then enable **Controller vibration** and the game's own vibration setting. [More controls and pairing help](../winbox-pad/README.md#english) · [Linux PPSSPP](PPSSPP.md)
+**DualSense tip** — Choose **Settings → PlayStation symbols**. Games may still show Xbox prompts. Cross is A, Circle is B, Square is X and Triangle is Y. Try **Settings → Test vibration** first. Then enable **Controller vibration** and the game's own vibration setting. [More controls and pairing help](../winbox-pad/README.md#english) · [Linux PPSSPP](PPSSPP.md)
 
 ## 8. Pick the sound output
 

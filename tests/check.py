@@ -114,7 +114,13 @@ assert 'new Intent(this,PadPanel.class)' in setup and 'R.string.start_pad' in se
 assert 'Pairing.normalize(code.getText())' in setup and 'code.setSaveEnabled(false)' in setup
 assert 'FLAG_SECURE' in setup and 'IMPORTANT_FOR_AUTOFILL_NO' in setup
 assert 'getPrimaryClip' not in setup and 'android.R.id.pasteAsPlainText' in setup
-assert 'form.setVisibility(saved?View.GONE:View.VISIBLE)' in setup
+assert 'next.showCode(saved)' in setup and 'form.setVisibility(pairing?View.VISIBLE:View.GONE)' in setup
+assert 'code.clearFocus();code.setText("");code.setError(null)' in setup
+assert 'state.putString("tab",current.tab().name())' in setup
+preview=Path("winbox-pad/android/src/PadPreview.java").read_text()
+assert 'pad.connect(null,()->preview.update(pad))' in setup
+assert 'postDelayed' not in preview and 'onTouchEvent' not in preview
+assert 'if(!isShown())return;' in preview and 'if(changed)postInvalidateOnAnimation()' in preview
 print("Direct controller launch, stored pairing and explicit paste checks OK")
 
 # Keep the adaptive launcher independent of the single-color Android tile.
