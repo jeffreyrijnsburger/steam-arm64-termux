@@ -10,6 +10,15 @@ for script in local/{bootstrap,build,check,steam-arm64,steam-x11,steamcmd-bootst
     winbox-pad/{android/build.sh,build-receiver,run} setup-apt-repository.sh install-minimal-steam.sh run-steam-tgcompat.sh; do
     bash -n "$script"
 done
+bash -n docs/examples/s25-runtime.sh
+# Exercise the early refusal without downloads or access to a real prefix.
+guard_home="$testroot/existing"
+mkdir -p "$guard_home/.local/opt/winbox"
+if HOME="$guard_home" bash docs/examples/s25-runtime.sh >"$testroot/refusal" 2>&1; then
+    echo 'Expected the S25 example to refuse an existing WinBox folder.' >&2
+    exit 1
+fi
+grep -Fq 'Already exists, left unchanged' "$testroot/refusal"
 python3 -B tests/check.py
 local/test-loopback
 gcc -Wall -Wextra -Werror -fPIC -shared winbox-pad/pad.c -o "$testroot/receiver.so" -lSDL2 -lcrypto -ldl

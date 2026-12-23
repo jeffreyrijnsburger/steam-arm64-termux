@@ -11,6 +11,21 @@ Android gamepad → WinBox Pad 2 → loopback UDP → virtual SDL2 controller �
 
 The Steam transport is a control path. A working transport alone says nothing about a particular game's license or GPU compatibility. Standalone games can run without Steam. Valve's Proton uses Wine plus additional runtime integration. The WinBox tool here supplies a launcher, not a complete Proton implementation.
 
+## Graphical Steam on the Galaxy S25
+
+The two graphical clients face different limitations. Neither test used an account.
+
+| Path | Observed | Decision |
+| --- | --- | --- |
+| Linux ARM64 | The sign-in window appeared after repairing the local connections. The client recorded a Chromium sandbox fallback. The kernel namespace check also failed. | The fork blocks further graphical starts on this device. |
+| Windows x64, build 1797911173 | Valve's signed bootstrapper downloaded, installed and verified its update. Steam and SteamWebHelper started on a separate test display. | The Wine permission check below failed. The client was shut down before sign-in. Library browsing and launching games from this interface remain untested. |
+
+The Windows test used a new Wine 11.0 prefix and a separate home with the existing Box64 runtime. The bootstrap archive matched the SHA-256 value in [Valve's Windows manifest](https://client-update.steamstatic.com/steam_client_win64). Authenticode verification identified Valve on both the installer and the extracted bootstrap executable. The client ran with its default browser settings.
+
+[Chromium on Windows](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/design/sandbox.md) uses several restrictions, including integrity levels. A small Windows program asked to lower **its own** process token to Low. Wine accepted the request. Reading the level again returned High both during the client test and in a separate run. Wine reported a stub for this operation. The Wine 11.0 source confirms the [fixed High result](https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/ntdll/unix/security.c#L567-L579) and the [unimplemented setter](https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/ntdll/unix/security.c#L667-L670). We could not verify the required isolation. This result alone does not establish that Steam explicitly disabled the Windows sandbox.
+
+The [DMC4 SE](DMC4SE.md) and [Elite](ELITE.md) reports used a separate Steam session through Madeira Dock. The Windows GUI test did not change those installations or introduce another game runtime.
+
 ## Why Steam rejected the interface
 
 Steam accepted TCP connections from localhost, then asked which process had opened them. The original launch reported a missing `lsof`. Android denied access to the normal connection table on this device. The upstream diagnostic helper identifies a process by its command line and emits a fixed target port. The two real destination ports in the successful test were different.
