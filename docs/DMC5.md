@@ -54,6 +54,24 @@ source /root/steam-arm64-termux/local/audio/select || exit 1
 
 The reference shortcut uses these settings on its next start. To undo the change in your own launcher, restore its previous audio lines. See [check the active game stream](AUDIO.md#check-the-active-game-stream) for diagnosis.
 
+## If the menu has sound but a video crashes
+
+On the S25, Wine reported `winegstreamer: failed to create decodebin` immediately before a page fault. If you see this message, check the video decoder separately from the audio output. A working title screen alone cannot confirm movie playback.
+
+1. In Debian, use the same environment as the game launcher. Run `gst-inspect-1.0 decodebin`. If the command is missing, it comes from `gstreamer1.0-tools`. If the command runs but cannot find the element, check `gstreamer1.0-plugins-base`.
+2. This Box64 setup uses native Debian **ARM64** GStreamer libraries. The test used matching Debian packages for the base, good, ugly and libav plugins, including libavfilter and its dependencies. Use trusted Debian packages for your distribution. Keep any private plugin path and registry settings local to the game launcher.
+3. Check the decoder for the format you need. For example, run `gst-inspect-1.0 avdec_wmv3` for Windows Media Video or `gst-inspect-1.0 avdec_h264` for H.264. If a plugin is missing, check its shared library dependencies in the same environment.
+4. Save and close the game before changing its launcher. Restart and try the same movie again. Keep the desktop and audio services running.
+
+With a private plugin directory, the game reached its menu with sound. These short tests also passed with the WinBox runtime. They use generated test data and discard the output, so the audio test is silent.
+
+```bash
+gst-launch-1.0 -q videotestsrc num-buffers=4 ! video/x-raw,width=160,height=96 ! avenc_wmv2 ! decodebin ! videoconvert ! fakesink
+gst-launch-1.0 -q audiotestsrc num-buffers=8 ! audioconvert ! avenc_wmav2 ! decodebin ! audioconvert ! fakesink
+```
+
+The specific in-game movie that preceded the crash still needs a playback test.
+
 ## Build the fullscreen viewer
 
 Run the following from the repository root in Debian. The build needs a C compiler, X11 and Xrender headers, X11 protocol headers and the XComposite, XDamage and XTest libraries. The watcher needs Python 3 and `xwininfo`. The host X server must support Composite, DAMAGE and RENDER. The private server needs XTEST.
