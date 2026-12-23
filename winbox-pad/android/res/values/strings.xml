@@ -62,4 +62,8 @@
     <string name="elite_note">Online play worked on Wi-Fi with four CPU cores. Earlier sessions froze in the menu. Restart the game after changing networks.</string>
     <string name="hide_games">Hide games</string>
     <string name="rumble_report">Controller vibration worked on this setup.</string>
+    <string name="choose_controller">Choose controller</string>
+    <string name="auto_controller">Automatic · controllers only</string>
+    <string name="chosen_offline">Selected controller offline</string>
+    <string name="reconnect_choice">Reconnect your controller or choose another one.</string>
 </resources>

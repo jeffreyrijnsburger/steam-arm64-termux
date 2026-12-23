@@ -62,4 +62,8 @@
     <string name="elite_note">Online spelen werkte via wifi met vier processorkernen. Eerdere sessies liepen vast in het menu. Start de game opnieuw na een netwerkwissel.</string>
     <string name="hide_games">Games verbergen</string>
     <string name="rumble_report">Controllertrilling werkte op deze configuratie.</string>
+    <string name="choose_controller">Controller kiezen</string>
+    <string name="auto_controller">Automatisch · alleen controllers</string>
+    <string name="chosen_offline">Gekozen controller offline</string>
+    <string name="reconnect_choice">Verbind je controller opnieuw of kies een andere.</string>
 </resources>

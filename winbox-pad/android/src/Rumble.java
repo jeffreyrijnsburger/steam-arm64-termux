@@ -60,6 +60,7 @@ final class Rumble {
         }catch(RuntimeException unavailable){out=null;}
         return out!=null;
     }
+    void disconnect(){stop();out=null;device=-1;}
     void stop(){
         if(out!=null&&previous!=0)try{out.cancel();}catch(RuntimeException ignored){}
         previous=0;

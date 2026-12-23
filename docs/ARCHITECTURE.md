@@ -54,6 +54,12 @@ The [PPSSPP adapter](PPSSPP.md) shares the local receiver with Wine. It drains a
 
 Setup and the controller panel share one activity base. It reads a private language preference before loading resources. English is the fallback. The Dutch selection changes only these activities. The game list ships in both resource catalogs and requires no network access. Neither feature changes the receiver or packet format.
 
+## Physical controller selection
+
+The Android sender checks [input sources and motion ranges](https://developer.android.com/games/sdk/game-controller/controller-input). It ignores virtual devices and alphabetic keyboards even if Android advertises gamepad support. Other devices need a valid pair of joystick X and Y ranges or a gamepad source with at least two face buttons. The automatic ranking favors supported Sony DualSense product IDs. It does not match product names.
+
+The chooser stores an Android device descriptor in private app preferences. The current Android device ID disambiguates matching devices during the session. A missing or ambiguous manual selection does not fall back to another controller. The app checks both the ID and descriptor on input events. It clears physical button and stick state and stops the previous motor when changing controllers. The descriptor stays on the device. No additional permission or wire field is required.
+
 ## Controller protocol
 
 In 2.0.1 a Quick Settings service owned the input dialog. Destroying that service dismissed the dialog and stopped the sender. A user observed a stop after about a minute. Android lifecycle logs were unavailable, so the cause on that device is unconfirmed. In 2.0.2 the service [launches an activity](https://developer.android.com/develop/ui/views/quicksettings-tiles#handle-taps) using an explicit intent and, on Android 14+, an immutable PendingIntent. Only this app can directly launch the panel. The panel is separate from the setup task. It sends while resumed, clears input on pause and has no background capture service. The sender retries I/O failures after about one second while active. Other errors still stop it. A check mark reports fresh authenticated replies.

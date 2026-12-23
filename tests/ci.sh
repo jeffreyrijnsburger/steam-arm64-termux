@@ -24,10 +24,11 @@ local/test-loopback
 gcc -Wall -Wextra -Werror -fPIC -shared winbox-pad/pad.c -o "$testroot/receiver.so" -lSDL2 -lcrypto -ldl
 gcc -Wall -Wextra -Werror -O2 tests/controller.c -o "$testroot/controller" -lcrypto
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Wire.java tests/WireTest.java
-javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/{Controls,PadLabels}.java tests/{ControlsTest,PadLabelsTest}.java
+javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/{Controls,PadLabels,ControllerChoice}.java tests/{ControlsTest,PadLabelsTest,ControllerChoiceTest}.java
 javac -encoding UTF-8 -d "$testroot" winbox-pad/android/src/Pairing.java tests/PairingTest.java
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.PairingTest
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControlsTest
+java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.ControllerChoiceTest
 java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.PadLabelsTest
 wire_test() { java -cp "$testroot" io.github.jeffreyrijnsburger.winboxpad.WireTest "$@"; }
 wire_test "$testroot/request" "$testroot/poll"

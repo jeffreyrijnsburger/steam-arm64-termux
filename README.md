@@ -10,19 +10,19 @@ Run Windows games on an ARM64 Android phone using Box64, Wine and the Adreno GPU
 
 <img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
-**[Download WinBox Pad 2.5.0](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/download/v0.7.0/WinBox-Pad-2.5.0.apk)** · [Verify the APK](docs/RELEASE.md)
+**[Download WinBox Pad 2.6.0](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/download/v0.8.0/WinBox-Pad-2.6.0.apk)** · [Verify the APK](docs/RELEASE.md)
 
 WinBox Pad starts in **English**. Select **Nederlands** at the top to switch languages. The app remembers your choice. Install the update over a version signed with the same certificate to keep your pairing and controller settings.
 
 ### Working games on the Samsung Galaxy S25
 
-[Devil May Cry 4 Special Edition](docs/DMC4SE.md), [Devil May Cry 5](docs/DMC5.md) and [Elite Dangerous](docs/ELITE.md) ran in Termux:X11 on Samsung DeX. See [the game list, limitations and controller previews](docs/GAMES.md). The published WinBox Pad 2.5.0 APK predates the DMC5 entry.
+[Devil May Cry 4 Special Edition](docs/DMC4SE.md), [Devil May Cry 5](docs/DMC5.md) and [Elite Dangerous](docs/ELITE.md) ran in Termux:X11 on Samsung DeX. See [the game list, limitations and controller previews](docs/GAMES.md).
 
 [![Xbox touch controls over a fictional action scene](docs/images/dmc4se-mockup.jpg)](docs/GAMES.md)
 
 *Fictional mock-up with simulated inputs and an AI-generated background.*
 
-Choose **Start controller** and tap **OSD** for touch controls. Turn on **PlayStation symbols** for the DualSense layout. **OSD off** hides touch controls and keeps physical input active. **Controller vibration** is opt-in. Use **Test vibration** to check the controller. [Setup and controls](winbox-pad/README.md#english).
+On DeX, leave your keyboard connected and select your gamepad under **Choose controller**. Choose **Start controller** and tap **OSD** for touch controls. Turn on **PlayStation symbols** for the DualSense layout. **OSD off** hides touch controls and keeps physical input active. **Controller vibration** is opt-in. Use **Test vibration** to check the controller. [Setup and controls](winbox-pad/README.md#english).
 
 [Optional Android audio](docs/AUDIO.md) · [Test Xbox input for 150 seconds](winbox-pad/README.md#32-bit-xbox-input-check)
 
@@ -45,7 +45,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 
 | Your goal | Start here |
 | --- | --- |
-| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0) **and** build its Linux receiver. |
+| Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0) **and** build its Linux receiver. |
 | Run a local Windows game | Start with the [first game guide](docs/FIRST-GAME.md) or check an [existing runtime](docs/SETUP.md). Runtime binaries are downloaded separately. |
 | Try the Windows Steam interface | Follow the [separate Windows client experiment](docs/WINDOWS-STEAM.md) and review the account precautions first. |
 | Check the Linux Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |

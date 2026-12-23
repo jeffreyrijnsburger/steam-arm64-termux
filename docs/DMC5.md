@@ -10,7 +10,7 @@ The Windows x64 Steam build of **Devil May Cry 5** reached the title screen, opt
 2. Switch DeX to landscape. Maximize the Termux:X11 Android window on the intended monitor. The viewer can fill only the area Android assigns to X11.
 3. On the reference phone, select **Games → Devil May Cry 5 (Steam)** in LXQt. The local shortcut is specific to that installation. On another phone use your configured, licensed Steam launcher. Wait for login, license verification and the game window. The intermediate 1280 × 720 Wine desktop can be visible during startup.
 4. The viewer fills the desktop when the game window appears. **F11** toggles fullscreen. Closing the viewer returns to the underlying session. Keep the Xephyr window open until the game has exited.
-5. For a controller, open **WinBox Pad 2 → Start controller**. Select **PlayStation symbols** for a DualSense if desired. The game receives Xbox-style input. Keep the Android panel active. Use **OSD off** to hide touch controls.
+5. For a controller, open **WinBox Pad 2 → Choose controller**, select your gamepad and tap **Start controller**. Select **PlayStation symbols** for a DualSense if desired. The game receives Xbox-style input. Keep the Android panel active. Use **OSD off** to hide touch controls.
 6. Confirm the expected progress in the game before playing. Exit through the game menu and wait for saving to finish. Keep the old backup until another launch confirms the save.
 
 ## What made startup work

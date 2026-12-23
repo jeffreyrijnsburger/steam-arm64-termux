@@ -168,8 +168,8 @@ For a Direct3D game, look in `/root/.local/opt/steam-arm64/games/logs` for a DXV
 
 The controller has two halves. **WinBox Pad 2** is the Android app that sends the buttons. The **receiver** runs with the game in Debian. The same setup works with touch controls, one USB gamepad or one Bluetooth gamepad.
 
-1. **Android** — Download [WinBox Pad 2.5.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Nederlands** at the top if you prefer Dutch.
-2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. Move a stick and check the app for a response. Touch-only users can skip the hardware step.
+1. **Android** — Download [WinBox Pad 2.6.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Nederlands** at the top if you prefer Dutch.
+2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. With a DeX keyboard attached, open **Choose controller** and select the gamepad. Move a stick and check the app for a response. Touch-only users can skip the hardware step.
 3. **Debian** — Exit the previous game normally. From the project folder run the commands below. The second prints a private 32-character code in this terminal. Keep it off screenshots and out of chat. If you already paired this receiver, skip the second command.
 
 ```bash
