@@ -6,7 +6,7 @@ This is a device report and a viewer for an existing installation. The public vi
 
 [Galaxy S25 game list and fictional overlay previews](GAMES.md)
 
-The player used Xbox controls in Termux:X11 on Samsung DeX. Performance was borderline at the original three-CPU limit. The launcher now allows four CPUs. The improvement has not been measured.
+The player used Xbox controls in Termux:X11 on Samsung DeX. Performance was borderline at the original three-CPU limit. A later profile allowed four CPUs. The current launcher uses [automatic CPU detection](GAMES.md#cpu-access-on-dex). No comparative frame rate measurement was made.
 
 ### Playing
 

@@ -12,6 +12,7 @@ export WINBOX_PAD_KEY="${WINBOX_PAD_KEY:-$HOME/.config/winbox-pad-2/token-v2}"
     echo 'Create a private key with pair.py first.' >&2; exit 1; }
 export WINBOX_CONTROLLER=1
 source "$root/env.sh"
+export BOX64_MAXCPU=0
 if [[ ${WINBOX_AAUDIO:-0} == 1 || ${WINBOX_AAUDIO:-0} == compat ]]; then source "$pad/../local/audio/select"; fi
 export LD_LIBRARY_PATH="$pad/build/lib:${LD_LIBRARY_PATH:-}"
 export DXVK_LOG_LEVEL=warn BOX64_LOG=0

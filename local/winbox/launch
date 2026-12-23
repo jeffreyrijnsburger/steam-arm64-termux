@@ -29,7 +29,7 @@ fi
 export HOME="$s/games/home" WINEPREFIX="$s/games/prefix" TMPDIR="$s/games/tmp"
 export XDG_RUNTIME_DIR="$s/games/run" XDG_CACHE_HOME="$HOME/.cache"
 export DXVK_LOG_PATH="$s/games/logs" BOX64_NORCFILES=1
-export TEMP="$TMPDIR" TMP="$TMPDIR" BOX64_MAXCPU=3
+export TEMP="$TMPDIR" TMP="$TMPDIR" BOX64_MAXCPU=0
 cd -- "$(dirname -- "$exe")"
 # Use the prefix’s Windows path for the PE file. Wine may still use start.exe.
 [[ $(readlink "$WINEPREFIX/dosdevices/z:") == / ]] || exit 1

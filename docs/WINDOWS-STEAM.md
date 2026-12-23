@@ -89,7 +89,7 @@ exec env -i HOME="$t/home" USER=root LOGNAME=root PATH="$W/bin:$W/wine/bin:/usr/
   WINEPREFIX="$t/prefix" DBUS_SESSION_BUS_ADDRESS="unix:path=$t/run/no-bus" PULSE_SERVER="unix:$t/run/no-pa" \
   VK_DRIVER_FILES="$W/compat.json" MESA_VK_WSI_DEBUG=sw \
   BOX64_LD_LIBRARY_PATH="$W/box/usr/lib/box64-x86_64-linux-gnu:$W/wine/lib/wine/x86_64-unix" \
-  BOX64_MAXCPU=4 BOX64_DYNAREC_BIGBLOCK=1 \
+  BOX64_MAXCPU=0 BOX64_DYNAREC_BIGBLOCK=1 \
   MESA_LOADER_DRIVER_OVERRIDE=zink GALLIUM_DRIVER=zink LIBGL_KOPPER_DRI2=1 \
   WINEDLLOVERRIDES='mscoree,mshtml,winemenubuilder.exe,winebus.sys,winebth.sys,wineusb.sys,winedbg.exe=;d3d8,d3d9,d3d10core,d3d11,dxgi=n,b' \
   DXVK_LOG_PATH="$t/logs" DXVK_CONFIG_FILE="$W/dxvk.conf" DXVK_NO_VR=1 \
