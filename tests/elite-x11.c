@@ -64,14 +64,16 @@ int main(int argc, char **argv) {
     sleep(2);
     assert(!viewer(host));
     Window game = sample(guest, "Elite - Dangerous (CLIENT)", "elitedangerous64.exe", 0);
+    /* XStoreName can be flushed before the fullscreen hint and XMapRaised. */
     Window out = None;
-    for (int i = 0; i < 80 && !out; ++i) {
+    XWindowAttributes attr = {0};
+    for (int i = 0; i < 120; ++i) {
         usleep(100000);
         out = viewer(host);
+        if (out && XGetWindowAttributes(host, out, &attr) && attr.map_state == IsViewable)
+            break;
     }
-    assert(out);
-    XWindowAttributes attr;
-    assert(XGetWindowAttributes(host, out, &attr));
+    assert(out && attr.map_state == IsViewable);
     assert(attr.width == 640 && attr.height == 360 && !attr.x && !attr.y);
     Atom type;
     int format;
@@ -79,8 +81,11 @@ int main(int argc, char **argv) {
     unsigned char *data = NULL;
     assert(XGetWindowProperty(host, out, XInternAtom(host, "_NET_WM_STATE", False), 0, 1,
                               False, XA_ATOM, &type, &format, &count, &left, &data) == Success);
-    assert(count == 1 && format == 32 &&
-           *(Atom *)data == XInternAtom(host, "_NET_WM_STATE_FULLSCREEN", False));
+    Atom fullscreen = XInternAtom(host, "_NET_WM_STATE_FULLSCREEN", False);
+    fprintf(stderr, "Mapped %dx%d, state type=%lu format=%d count=%lu value=%lu expected=%lu\n",
+            attr.width, attr.height, type, format, count,
+            count && format == 32 ? *(Atom *)data : 0UL, fullscreen);
+    assert(type == XA_ATOM && count == 1 && format == 32 && *(Atom *)data == fullscreen);
     XFree(data);
     /* A pixel beyond the unscaled rectangle must follow a new source frame. */
     XSetWindowBackground(host, outer, 0xaf2070);
