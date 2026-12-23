@@ -71,6 +71,19 @@ if [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]
     for n in 1 68; do
         [[ ! -e /tmp/.X11-unix/X$n && ! -e /tmp/.X$n-lock ]] || exit 1
     done
+    # Use the runner's signed Ubuntu indexes. Keep the extra X11 client
+    # local to this job and do not install packages on the device.
+    if ! command -v xwininfo >/dev/null; then
+        (
+            cd "$testroot"
+            apt-get download x11-utils libxcb-shape0
+            for pkg in x11-utils_*.deb libxcb-shape0_*.deb; do
+                dpkg-deb -x "$pkg" x11
+            done
+        )
+        export PATH="$testroot/x11/usr/bin:$PATH"
+        export LD_LIBRARY_PATH="$testroot/x11/usr/lib/$(gcc -dumpmachine)${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
     cp local/dmc5/watch.py "$testroot/watch.py"
     cp "$testroot/dmc5-view" "$testroot/full"
     timeout 25 xvfb-run -n 1 -s '-screen 0 640x360x24' bash -ec '
