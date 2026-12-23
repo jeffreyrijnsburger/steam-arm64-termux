@@ -217,9 +217,14 @@ WINBOX_AAUDIO=1 local/winbox/launch waitforexitandrun "/root/Games/Example Game/
 | Check public Steam information | [SteamCMD](SETUP.md#steamcmd) uses a separate command-line environment. Try the anonymous query first. A download alone may leave a game unable to start. |
 | Play Devil May Cry 4 Special Edition | The [DMC4 SE report](DMC4SE.md) covers a licensed installation, the private Steam session, window settings and fullscreen viewer. The normal EXE alone returned error 53 on the reference phone. |
 | Play Elite Dangerous | The [Elite guide](ELITE.md) covers a licensed installation, the Frontier launcher, Wi-Fi and the **Training**-only symptom. Check the game connection before changing a router. |
-| Browse the graphical Steam library | [See the two client tests](ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). Browser isolation could not be verified on this phone. Leave the security checks enabled and use a supported Steam device for account access. |
+| Try the Windows Steam interface | [Open the Windows client guide](WINDOWS-STEAM.md). Use a separate C drive. Read the [account precautions](WINDOWS-STEAM.md#before-you-use-an-account) first. |
+| Check the Linux Steam interface | [Compare both clients](ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). The Linux launcher blocks startup on the S25 after a recorded browser sandbox fallback. Leave the check enabled. |
 
 The S25 game reports used Madeira Dock with a compatible Valve library and private launchers. **Those LXQt menu entries and the licensed Steam setup are separate from this guide.** The public checkout contains neither the games nor ready-to-use account sessions. Never paste passwords, Steam Guard codes, QR images or controller pairing codes into GitHub.
+
+### If the Windows Steam window is already open
+
+Switch to **Steam Windows | WinBox** in Termux:X11. Wait for the updater to finish. A blank background can appear while it restarts. Look for actual sign-in controls. See [what to look for](WINDOWS-STEAM.md#what-to-look-for) before you continue. Keep your existing game folders separate.
 
 ### Optional SteamCMD check
 

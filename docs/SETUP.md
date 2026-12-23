@@ -78,6 +78,10 @@ quit
 
 SteamCMD is not a full consumer Steam client. The anonymous account cannot download every title. A successful metadata query does not grant a license. Do not provide passwords on the shell command line. The launcher accepts no credential arguments.
 
+## Experimental Windows x64 client
+
+The [Windows Steam guide](WINDOWS-STEAM.md) covers a separate C drive, a private display, Valve signature verification and normal shutdown. The Windows experiment reuses the WinBox runtime. The following Linux commands are independent.
+
 ## Experimental ARM64 client
 
 **On the reference Android device the secure startup check returns 78.** Do not remove the check to reach the login screen. Read [SECURITY.md](../SECURITY.md) first. Building source and running the offline checks do not require a Steam account.
