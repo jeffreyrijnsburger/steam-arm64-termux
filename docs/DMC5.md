@@ -74,6 +74,8 @@ The specific in-game movie that preceded the crash still needs a playback test.
 
 ## Build the fullscreen viewer
 
+For the same viewer with Frontier, see [Elite fullscreen on DeX](ELITE.md#fullscreen-on-samsung-dex).
+
 Run the following from the repository root in Debian. The build needs a C compiler, X11 and Xrender headers, X11 protocol headers and the XComposite, XDamage and XTest libraries. The watcher needs Python 3 and `xwininfo`. The host X server must support Composite, DAMAGE and RENDER. The private server needs XTEST.
 
 ```sh
@@ -86,7 +88,7 @@ Start the game through your normal launcher. This example assumes the LXQt deskt
 DISPLAY=:1 python3 -IB local/dmc5/watch.py :80 /absolute/path/to/xe.auth
 ```
 
-The watcher accepts `:80` through `:89` and looks for one host Xephyr window titled `DMC5 | WinBox` and one guest `Devil May Cry 5` window with class `devilmaycry5.exe`. Use a dedicated authenticated server. It refuses ambiguous matches and public or linked authority files. It does not start or reset either X server. A launcher may supply an open pipe on standard input and close it when the session ends.
+In DMC5 mode the watcher accepts `:80` through `:89` and looks for one host Xephyr window titled `DMC5 | WinBox` and one guest `Devil May Cry 5` window with class `devilmaycry5.exe`. Use a dedicated authenticated server. It refuses ambiguous matches and public or linked authority files. It does not start or reset either X server. A launcher may supply an open pipe on standard input and close it when the session ends.
 
 The viewer scales the game rectangle to the entire desktop, including after a DeX resize. A different aspect ratio stretches the image. Choose a 16:9 DeX resolution for undistorted 16:9 output. Keyboard and pointer events go to the private game display. Gamepad input still uses WinBox Pad. On the reference device, a 960 × 540 game window and a later 1280 × 720 window both filled the desktop. X11 reported the fullscreen window at the origin at 2088 × 765 and 2088 × 990.
 

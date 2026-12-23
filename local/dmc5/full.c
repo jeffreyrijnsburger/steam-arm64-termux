@@ -27,6 +27,15 @@ static int focused(Display *d, Window game) {
     Window focus = None;
     int revert;
     XGetInputFocus(d, &focus, &revert);
+    // Xephyr can use PointerRoot without a nested window manager. Restrict
+    // forwarding to the actual game under the pointer, never the launcher.
+    if (focus == PointerRoot) {
+        Window root, child;
+        int rx, ry, wx, wy;
+        unsigned int mask;
+        return XQueryPointer(d, DefaultRootWindow(d), &root, &child,
+                             &rx, &ry, &wx, &wy, &mask) && child == game;
+    }
     return focus == game;
 }
 static int bad;
@@ -50,11 +59,17 @@ static Bool known(Display *d, Window w, const char *title, const char *cls) {
     return ok;
 }
 int main(int argc, char **argv) {
-    if (argc != 5 || !getenv("DISPLAY") || strcmp(getenv("DISPLAY"), ":1") ||
-        strlen(argv[1]) != 3 || strncmp(argv[1], ":8", 2) || argv[1][2] < '0' || argv[1][2] > '9')
+    int elite = argc == 6 && !strcmp(argv[5], "--elite");
+    if ((!elite && argc != 5) || !getenv("DISPLAY") || strcmp(getenv("DISPLAY"), ":1") ||
+        strlen(argv[1]) != 3 || argv[1][0] != ':' ||
+        strspn(argv[1] + 1, "0123456789") != 2)
+        return 2;
+    int number = atoi(argv[1] + 1);
+    if (elite ? (number < 65 || number > 79) : (number < 80 || number > 89))
         return 2;
     struct stat st;
-    if (argv[2][0] != '/' || lstat(argv[2], &st) || !S_ISREG(st.st_mode) || (st.st_mode & 077))
+    if (argv[2][0] != '/' || lstat(argv[2], &st) || !S_ISREG(st.st_mode) ||
+        st.st_nlink != 1 || !st.st_size || (st.st_mode & 077))
         return 2;
     Display *d = XOpenDisplay(NULL);
     if (!d)
@@ -66,13 +81,15 @@ int main(int argc, char **argv) {
     XSetErrorHandler(xerr);
     Window outer = strtoul(argv[3], NULL, 0), game = strtoul(argv[4], NULL, 0),
            root = DefaultRootWindow(d);
-    if (!known(d, outer, "DMC5 | WinBox", "Xephyr") ||
-        !known(g, game, "Devil May Cry 5", "devilmaycry5.exe"))
+    if (!known(d, outer, elite ? "Elite Dangerous | Steam | WinBox" : "DMC5 | WinBox", "Xephyr") ||
+        !known(g, game, elite ? "Elite - Dangerous (CLIENT)" : "Devil May Cry 5",
+               elite ? "elitedangerous64.exe" : "devilmaycry5.exe"))
         return 4;
     XWindowAttributes a, ga;
     int op, de, err, tmp;
     if (!XGetWindowAttributes(d, outer, &a) || !XGetWindowAttributes(g, game, &ga) ||
-        a.map_state != IsViewable || !XQueryExtension(d, "RENDER", &op, &tmp, &err) ||
+        a.map_state != IsViewable || ga.map_state != IsViewable ||
+        !XQueryExtension(d, "RENDER", &op, &tmp, &err) ||
         !XQueryExtension(d, "DAMAGE", &op, &de, &err) ||
         !XQueryExtension(d, "Composite", &op, &tmp, &err) ||
         !XQueryExtension(g, "XTEST", &op, &tmp, &err))
@@ -92,8 +109,9 @@ int main(int argc, char **argv) {
         return 7;
     int w = DisplayWidth(d, 0), h = DisplayHeight(d, 0);
     Window out = XCreateSimpleWindow(d, root, 0, 0, w, h, 0, 0, 0);
-    XStoreName(d, out, "WinBox | DMC5 | F11");
-    XClassHint cls = {"winbox-dmc5", "WinBoxDMC5"};
+    XStoreName(d, out, elite ? "WinBox | Elite | F11" : "WinBox | DMC5 | F11");
+    XClassHint cls = {elite ? "winbox-elite" : "winbox-dmc5",
+                      elite ? "WinBoxElite" : "WinBoxDMC5"};
     XSetClassHint(d, out, &cls);
     Picture dst =
         XRenderCreatePicture(d, out, XRenderFindVisualFormat(d, DefaultVisual(d, 0)), 0, NULL);

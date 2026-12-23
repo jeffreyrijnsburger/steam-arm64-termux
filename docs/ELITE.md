@@ -13,6 +13,36 @@ The tested path uses the Windows Steam client through Madeira Dock, the Frontier
 3. Choose **Play** once. Loading and the intro took several minutes under emulation. Open **Continue** and check the text below **Solo Play** and **Open Play**. The orange highlight alone only identifies the selected item. A disabled mode reports a server connection problem.
 4. After a network change, exit the game and its launcher and start them again to refresh the snapshot. No desktop restart is needed.
 
+## Fullscreen on Samsung DeX
+
+Maximize the Android Termux:X11 window first. On the configured S25, use the usual Elite shortcut and choose **Play** in Frontier. The updated launcher waits for the 64-bit game window, then requests fullscreen on the X11 desktop. **F11** toggles the viewer. Closing the viewer returns to Xephyr. Exit the game from its own menu before closing Frontier.
+
+Elite originally filled the 1280 × 720 guest display but left part of the 1920 × 984 host desktop visible. The viewer scales the guest image to the host without changing the game resolution. A 16:9 DeX resolution avoids stretching. Android can reserve space outside the X11 window. WinBox Pad still handles the physical controller.
+
+### Set up another existing installation
+
+Use the [shared fullscreen viewer and build requirements](DMC5.md#build-the-fullscreen-viewer) from the repository root in Debian. The viewer lives under `local/dmc5` for compatibility with existing launchers. It does not start Steam, Frontier, Wine or an X server.
+
+```bash
+local/dmc5/build
+DISPLAY=:1 python3 -IB local/dmc5/watch.py --elite :68 /absolute/private/path/to/xe-68.auth
+```
+
+Replace the example display and authority path with those of the running Elite session. The host must be `:1`. The Elite profile accepts `:65` through `:79` and a private, nonempty authority file. It looks for one visible Xephyr window titled `Elite Dangerous | Steam | WinBox` and one mapped `Elite - Dangerous (CLIENT)` window with class `elitedangerous64.exe`. The watcher waits up to about 15 minutes for sign-in and startup. If no match appears, use the original game window and check these names and the display numbers.
+
+For automatic startup, use this pattern in a trusted Python launcher after creating the private display. Keep the parent on the host display. Pass the guest environment only to the existing game command. Use a private log file and substitute your checkout path.
+
+```python
+import runpy
+import subprocess
+
+viewer = runpy.run_path("/root/steam-arm64-termux/local/dmc5/watch.py")
+with viewer["elite_view"](guest_display, guest_authority, private_log):
+    result = subprocess.call(game_command, env=guest_env)
+```
+
+The viewer exits when the game window is destroyed or the launcher closes the control pipe. The test suite checks the observed window names and the switch from the launcher to the game. A hosted Linux test uses synthetic X11 windows to check the fullscreen request and scaled pixels. Actual Elite fullscreen playback on DeX still needs an in-game check.
+
 ## Why training was the only available mode
 
 Android denied the runtime access to the normal Linux route table. An early private table contained the correct interface and subnet but listed a zero next hop. The Windows test could send a local UDP packet and find the interface. It also reported a missing gateway. The game displayed *Unable to initialise network* even though Steam, Frontier sign-in and web requests worked.

@@ -45,6 +45,7 @@ python3 -B tests/view.py
 bash -n local/dmc5/build
 python3 -B tests/dmc5.py
 local/dmc5/build "$testroot/dmc5-view"
+python3 -B tests/elite-view.py "$testroot/dmc5-view"
 local/view/build "$testroot/winbox-view"
 echo 'WinBox viewer build, dimensions and window selection OK'
 bash -n local/ppsspp/build
@@ -63,3 +64,17 @@ gcc -O2 -Wall -Wextra -Werror tests/ppsspp.c -o "$testroot/ppsspp-test" -lSDL2 -
     grep -Fxq 'L = 1-45,10-194' "$ini.before-pad"
     if ppsspp_controller; then exit 1; fi
 )
+
+# No synthetic X servers on the user's desktop. Use the hosted Linux runner only.
+gcc -std=gnu11 -Wall -Wextra -Werror tests/elite-x11.c -lX11 -o "$testroot/elite-x11"
+if [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted ]]; then
+    for n in 1 68; do
+        [[ ! -e /tmp/.X11-unix/X$n && ! -e /tmp/.X$n-lock ]] || exit 1
+    done
+    cp local/dmc5/watch.py "$testroot/watch.py"
+    cp "$testroot/dmc5-view" "$testroot/full"
+    timeout 25 xvfb-run -n 1 -s '-screen 0 640x360x24' bash -ec '
+        export HOST_AUTH=$XAUTHORITY
+        exec xvfb-run -n 68 -s "-screen 0 320x180x24" "$TEST_ROOT/elite-x11" "$TEST_ROOT/watch.py"
+    '
+fi
