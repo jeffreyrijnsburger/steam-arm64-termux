@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0 (pre-release)
+
+- Ship WinBox Pad 2.6.0 with a controller picker in English and Dutch. Filter keyboards and virtual devices, prefer a DualSense in automatic mode and keep manual selection across reconnects.
+- Route physical input and vibration to the same controller. Clear held input on device changes. Keep the existing pairing format, signing certificate, permissions and receiver.
+- Add Devil May Cry 5 to the offline and online Galaxy S25 game lists. Include a DeX fullscreen viewer, a local save preparation tool and an English guide to the 64-bit launch.
+- Cover controller discovery, keyboard exclusion, hotplug selection, private displays and save preparation with synthetic tests.
+
 ## v0.7.0 (pre-release)
 
 - Ship WinBox Pad 2.5.0 with English as the default and a saved Dutch option for setup, feedback messages and the touch panel.

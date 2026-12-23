@@ -12,9 +12,9 @@ An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app 
 
 ### Language and working games
 
-Version 2.5.0 starts in English, including on Dutch phones. Choose **Nederlands** or **English** at the top of setup. The choice applies to the app, the panel and its Quick Settings entry point. The app remembers it separately from pairing, button legends and vibration. Switching languages reloads the screen. Finish pairing before switching if you have already entered a code.
+Version 2.6.0 starts in English, including on Dutch phones. Choose **Nederlands** or **English** at the top of setup. The choice applies to the app, the panel and its Quick Settings entry point. The app remembers it separately from pairing, button legends and vibration. Switching languages reloads the screen. Finish pairing before switching if you have already entered a code.
 
-Tap **Working games** for the offline Galaxy S25 list. In Dutch the button reads **Werkende games**. The [full list and controller mock-ups](../docs/GAMES.md) cover Devil May Cry 4 Special Edition and Elite Dangerous on Termux:X11 with Samsung DeX. Start the game from the desktop.
+Tap **Working games** for the offline Galaxy S25 list. In Dutch the button reads **Werkende games**. The [full list and controller mock-ups](../docs/GAMES.md) cover Devil May Cry 4 Special Edition, [Devil May Cry 5](../docs/DMC5.md) and Elite Dangerous on Termux:X11 with Samsung DeX. Start the game from the desktop.
 
 ### Find your controller
 
@@ -25,7 +25,17 @@ Open the app and check the connection and controller separately. On a wide DeX w
 | **Code saved on this device** | Pairing is saved locally. Leave it in place when switching games. |
 | **Waiting for game** | Start a game with its receiver and close any previous receiver normally. |
 | **Connected** | A local receiver has acknowledged a recent message. |
-| **No controller** | Android has no gamepad to report. Use the touch panel or connect a Bluetooth or USB controller. |
+| **No controller** | No eligible gamepad was detected. Use the touch panel or connect a Bluetooth or USB controller. |
+| **Selected controller offline** | Reconnect the selected device or open **Choose controller** and select another one. Touch input remains available. |
+
+### Use a DualSense and a DeX keyboard together
+
+1. Leave the keyboard connected. Pair the DualSense in Android Bluetooth settings.
+2. Open **Choose controller** (**Controller kiezen** in Dutch). Select **DualSense Wireless Controller** or **Wireless Controller**, depending on the name Android reports. Move a stick to check the live input display.
+3. Choose **Start controller**. The app remembers your choice locally across restarts. A disconnected selection stays offline until that controller returns. Switching from Bluetooth to USB can change the Android device descriptor. Select it again if needed.
+4. Choose **Automatic · controllers only** to return to automatic selection. The app favors a recognized DualSense or DualSense Edge, then a controller with analog sticks. Virtual devices and alphabetic keyboards are excluded. A buttons-only device must report a gamepad source and at least two mapped face buttons. Hardware that reports itself as a full keyboard may be unavailable.
+
+The same selection controls game input, the local vibration test and in-game feedback. Identical pads can share an Android descriptor. Use the number beside the name to distinguish them in the current session. If the saved choice is ambiguous after a reconnect, select it again.
 
 Turn on **PlayStation symbols** for the DualSense layout. Press buttons or move either stick to see input on the setup screen. Choose **Start controller** and then **OSD** for the touch panel. The display option keeps the same input mapping in the game. A game using XInput can still show Xbox prompts.
 
@@ -38,7 +48,7 @@ Turn on **PlayStation symbols** for the DualSense layout. Press buttons or move 
 
 ### Controller vibration
 
-The player confirmed working controller vibration on the Galaxy S25 setup. Install a receiver with vibration support from version 2.2.0 or later. If upgrading an older receiver, run `winbox-pad/build-receiver` before the next game session. The 2.5.0 language update keeps the existing input and feedback protocols.
+The player confirmed working controller vibration on the Galaxy S25 setup. Install a receiver with vibration support from version 2.2.0 or later. If upgrading an older receiver, run `winbox-pad/build-receiver` before the next game session. The 2.6.0 language update keeps the existing input and feedback protocols.
 
 1. Connect the controller and open the paired Android app. Move a stick and tap **Test vibration** for a short test, even when game vibration is off. This checks the Android output independently of Wine.
 2. Enable **Controller vibration** to allow game feedback. It starts off. Tap **Start controller** in the app and enable vibration in the game. The panel must be focused. Hiding the touch controls keeps the controller active.
@@ -48,7 +58,7 @@ The app uses Android's VIBRATE permission for the active physical controller. It
 
 ### Touch controls and live feedback
 
-Install 2.5.0 over the existing app with the same signing certificate to keep pairing. Open **WinBox Pad 2** and tap **Start controller** while the game is running. Tap **OSD** to show both sticks, the D-pad, A/B/X/Y, View, Menu, L3/R3, bumpers and triggers. Hold a stick and tap a button with another finger. You can play without a physical controller.
+Install 2.6.0 over the existing app with the same signing certificate to keep pairing. Open **WinBox Pad 2** and tap **Start controller** while the game is running. Tap **OSD** to show both sticks, the D-pad, A/B/X/Y, View, Menu, L3/R3, bumpers and triggers. Hold a stick and tap a button with another finger. You can play without a physical controller.
 
 The same display shows physical inputs. Stick markers move and triggers show their level. Touching a stick takes control of that stick until you lift your finger. Touch triggers give full pressure. Physical triggers retain their analog range. The center of the expanded panel also receives touch. Tap **OSD off** to return touch to the game and keep physical input active, or **Stop** to end input. **Connected** confirms a receiver reply. To test actual mapping, watch the controls in Wine or in the game.
 
@@ -58,7 +68,7 @@ The activity only listens while in the foreground. It uses no system overlay or 
 
 - Android 8 or later on the same device as Termux. An optional Bluetooth or USB controller must appear as an Android gamepad or joystick.
 - The [WinBox layout](../docs/SETUP.md#runtime-contract) in Debian ARM64, Python 3, Bash, GCC, pkg-config, patchelf, OpenSSL development headers and SDL2 development files at least 2.24. The wrapper expects Wine's SDL gamepad driver. Stock Wine configurations vary.
-- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
+- The [signed APK from this repository](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0) or a self-built APK. Review the [release checks](../docs/RELEASE.md) before installing it.
 
 ### Pair on the same phone
 
@@ -92,7 +102,7 @@ bash winbox-pad/android/build.sh
 
 On Debian ARM64 the alternate `PAD_TOOLS` layout accepts a private tool tree containing `android.jar`, `r8.jar`, Debian's `usr/bin/aapt` and `usr/bin/zipalign` with their libraries, `usr/share/android-framework-res/framework-res.apk` and `usr/share/java/apksigner.jar`. This was the build route used for the published APK. Java compiles against the supplied Android API jar. The Debian resource compiler reports API 29 for the framework resources. The manifest targets API 35 and requires API 26.
 
-The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.5.0.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
+The first build creates a signing key and password in `PAD_SIGNING_DIR`. Keep a private backup to sign updates. The script runs D8, packages the DEX, aligns the archive before signing and checks the signed APK for a valid signature and an uncompressed, aligned resource table. The output is `winbox-pad/build/WinBox-Pad-2.6.0.apk`. A self-signed build has a different certificate from the public build. Android will not install it as an update to an app signed with another key.
 
 ## Limits
 

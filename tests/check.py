@@ -95,7 +95,11 @@ rumble=Path("winbox-pad/android/src/Rumble.java").read_text()
 assert "InputDevice.getDevice(id)" in rumble and "Pad.isPad" in rumble
 assert "getSystemService" not in rumble and "createOneShot(145," in rumble
 sender=Path("winbox-pad/android/src/Pad.java").read_text()
-assert 'getBoolean("rumble",false)' in sender and 'feedbackDevice=-1;rumble.stop()' in sender
+assert 'getBoolean("rumble",false)' in sender and 'feedbackDevice=-1;rumble.disconnect()' in sender
+assert 'void disconnect(){stop();out=null;device=-1;}' in rumble
+assert 'selected.accepts(device.getId(),device.getDescriptor())' in sender
+assert 'dev=e.getDeviceId()' not in sender and 'dev=d.getId()' not in sender
+assert 'Controllers.resolve(ctx,Controllers.connected(),dev)' in sender
 assert 'wire.validRumble(' in sender
 print("Controller-only rumble and opt-in checks OK")
 
@@ -133,6 +137,8 @@ src=Path("winbox-pad/android/src")
 used={key for f in src.glob("*.java") for key in re.findall(r"R\.string\.(\w+)", f.read_text())}
 assert set(en)==set(nl)==used, (set(en)^set(nl), set(en)^used)
 assert en["start_pad"]=="Start controller" and nl["start_pad"]=="Controller starten"
+assert en["choose_controller"]=="Choose controller" and nl["choose_controller"]=="Controller kiezen"
+assert 'Controllers.choose(this,' in setup
 assert en["osd_off"]=="OSD off" and nl["osd_off"]=="OSD uit"
 assert en["connected"]=="Connected" and nl["connected"]=="Verbonden"
 assert 'extends PadActivity' in setup and 'extends PadActivity' in activity
@@ -142,5 +148,6 @@ assert 'applyOverrideConfiguration(config)' in base and 'Locale.setDefault' not 
 assert 'selectLanguage(tag)' in setup and 'getString(R.string.games)' in setup
 for lang in (en,nl):
     assert 'Galaxy S25' in lang["device"] and 'DeX' in lang["device"] and 'Termux:X11' in lang["runtime"]
+    assert lang["dmc5"]=="Devil May Cry 5" and "F11" in lang["dmc5_note"]
     assert lang["dmc"]=="Devil May Cry 4 Special Edition" and lang["elite"]=="Elite Dangerous"
 print("English defaults, Dutch catalog, panel language and Galaxy S25 game list OK")

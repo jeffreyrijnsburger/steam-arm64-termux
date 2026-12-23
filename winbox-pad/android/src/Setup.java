@@ -95,6 +95,30 @@ public class Setup extends PadActivity {
             row.addView(button,new LinearLayout.LayoutParams(0,-2,1));
         }
     }
+    private void chooseController(){
+        java.util.ArrayList<ControllerChoice> pads=Controllers.connected();
+        ControllerChoice current=Controllers.resolve(this,pads,-1);
+        boolean auto=Controllers.preferred(this).isEmpty();
+        String[] items=new String[pads.size()+1];
+        items[0]=getString(R.string.auto_controller);
+        int checked=auto?0:-1;
+        for(int i=0;i<pads.size();i++){
+            ControllerChoice device=pads.get(i);
+            items[i+1]=device.name+"  ·  #"+device.id;
+            if(!auto && device==current)checked=i+1;
+        }
+        AlertDialog dialog=new AlertDialog.Builder(this)
+            .setTitle(pads.isEmpty()?R.string.no_controller:R.string.choose_controller)
+            .setSingleChoiceItems(items,checked,(d,which)->{
+                Controllers.choose(this,which==0?null:pads.get(which-1));
+                if(pad!=null)pad.selectController();
+                d.dismiss();
+            })
+            .setNegativeButton(android.R.string.cancel,null).create();
+        dialog.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        dialog.getListView().setFilterTouchesWhenObscured(true);
+        dialog.show();
+    }
     private void games(LinearLayout page,boolean open){
         Button toggle=action(page,getString(R.string.games),false);
         LinearLayout details=card(page);
@@ -103,6 +127,8 @@ public class Setup extends PadActivity {
         text(details,getString(R.string.games_intro),15,SUB);
         text(details,getString(R.string.dmc),18,TEXT).setPadding(0,dp(12),0,dp(6));
         text(details,getString(R.string.dmc_note),15,SUB);
+        text(details,getString(R.string.dmc5),18,TEXT).setPadding(0,dp(12),0,dp(6));
+        text(details,getString(R.string.dmc5_note),15,SUB);
         text(details,getString(R.string.elite),18,TEXT).setPadding(0,dp(12),0,dp(6));
         text(details,getString(R.string.elite_note),15,SUB);
         text(details,getString(R.string.rumble_report),14,MINT).setPadding(0,dp(8),0,0);
@@ -225,6 +251,7 @@ public class Setup extends PadActivity {
         text(controls,getString(R.string.controller),12,LILAC);
         device=text(controls,getString(R.string.not_paired),19,TEXT);
         input=text(controls,getString(R.string.pair_first),15,SUB);
+        action(controls,getString(R.string.choose_controller),false).setOnClickListener(v->chooseController());
         option(controls,getString(R.string.ps_symbols),"ps");
         option(controls,getString(R.string.vibration),"rumble");
         action(controls,getString(R.string.test_vibration),false).setOnClickListener(v->{
@@ -244,7 +271,7 @@ public class Setup extends PadActivity {
                 }catch(Exception e){Toast.makeText(this,getString(R.string.tile_manual),Toast.LENGTH_LONG).show();}
             });
         }
-        text(page,getString(R.string.local_input)+"  ·  WinBox Pad 2.5.0",13,SUB).setGravity(Gravity.CENTER);
+        text(page,getString(R.string.local_input)+"  ·  WinBox Pad 2.6.0",13,SUB).setGravity(Gravity.CENTER);
         setContentView(scroll);
     }
     @Override protected void onResume(){super.onResume();startPad();}

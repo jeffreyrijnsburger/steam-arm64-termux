@@ -56,7 +56,27 @@ final class Pad {
     private long sent;
     private volatile long ack;
     private volatile int issue;
-    private String name;
+    private ControllerChoice selected;
+    private long nextScan;
+    private boolean waitingForChoice;
+    void selectController(){
+        android.content.Context ctx=label.getContext();
+        ControllerChoice next=Controllers.resolve(ctx,Controllers.connected(),dev);
+        waitingForChoice=next==null&&!Controllers.preferred(ctx).isEmpty();
+        if(selected!=null && (next==null || !selected.accepts(next.id,next.descriptor))){
+            feedbackDevice=-1;
+            rumble.disconnect();
+            lastFeedback=0;
+            clear();
+        }
+        selected=next;
+        dev=next==null?-1:next.id;
+        refreshOutput();
+    }
+    private boolean accepts(InputDevice device){
+        return selected!=null && device!=null && selected.accepts(device.getId(),device.getDescriptor())
+            && !device.isVirtual() && device.getKeyboardType()!=InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+    }
     private final Object lock=new Object();
     private final byte[] packet=new byte[26];
     private final ByteBuffer buf=ByteBuffer.wrap(packet).order(ByteOrder.LITTLE_ENDIAN);
@@ -64,23 +84,19 @@ final class Pad {
         public void run(){
             if(!active)return;
             long now=SystemClock.elapsedRealtime();
-            if(dev==-1 || InputDevice.getDevice(dev)==null){
-                if(dev!=-1)clear();
-                dev=-1;
-                for(int id:InputDevice.getDeviceIds()){
-                    InputDevice d=InputDevice.getDevice(id);
-                    if(isPad(d)){dev=id;name=d.getName();break;}
-                }
+            if(now>=nextScan || (dev>=0 && InputDevice.getDevice(dev)==null)){
+                selectController();
+                nextScan=now+1000;
             }
             refreshOutput();
             boolean ok=ack!=0 && now-ack<1400;
             int problem=issue;
             String state=text(problem!=0?problem:ok?R.string.connected:R.string.waiting);
             if(deviceLabel!=null){
-                update(deviceLabel,dev<0?text(R.string.no_controller):name);
+                update(deviceLabel,selected==null?text(waitingForChoice?R.string.chosen_offline:R.string.no_controller):selected.name);
                 String input=PadLabels.input(buttons|hat,axes,ps,leftStick,rightStick);
                 if(input.isEmpty()){
-                    if(dev<0)input=text(R.string.osd_or_pad);
+                    if(dev<0)input=text(waitingForChoice?R.string.reconnect_choice:R.string.osd_or_pad);
                     else if(!focused)input=text(R.string.focus_pad);
                     else if(enabled&&feedbackDevice<0)input=text(R.string.no_motor);
                     else if(enabled&&ok&&now-lastFeedback>1500)input=text(R.string.no_feedback);
@@ -110,13 +126,13 @@ final class Pad {
         active=true;new Thread(this::stream,"Pad local").start();render.run();
     }
     void stop(){
-        feedbackDevice=-1;rumble.stop();
+        feedbackDevice=-1;rumble.disconnect();
         resetInput();
         ui.removeCallbacks(render);
         synchronized(lock){active=false;lock.notifyAll();}
     }
     static boolean isPad(InputDevice d){
-        return d!=null&&!d.isVirtual()&&(d.supportsSource(InputDevice.SOURCE_GAMEPAD)||d.supportsSource(InputDevice.SOURCE_JOYSTICK));
+        return Controllers.score(d)>0;
     }
     private void clear(){buttons=hat=0;lt=rt=false;for(int i=0;i<6;i++)axes[i]=(short)(i<4?0:-32768);send();}
     private void send(){
@@ -223,7 +239,10 @@ final class Pad {
         }
     }
     boolean key(KeyEvent e){
-        if(!active || !isPad(e.getDevice()))return false;
+        if(!active || !accepts(e.getDevice()))return false;
+        if(!e.isFromSource(InputDevice.SOURCE_GAMEPAD) && !e.isFromSource(InputDevice.SOURCE_JOYSTICK)
+           && !e.isFromSource(InputDevice.SOURCE_DPAD))return false;
+        if(e.getAction()!=KeyEvent.ACTION_DOWN && e.getAction()!=KeyEvent.ACTION_UP)return false;
         int idx;
         switch(e.getKeyCode()){
             case KEYCODE_BUTTON_A:idx=0;break; case KEYCODE_BUTTON_B:idx=1;break;
@@ -238,7 +257,6 @@ final class Pad {
             default:return false;
         }
         if(e.getRepeatCount()!=0)return true;
-        dev=e.getDeviceId();name=e.getDevice().getName();
         boolean down=e.getAction()==KeyEvent.ACTION_DOWN;
         if(idx==15)lt=down;else if(idx==16)rt=down;
         else if(down)buttons|=1<<idx;else buttons&=~(1<<idx);
@@ -247,8 +265,8 @@ final class Pad {
     private short stick(float v){return (short)(Math.abs(v)<0.065?0:Math.round(Math.max(-1,Math.min(1,v))*32767));}
     private short trigger(float v){return (short)(Math.round(65535*Math.max(0,Math.min(1,v)))-32768);}
     boolean motion(MotionEvent e){
-        if(!active || !e.isFromSource(InputDevice.SOURCE_JOYSTICK)||e.getAction()!=ACTION_MOVE||!isPad(e.getDevice()))return false;
-        InputDevice d=e.getDevice();dev=d.getId();name=d.getName();
+        if(!active || !e.isFromSource(InputDevice.SOURCE_JOYSTICK)||e.getAction()!=ACTION_MOVE||!accepts(e.getDevice()))return false;
+        InputDevice d=e.getDevice();
         axes[0]=stick(e.getAxisValue(AXIS_X));axes[1]=stick(e.getAxisValue(AXIS_Y));
         axes[2]=stick(e.getAxisValue(d.getMotionRange(AXIS_Z)!=null?AXIS_Z:AXIS_RX));
         axes[3]=stick(e.getAxisValue(d.getMotionRange(AXIS_RZ)!=null?AXIS_RZ:AXIS_RY));

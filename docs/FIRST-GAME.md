@@ -8,7 +8,7 @@
 | LXQt desktop already open | [3. Open Debian](#3-open-debian) |
 | WinBox already works in Debian | [4. Get the project](#4-get-the-project), then skip the runtime install |
 | Game already works, need a controller | [7. Connect a controller](#7-connect-a-controller) |
-| Looking for DMC4 SE, Elite or Steam | [9. Understand the Steam options](#9-understand-the-steam-options) |
+| Looking for DMC4 SE, DMC5, Elite or Steam | [9. Understand the Steam options](#9-understand-the-steam-options) |
 
 **What you need** — The tested setup uses a Snapdragon Galaxy S25 with Adreno 830, Android, Termux:X11, Debian 12 ARM64 and LXQt. A keyboard and mouse make setup easier. DeX and a physical controller are optional. Allow several gigabytes for Debian and its packages, then keep at least 4 GiB free for WinBox plus space for your games. Use Wi-Fi if data is limited.
 
@@ -168,8 +168,8 @@ For a Direct3D game, look in `/root/.local/opt/steam-arm64/games/logs` for a DXV
 
 The controller has two halves. **WinBox Pad 2** is the Android app that sends the buttons. The **receiver** runs with the game in Debian. The same setup works with touch controls, one USB gamepad or one Bluetooth gamepad.
 
-1. **Android** — Download [WinBox Pad 2.5.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Nederlands** at the top if you prefer Dutch.
-2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. Move a stick and check the app for a response. Touch-only users can skip the hardware step.
+1. **Android** — Download [WinBox Pad 2.6.0 and SHA256SUMS](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0). Follow the [file and signing certificate checks](RELEASE.md#verify-the-public-android-package) before installing the APK. Keep Play Protect enabled. The app starts in English. Choose **Nederlands** at the top if you prefer Dutch.
+2. **Android** — Connect a USB gamepad or pair one in Android Bluetooth settings. With a DeX keyboard attached, open **Choose controller** and select the gamepad. Move a stick and check the app for a response. Touch-only users can skip the hardware step.
 3. **Debian** — Exit the previous game normally. From the project folder run the commands below. The second prints a private 32-character code in this terminal. Keep it off screenshots and out of chat. If you already paired this receiver, skip the second command.
 
 ```bash
@@ -216,6 +216,7 @@ WINBOX_AAUDIO=1 local/winbox/launch waitforexitandrun "/root/Games/Example Game/
 | --- | --- |
 | Check public Steam information | [SteamCMD](SETUP.md#steamcmd) uses a separate command-line environment. Try the anonymous query first. A download alone may leave a game unable to start. |
 | Play Devil May Cry 4 Special Edition | The [DMC4 SE report](DMC4SE.md) covers a licensed installation, the private Steam session, window settings and fullscreen viewer. The normal EXE alone returned error 53 on the reference phone. |
+| Play Devil May Cry 5 | Back up your progress first. The [DMC5 guide](DMC5.md) explains the 64-bit launch, DirectX 11, DeX fullscreen and how to restore a local save. |
 | Play Elite Dangerous | The [Elite guide](ELITE.md) covers a licensed installation, the Frontier launcher, Wi-Fi and the **Training**-only symptom. Check the game connection before changing a router. |
 | Try the Windows Steam interface | [Open the Windows client guide](WINDOWS-STEAM.md). Use a separate C drive. Read the [account precautions](WINDOWS-STEAM.md#before-you-use-an-account) first. |
 | Check the Linux Steam interface | [Compare both clients](ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). The Linux launcher blocks startup on the S25 after a recorded browser sandbox fallback. Leave the check enabled. |

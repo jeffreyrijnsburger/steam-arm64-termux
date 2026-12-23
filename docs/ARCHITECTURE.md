@@ -26,7 +26,7 @@ The first run ended before sign-in. A second experiment used a fresh C drive and
 
 [Chromium on Windows](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/design/sandbox.md) uses several restrictions, including integrity levels. A small Windows program asked to lower **its own** process token to Low. Wine accepted the request. Reading the level again returned High both during the client test and in a separate run. Wine reported a stub for this operation. The Wine 11.0 source confirms the [fixed High result](https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/ntdll/unix/security.c#L567-L579) and the [unimplemented setter](https://github.com/wine-mirror/wine/blob/wine-11.0/dlls/ntdll/unix/security.c#L667-L670). We could not verify the required isolation. This result alone does not establish that Steam explicitly disabled the Windows sandbox.
 
-The [DMC4 SE](DMC4SE.md) and [Elite](ELITE.md) reports used a separate Steam session through Madeira Dock. The Windows GUI test did not change those installations or introduce another game runtime.
+The [DMC4 SE](DMC4SE.md), [DMC5](DMC5.md) and [Elite](ELITE.md) reports used a separate Steam session through Madeira Dock. The Windows GUI test did not change those installations or introduce another game runtime.
 
 ## Why Steam rejected the interface
 
@@ -53,6 +53,12 @@ The [PPSSPP adapter](PPSSPP.md) shares the local receiver with Wine. It drains a
 ## App language and game list
 
 Setup and the controller panel share one activity base. It reads a private language preference before loading resources. English is the fallback. The Dutch selection changes only these activities. The game list ships in both resource catalogs and requires no network access. Neither feature changes the receiver or packet format.
+
+## Physical controller selection
+
+The Android sender checks [input sources and motion ranges](https://developer.android.com/games/sdk/game-controller/controller-input). It ignores virtual devices and alphabetic keyboards even if Android advertises gamepad support. Other devices need a valid pair of joystick X and Y ranges or a gamepad source with at least two face buttons. The automatic ranking favors supported Sony DualSense product IDs. It does not match product names.
+
+The chooser stores an Android device descriptor in private app preferences. The current Android device ID disambiguates matching devices during the session. A missing or ambiguous manual selection does not fall back to another controller. The app checks both the ID and descriptor on input events. It clears physical button and stick state and stops the previous motor when changing controllers. The descriptor stays on the device. No additional permission or wire field is required.
 
 ## Controller protocol
 
@@ -94,4 +100,5 @@ The reference system used Debian 12 ARM64 under PRoot, Termux:X11 with LXQt, Box
 | SteamCMD build 1797452023 | Valve signatures verified for the client and steamclient64.dll. Anonymous metadata lookup and a licensed DMC4SE download succeeded. | Other games |
 | Direct3D and OpenGL | Direct3D 11 probes passed in x86 and x86-64. The OpenTTD 16.0 Windows x86 menu rendered through OpenGL. | Long sessions and other games |
 | WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. Physical A, B, X, Start, left stick and right trigger reached a 32-bit XInput reader. The player also confirmed controller vibration on the Galaxy S25. | Transport type and latency |
+| [DMC5 x64](DMC5.md) | Steam validated app 601150. The private Wine display used DXVK on Turnip. The viewer filled a 2088 × 765 desktop and followed its resize to 2088 × 990. The launcher supports a per-game Box64 CPU limit. Android may restrict the available CPUs further. | Sustained performance, automatic Steam Cloud uploads and other hardware |
 | [Windows client and viewer](DMC4SE.md) | Valve verified the license. The menu and loading screen rendered through DXVK. The green touch control advanced a prompt. | Long gameplay sessions, sound and cloud saves |

@@ -79,3 +79,6 @@ ssfn*
 /winbox-pad/build/
 /winbox-pad/android/tools/
 /local/view/winbox-view
+
+# Locally built DMC5 X11 viewer
+/local/dmc5/full

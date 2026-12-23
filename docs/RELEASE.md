@@ -1,25 +1,25 @@
 # Build, verify and release
 
-The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.7.0` ships WinBox Pad 2.5.0, version code 9, package `io.github.jeffreyrijnsburger.winboxpad`.
+The fork version is independent of Valve's build number, upstream Termux package versions and the Android app version. Release `v0.8.0` ships WinBox Pad 2.6.0, version code 10, package `io.github.jeffreyrijnsburger.winboxpad`.
 
-The certificate matches 2.4.0. The resource table starts at byte 3440. The app ID and pairing format are unchanged. Permissions are unchanged from 2.4.0. Open the app and choose **Start controller** to test panel launch on DeX. Hardware and DeX testing for 2.5.0 remains open. Game vibration is off by default. In separate Wine tests, 32-bit and 64-bit XInput programs produced two distinct motor values and a stop command at a simulated receiver peer. The player confirmed physical controller feedback on the earlier Galaxy S25 setup. See the [test steps](../winbox-pad/README.md#controller-vibration).
+The certificate matches 2.5.0. The resource table starts at byte 3440. The app ID and pairing format are unchanged. Permissions are unchanged from 2.5.0. Open the app and choose **Start controller** to test panel launch on DeX. A Galaxy S25 user confirmed that the Bluetooth DualSense worked alongside a separate keyboard on DeX after the 2.6.0 update. USB input, reconnect behavior and vibration on this version still need a device check. Game vibration is off by default. In separate Wine tests, 32-bit and 64-bit XInput programs produced two distinct motor values and a stop command at a simulated receiver peer. The player confirmed physical controller feedback on the earlier Galaxy S25 setup. See the [test steps](../winbox-pad/README.md#controller-vibration).
 
 ## Verify the public Android package
 
-Download `WinBox-Pad-2.5.0.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0). Run the following in a directory containing those files.
+Download `WinBox-Pad-2.6.0.apk` and `SHA256SUMS` from the [release](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.8.0). Run the following in a directory containing those files.
 
 ```bash
 sha256sum --check SHA256SUMS
-zipalign -c -v 4 WinBox-Pad-2.5.0.apk
-apksigner verify --verbose --print-certs WinBox-Pad-2.5.0.apk
+zipalign -c -v 4 WinBox-Pad-2.6.0.apk
+apksigner verify --verbose --print-certs WinBox-Pad-2.6.0.apk
 ```
 
 | Identity | SHA-256 |
 | --- | --- |
-| APK | `c56b4e6d93da697266cfc5310e9b50de9e7c5870b48f939d16eac17d5d2b5ab6` |
+| APK | `eb5e4fbc8f62f96781fce2ee159c67789b66be3e735b28f0c9a5ebde0d02f570` |
 | Signing certificate | `752eb35887cb817d032e05e314985a527589af592274dafe76e5fe367a857503` |
 
-Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.5.0.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
+Compare the **certificate** digest. Check the final signed APK with `python3 winbox-pad/android/check_resources.py /path/to/WinBox-Pad-2.6.0.apk` from the checkout. The table must be uncompressed and aligned on a four-byte boundary. [Android 11 installation requirements](https://developer.android.com/about/versions/11/behavior-changes-11#compressed-resource-file) explain why a valid signature alone is insufficient. Run these checks before publishing, then repeat them on the downloaded release. APK signature schemes v2 and v3 were verified. A new local build uses your own signing identity and will have different digests. The release key and password remain outside Git. Never send a maintainer a private keystore or passphrase.
 
 ## Local and CI tests
 
@@ -31,7 +31,7 @@ The `test` workflow runs on Ubuntu 24.04 with read-only repository access. It do
 
 ## Android and device checks
 
-For 2.5.0, check that a clean installation starts in English even with Android set to Dutch. Open **Working games**, select **Nederlands** and verify both entries. Reopen the app and check the remembered language, connection state and OSD. Return to **English** and check the Quick Settings path. On upgrade, verify saved pairing, vibration and controller labels.
+For 2.6.0, check that a clean installation starts in English even with Android set to Dutch. Open **Working games**, select **Nederlands** and verify all three entries. Reopen the app and check the remembered language, connection state and OSD. Return to **English** and check the Quick Settings path. On upgrade, verify saved pairing, vibration and controller labels. Keep a DeX keyboard attached, connect a DualSense, select it under **Choose controller** and move both sticks. Press keyboard arrows and check that they do not activate gamepad buttons. Unplug the pad, verify that no other device takes over, then reconnect and check input and vibration.
 
 1. Follow [the APK build guide](../winbox-pad/README.md#build-the-apk). Use a private signing directory and a trusted toolchain. Verify the app ID, version, permissions, certificate and checksum.
 2. Check the receiver in Debian with `winbox-pad/build-receiver`. Use an ephemeral pairing code for lab tests. Verify the return to neutral after stopping input.
