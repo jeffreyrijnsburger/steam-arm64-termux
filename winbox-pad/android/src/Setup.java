@@ -12,11 +12,12 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.*;
 
 /** Private pairing, controller diagnostics and entry to the in-game controls. */
-public class Setup extends Activity {
+public class Setup extends PadActivity {
     private static final int CANVAS=0xff0d1020,CARD=0xff191e35,TEXT=0xfff4f6ff,
         SUB=0xffb5c1de,MINT=0xff72edd4,EDGE=0xff303959,LILAC=0xffc7bfff;
     private Pad pad;
     private TextView status,device,input;
+    private LinearLayout gameList;
     private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
     private GradientDrawable shape(int color,int radius){
         GradientDrawable bg=new GradientDrawable();
@@ -68,6 +69,56 @@ public class Setup extends Activity {
         });
         list.addView(sw,new LinearLayout.LayoutParams(-1,-2));return sw;
     }
+    private void languageBar(LinearLayout page){
+        LinearLayout row=new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setBackground(shape(CARD,16));
+        row.setPadding(dp(4),dp(4),dp(4),dp(4));
+        row.setContentDescription(getString(R.string.language));
+        page.addView(row,new LinearLayout.LayoutParams(-1,-2));
+        String active=language(this);
+        for(String tag:new String[]{"en","nl"}){
+            boolean selected=tag.equals(active);
+            Button button=new Button(this);
+            button.setAllCaps(false);
+            button.setText(tag.equals("en")?"English":"Nederlands");
+            button.setTextSize(15);
+            button.setMinHeight(dp(48));
+            button.setPadding(dp(4),dp(6),dp(4),dp(6));
+            button.setSelected(selected);
+            button.setTypeface(Typeface.DEFAULT_BOLD);
+            button.setTextColor(selected?CANVAS:SUB);
+            button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x404c4ba7),
+                shape(selected?MINT:CARD,13),null));
+            button.setFilterTouchesWhenObscured(true);
+            button.setOnClickListener(v->selectLanguage(tag));
+            row.addView(button,new LinearLayout.LayoutParams(0,-2,1));
+        }
+    }
+    private void games(LinearLayout page,boolean open){
+        Button toggle=action(page,getString(R.string.games),false);
+        LinearLayout details=card(page);
+        text(details,getString(R.string.device),18,MINT);
+        text(details,getString(R.string.runtime),14,LILAC);
+        text(details,getString(R.string.games_intro),15,SUB);
+        text(details,getString(R.string.dmc),18,TEXT).setPadding(0,dp(12),0,dp(6));
+        text(details,getString(R.string.dmc_note),15,SUB);
+        text(details,getString(R.string.elite),18,TEXT).setPadding(0,dp(12),0,dp(6));
+        text(details,getString(R.string.elite_note),15,SUB);
+        text(details,getString(R.string.rumble_report),14,MINT).setPadding(0,dp(8),0,0);
+        gameList=details;
+        showGames(toggle,open);
+        toggle.setOnClickListener(v->showGames(toggle,details.getVisibility()!=View.VISIBLE));
+    }
+    private void showGames(Button toggle,boolean show){
+        toggle.setText(getString(show?R.string.hide_games:R.string.games)+(show?"  ▴":"  ▾"));
+        toggle.setSelected(show);
+        gameList.setVisibility(show?View.VISIBLE:View.GONE);
+    }
+    @Override protected void onSaveInstanceState(Bundle state){
+        state.putBoolean("games",gameList.getVisibility()==View.VISIBLE);
+        super.onSaveInstanceState(state);
+    }
     private void startPad(){
         if(pad!=null)pad.stop();
         pad=new Pad(status);pad.details(device,input);
@@ -95,9 +146,11 @@ public class Setup extends Activity {
         text(brand,"WinBox Pad 2",23,TEXT).setPadding(0,0,0,0);
         TextView memory=text(brand,"",14,SUB);memory.setPadding(0,0,0,0);
         boolean saved=!Pairing.normalize(Pad.code(this)).isEmpty();
-        memory.setText(saved?"Code opgeslagen op dit toestel":"Eén keer koppelen");
+        memory.setText(saved?getString(R.string.saved):getString(R.string.once));
+        languageBar(page);
+        games(page,b!=null&&b.getBoolean("games"));
         LinearLayout columns=new LinearLayout(this),left=stack(),right=stack();
-        page.addView(columns);columns.addView(left);columns.addView(right);
+        columns.setPadding(0,dp(14),0,0);page.addView(columns);columns.addView(left);columns.addView(right);
         scroll.addOnLayoutChangeListener((view,x,y,r,bottom,ox,oy,or,ob)->{
             int width=r-x;
             if(width<=0 || width==or-ox)return;
@@ -111,11 +164,11 @@ public class Setup extends Activity {
         });
         LinearLayout game=card(left);
         game.setVisibility(saved?View.VISIBLE:View.GONE);
-        text(game,"GAMEVERBINDING",12,LILAC);
-        status=text(game,"Verbinden…",23,MINT);
+        text(game,getString(R.string.game_connection),12,LILAC);
+        status=text(game,getString(R.string.connecting),23,MINT);
         status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        text(game,"Open eerst je game. Houd daarna het bedieningspaneel actief op je telefoon of DeX.",15,SUB);
-        Button start=action(game,"Controller starten",true);
+        text(game,getString(R.string.start_help),15,SUB);
+        Button start=action(game,getString(R.string.start_pad),true);
         start.setOnClickListener(v->{
             if(Pairing.normalize(Pad.code(this)).isEmpty())return;
             startActivity(new Intent(this,PadPanel.class).addFlags(
@@ -123,14 +176,14 @@ public class Setup extends Activity {
             finish();
         });
         LinearLayout link=card(left);
-        text(link,"KOPPELING",12,LILAC);
-        Button change=action(link,"Andere code invoeren",false);
+        text(link,getString(R.string.pairing),12,LILAC);
+        Button change=action(link,getString(R.string.change_code),false);
         change.setVisibility(saved?View.VISIBLE:View.GONE);
         LinearLayout form=stack();link.addView(form);
         form.setVisibility(saved?View.GONE:View.VISIBLE);
-        text(form,"Kopieer de privécode uit WinBox. Spaties en streepjes mag je laten staan.",15,SUB);
+        text(form,getString(R.string.pair_help),15,SUB);
         EditText code=new EditText(this);
-        code.setHint("32 tekens");code.setContentDescription("Privécode van WinBox");
+        code.setHint(getString(R.string.code_hint));code.setContentDescription(getString(R.string.code_label));
         code.setSingleLine(true);code.setSaveEnabled(false);
         code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         code.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -138,60 +191,60 @@ public class Setup extends Activity {
         code.setFilterTouchesWhenObscured(true);code.setTextColor(TEXT);code.setHintTextColor(SUB);
         code.setMinHeight(dp(54));code.setPadding(dp(12),dp(10),dp(12),dp(10));
         code.setBackground(shape(CANVAS,12));form.addView(code);
-        Button paste=action(form,"Code plakken",false);
+        Button paste=action(form,getString(R.string.paste),false);
         paste.setOnClickListener(v->{
             code.requestFocus();code.selectAll();
             if(!code.onTextContextMenuItem(android.R.id.pasteAsPlainText) || code.length()==0){
-                code.setError("Geen tekst gevonden. Typ de code of plak hem in het veld.");
+                code.setError(getString(R.string.paste_failed));
             }
         });
-        Button save=action(form,saved?"Code vervangen":"Koppelen",true);
+        Button save=action(form,saved?getString(R.string.replace):getString(R.string.pair),true);
         change.setOnClickListener(v->{
             boolean opening=form.getVisibility()!=View.VISIBLE;
             code.setText("");code.setError(null);
             form.setVisibility(opening?View.VISIBLE:View.GONE);
-            change.setText(opening?"Annuleren":"Andere code invoeren");
+            change.setText(opening?getString(R.string.cancel):getString(R.string.change_code));
             if(opening)code.requestFocus();else hideKeyboard(code);
         });
         save.setOnClickListener(v->{
             String value=Pairing.normalize(code.getText());
             if(value.isEmpty()){
-                code.setError("Gebruik 32 tekens van 0 t/m 9 en A t/m F.");
+                code.setError(getString(R.string.invalid));
                 return;
             }
             getSharedPreferences("private-pad",0).edit().putString("pairing",value).apply();
             code.setText("");code.setError(null);hideKeyboard(code);
-            memory.setText("Code opgeslagen op dit toestel");
+            memory.setText(getString(R.string.saved));
             form.setVisibility(View.GONE);
-            save.setText("Code vervangen");change.setText("Andere code invoeren");
+            save.setText(getString(R.string.replace));change.setText(getString(R.string.change_code));
             game.setVisibility(View.VISIBLE);change.setVisibility(View.VISIBLE);
             startPad();
             scroll.post(()->scroll.fullScroll(View.FOCUS_UP));
         });
         LinearLayout controls=card(right);
-        text(controls,"CONTROLLER",12,LILAC);
-        device=text(controls,"Nog niet gekoppeld",19,TEXT);
-        input=text(controls,"Koppel eerst met WinBox.",15,SUB);
-        option(controls,"PlayStation-symbolen","ps");
-        option(controls,"Controllertrilling","rumble");
-        action(controls,"Trilling testen",false).setOnClickListener(v->{
+        text(controls,getString(R.string.controller),12,LILAC);
+        device=text(controls,getString(R.string.not_paired),19,TEXT);
+        input=text(controls,getString(R.string.pair_first),15,SUB);
+        option(controls,getString(R.string.ps_symbols),"ps");
+        option(controls,getString(R.string.vibration),"rumble");
+        action(controls,getString(R.string.test_vibration),false).setOnClickListener(v->{
             if(pad!=null)Toast.makeText(this,pad.testRumble(),Toast.LENGTH_LONG).show();
         });
         LinearLayout touch=card(right);
-        text(touch,"AANRAAKBEDIENING",12,LILAC);
-        text(touch,"Tik in het paneel op OSD om de knoppen te tonen. Met OSD uit blijft je controller actief.",15,SUB);
+        text(touch,getString(R.string.touch_heading),12,LILAC);
+        text(touch,getString(R.string.touch_help),15,SUB);
         if(Build.VERSION.SDK_INT>=33){
-            action(touch,"Knop in snelle instellingen",false).setOnClickListener(v->{
+            action(touch,getString(R.string.add_tile),false).setOnClickListener(v->{
                 try{
                     getSystemService(StatusBarManager.class).requestAddTileService(new ComponentName(this,PadTile.class),
                     "WinBox Pad 2",Icon.createWithResource(this,R.drawable.pad),getMainExecutor(),result->{
-                        String msg=(result==1||result==2)?"Knop toegevoegd":"Voeg de knop handmatig toe.";
+                        String msg=(result==1||result==2)?getString(R.string.tile_added):getString(R.string.tile_manual);
                         Toast.makeText(this,msg,Toast.LENGTH_LONG).show();
                     });
-                }catch(Exception e){Toast.makeText(this,"Voeg de knop handmatig toe.",Toast.LENGTH_LONG).show();}
+                }catch(Exception e){Toast.makeText(this,getString(R.string.tile_manual),Toast.LENGTH_LONG).show();}
             });
         }
-        text(page,"Alleen lokale invoer  ·  WinBox Pad 2.4.0",13,SUB).setGravity(Gravity.CENTER);
+        text(page,getString(R.string.local_input)+"  ·  WinBox Pad 2.5.0",13,SUB).setGravity(Gravity.CENTER);
         setContentView(scroll);
     }
     @Override protected void onResume(){super.onResume();startPad();}

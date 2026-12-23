@@ -1,6 +1,8 @@
 # Elite Dangerous on Android Wi-Fi
 
-The 64-bit Odyssey client reached **Continue → Open Play** and **Solo Play** on the reference phone. Its network log reported `ConnectToServerActivity: state=Succeeded`. The test stopped at mode selection. It did not load a commander or measure flight performance.
+The 64-bit Odyssey client reached **Continue → Open Play** and **Solo Play** on the reference phone. Its network log reported `ConnectToServerActivity: state=Succeeded`. The initial check stopped at mode selection. Earlier sessions later froze in the menu. With the Box64 CPU limit raised from three to four, a new session stayed connected beyond the earlier freezes. The player reported smooth play. Long-session stability and the cause of the freezes remain unverified.
+
+[Galaxy S25 game list and fictional overlay previews](GAMES.md)
 
 The tested path uses the Windows Steam client through Madeira Dock, the Frontier launcher, Wine 11, Box64 and an existing DXVK and Turnip setup. Steam app 359320 must already be installed and licensed. The repository provides the [route helper](../local/elite/routes.py) and [Wine source changes](../local/elite/wine-11.0.patch). It does not redistribute the clients or automate account login.
 

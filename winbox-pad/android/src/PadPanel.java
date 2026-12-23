@@ -1,6 +1,5 @@
 package io.github.jeffreyrijnsburger.winboxpad;
 
-import android.app.Activity;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -10,7 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /** A user-resizable foreground panel, never a system-wide overlay. */
-public final class PadPanel extends Activity {
+public final class PadPanel extends PadActivity {
     private Pad pad;
     private TextView status,toggle;
     private PadOverlay overlay;
@@ -69,9 +68,9 @@ public final class PadPanel extends Activity {
             if(pad!=null)pad.connect(null,null);
         }else if(pad!=null)overlay.attach(pad);
         overlay.setVisibility(show?View.VISIBLE:View.GONE);
-        toggle.setText(show?"OSD uit":"OSD");
+        toggle.setText(show?getString(R.string.osd_off):"OSD");
         toggle.setSelected(show);
-        toggle.setContentDescription(show?"Verberg aanraakknoppen":"Toon aanraakknoppen");
+        toggle.setContentDescription(show?getString(R.string.hide_buttons):getString(R.string.show_buttons));
         int size=show?WindowManager.LayoutParams.MATCH_PARENT:WindowManager.LayoutParams.WRAP_CONTENT;
         getWindow().setLayout(size,size);
     }

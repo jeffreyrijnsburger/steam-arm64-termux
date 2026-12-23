@@ -22,7 +22,7 @@ final class PadOverlay extends View {
         density=getResources().getDisplayMetrics().density;
         brush.setTypeface(Typeface.DEFAULT_BOLD);
         brush.setTextAlign(Paint.Align.CENTER);
-        setContentDescription(ps?"PlayStation-aanraakknoppen":"Xbox-aanraakknoppen");
+        setContentDescription(ps?ctx.getString(R.string.ps_controls):ctx.getString(R.string.xbox_controls));
         setFilterTouchesWhenObscured(true);
     }
     void attach(Pad sender){pad=sender;sender.connect(c,this::postInvalidateOnAnimation);}

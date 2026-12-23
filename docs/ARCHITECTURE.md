@@ -33,6 +33,10 @@ The optional [AAudio route](AUDIO.md) selects one of two cookie-authenticated lo
 
 The [PPSSPP adapter](PPSSPP.md) shares the local receiver with Wine. It drains a bounded number of packets on SDL event calls, releases input on a timeout and checks keyboard focus before forwarding snapshots. A separate library directory keeps the original SDL bundle intact.
 
+## App language and game list
+
+Setup and the controller panel share one activity base. It reads a private language preference before loading resources. English is the fallback. The Dutch selection changes only these activities. The game list ships in both resource catalogs and requires no network access. Neither feature changes the receiver or packet format.
+
 ## Controller protocol
 
 In 2.0.1 a Quick Settings service owned the input dialog. Destroying that service dismissed the dialog and stopped the sender. A user observed a stop after about a minute. Android lifecycle logs were unavailable, so the cause on that device is unconfirmed. In 2.0.2 the service [launches an activity](https://developer.android.com/develop/ui/views/quicksettings-tiles#handle-taps) using an explicit intent and, on Android 14+, an immutable PendingIntent. Only this app can directly launch the panel. The panel is separate from the setup task. It sends while resumed, clears input on pause and has no background capture service. The sender retries I/O failures after about one second while active. Other errors still stop it. A check mark reports fresh authenticated replies.
@@ -72,5 +76,5 @@ The reference system used Debian 12 ARM64 under PRoot, Termux:X11 with LXQt, Box
 | Steam build 1797451042 | Eight core files matched pinned archives. Both IPC channels connected. | Safe browser login, Steam library gameplay, Proton |
 | SteamCMD build 1797452023 | Valve signatures verified for the client and steamclient64.dll. Anonymous metadata lookup and a licensed DMC4SE download succeeded. | Other games |
 | Direct3D and OpenGL | Direct3D 11 probes passed in x86 and x86-64. The OpenTTD 16.0 Windows x86 menu rendered through OpenGL. | Long sessions and other games |
-| WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. Physical A, B, X, Start, left stick and right trigger reached a 32-bit XInput reader. | Transport type and latency |
+| WinBox Pad 2 | Java and C exchanged authenticated test packets. Separate simulated 32-bit and 64-bit XInput runs returned valid acknowledgements and button data. Physical A, B, X, Start, left stick and right trigger reached a 32-bit XInput reader. The player also confirmed controller vibration on the Galaxy S25. | Transport type and latency |
 | [Windows client and viewer](DMC4SE.md) | Valve verified the license. The menu and loading screen rendered through DXVK. The green touch control advanced a prompt. | Long gameplay sessions, sound and cloud saves |

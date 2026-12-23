@@ -9,6 +9,7 @@ import static android.view.MotionEvent.*;
 
 final class Pad {
     private final TextView label;
+    private final String leftStick,rightStick;
     private TextView deviceLabel, inputLabel;
     private boolean ps;
     void details(TextView device,TextView input){deviceLabel=device;inputLabel=input;}
@@ -45,15 +46,16 @@ final class Pad {
             rumble.stop();lastFeedback=0;feedbackDevice=next;
         }
     }
+    private String text(int id){return label.getContext().getString(id);}
     String testRumble(){
-        if(dev<0)return "Geen controller gevonden";
-        if(!rumble.select(dev))return "Android meldt geen trilmotor op de controller";
-        return rumble.apply(0x60006000)?"Korte test naar de controller gestuurd":"Trillen niet beschikbaar";
+        if(dev<0)return text(R.string.no_pad_found);
+        if(!rumble.select(dev))return text(R.string.no_motor_api);
+        return rumble.apply(0x60006000)?text(R.string.test_sent):text(R.string.test_unavailable);
     }
     private volatile boolean active;
     private long sent;
     private volatile long ack;
-    private volatile String issue="";
+    private volatile int issue;
     private String name;
     private final Object lock=new Object();
     private final byte[] packet=new byte[26];
@@ -72,26 +74,29 @@ final class Pad {
             }
             refreshOutput();
             boolean ok=ack!=0 && now-ack<1400;
-            String state=issue.isEmpty()?(ok?"Verbonden":"Wacht op game"):issue;
+            int problem=issue;
+            String state=text(problem!=0?problem:ok?R.string.connected:R.string.waiting);
             if(deviceLabel!=null){
-                update(deviceLabel,dev<0?"Geen controller":name);
-                String input=PadLabels.input(buttons|hat,axes,ps);
+                update(deviceLabel,dev<0?text(R.string.no_controller):name);
+                String input=PadLabels.input(buttons|hat,axes,ps,leftStick,rightStick);
                 if(input.isEmpty()){
-                    if(dev<0)input="Gebruik OSD of verbind een controller.";
-                    else if(!focused)input="Tik hier om de controller te gebruiken.";
-                    else if(enabled&&feedbackDevice<0)input="Geen trilmotor gevonden";
-                    else if(enabled&&ok&&now-lastFeedback>1500)input="Geen trilantwoord";
-                    else input="Druk op een knop of beweeg een stick.";
+                    if(dev<0)input=text(R.string.osd_or_pad);
+                    else if(!focused)input=text(R.string.focus_pad);
+                    else if(enabled&&feedbackDevice<0)input=text(R.string.no_motor);
+                    else if(enabled&&ok&&now-lastFeedback>1500)input=text(R.string.no_feedback);
+                    else input=text(R.string.press_button);
                 }
                 update(inputLabel,input);
             }
             update(label,state);
-            label.setTextColor(ok&&issue.isEmpty()?0xff72edd4:0xffffce82);
+            label.setTextColor(ok&&problem==0?0xff72edd4:0xffffce82);
             send();ui.postDelayed(this,250);
         }
     };
     Pad(TextView v){
         label=v;
+        leftStick=v.getContext().getString(R.string.left_stick);
+        rightStick=v.getContext().getString(R.string.right_stick);
         enabled=v.getContext().getSharedPreferences("private-pad",0).getBoolean("rumble",false);
     }
     static String code(android.content.Context ctx){
@@ -100,7 +105,7 @@ final class Pad {
     void start(){
         if(active)return;
         if(!code(label.getContext()).matches("[0-9a-fA-F]{32}")){
-            label.setText("Nog niet gekoppeld");return;
+            label.setText(text(R.string.not_paired));return;
         }
         active=true;new Thread(this::stream,"Pad local").start();render.run();
     }
@@ -131,14 +136,14 @@ final class Pad {
                     return;
                 }catch(java.io.IOException transientError){
                     ack=0;
-                    issue="Opnieuw verbinden…";
+                    issue=R.string.retrying;
                     for(int i=0;i<10 && active;i++)Thread.sleep(100);
                 }
             }
         }catch(InterruptedException stopped){
             Thread.currentThread().interrupt();
         }catch(Exception fatal){
-            issue="Verbinding mislukt";
+            issue=R.string.failed;
         }
     }
     private void connected() throws Exception {
@@ -147,7 +152,7 @@ final class Pad {
             Wire wire=new Wire(code(label.getContext()));
             socket.bind(new InetSocketAddress(ip,0));
             socket.connect(ip,44784);
-            issue="";
+            issue=0;
             sent=0;
             byte[] copy=new byte[58],reply=new byte[49],question=new byte[44];
             DatagramPacket query=new DatagramPacket(question,question.length,ip,44784);
