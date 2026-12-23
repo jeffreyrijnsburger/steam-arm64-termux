@@ -1,6 +1,10 @@
 # Security and privacy
 
-**Do not log in through an unsandboxed Steam browser.** The reference client disabled its own Chromium sandbox after a failed browser start. The transport fix did not fix that isolation problem. We stopped the client before login and blocked subsequent graphical starts on the reference device.
+**Do not log in through an unsandboxed Steam browser.** The Linux reference client disabled its own Chromium sandbox after a failed browser start. The transport fix did not fix that isolation problem. We stopped the client before login and blocked subsequent graphical starts on the reference device.
+
+The [Windows Steam test](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25) also stopped before sign-in. Wine 11 did not report the expected lower integrity level. A separate Wine prefix keeps settings apart but cannot guarantee Chromium isolation.
+
+The [optional S25 example](docs/S25-RUNTIME.md) downloads third-party archives, checks pinned hashes and executes the AppImage extractor, Box64 and Wine locally. Review the sources, versions and local modifications before use. Pinning a package does not provide security updates. It is the user's responsibility to review newer releases before using this setup for sensitive data.
 
 ## Reporting an issue
 

@@ -1,6 +1,8 @@
 # Debian ARM64 setup
 
-These scripts target an existing Debian 12 ARM64 environment in Termux:X11. The reference setup uses display `:1` and a Debian login as PRoot's simulated root. The Android app itself is unprivileged. The scripts do not install Termux, Debian, a desktop, GPU drivers, Wine or Box64. Choose the component you need. The controller does not require the graphical Steam client.
+**New install?** Start with [Your first Windows game](FIRST-GAME.md). The [Galaxy S25 runtime recipe](S25-RUNTIME.md) is optional and available on main. The steps below describe the older v0.7.0 release and an existing runtime.
+
+The release scripts target an existing Debian 12 ARM64 environment in Termux:X11. The reference setup uses display `:1` and a Debian login as PRoot's simulated root. The Android app itself is unprivileged. The scripts do not install Termux, Debian, a desktop, GPU drivers, Wine or Box64. Choose the component you need. The controller does not require the graphical Steam client.
 
 ## Obtain the source
 

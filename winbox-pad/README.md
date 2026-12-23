@@ -2,7 +2,7 @@
 
 An Android gamepad sender and an SDL2 receiver for Wine. This is a separate app from the earlier device-specific WinBox Pad. The app ID, port, message format, key and signing certificate are different. Install both halves of **version 2**. The APK contains no preconfigured pairing key.
 
-[English setup](#english) · [Build the APK](#build-the-apk) · [Protocol](../docs/ARCHITECTURE.md#controller-protocol)
+[First game guide](../docs/FIRST-GAME.md#7-connect-a-controller) · [English setup](#english) · [Build the APK](#build-the-apk) · [Protocol](../docs/ARCHITECTURE.md#controller-protocol)
 
 [PPSSPP for Linux](../docs/PPSSPP.md#english)
 

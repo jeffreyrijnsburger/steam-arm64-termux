@@ -1,10 +1,12 @@
 # Steam ARM64 for Termux · Adreno and WinBox Pad
 
-[Working games on Galaxy S25](docs/GAMES.md) · [WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
+**[Start here · Your first Windows game](docs/FIRST-GAME.md)** · [Working games on Galaxy S25](docs/GAMES.md) · [WinBox Pad 2](winbox-pad/README.md) · [How it works](docs/ARCHITECTURE.md) · [Security](SECURITY.md)
 
-This community fork explores two ways to play Windows games on an ARM64 Android device. The first runs a trusted Windows executable through Box64, Wine and the Adreno GPU. The second connects Valve's Linux ARM64 Steam client to the same runtime. WinBox Pad 2 turns one Android gamepad into a virtual controller for Wine.
+Run Windows games on an ARM64 Android phone using Box64, Wine and the Adreno GPU. WinBox Pad 2 sends touch, USB or Bluetooth input to the game. This community project is independent of Valve.
 
-**Start with the standalone game or the controller.** The Steam connection repair reached the sign-in window, but Steam disabled Chromium isolation after a crash. This fork blocks graphical startup on the tested phone. A separate Windows Steam client hosted by Madeira Dock reached the [Devil May Cry 4 SE menu](docs/DMC4SE.md). The new fullscreen viewer supports existing installations. Proton remains untested. This is an experimental integration for an existing setup. It is independent of Valve.
+**New to Termux?** The [beginner guide](docs/FIRST-GAME.md) takes you from the Android apps to a playable OpenTTD menu, with separate instructions for Termux and Debian. A fresh Snapdragon Galaxy S25 can use the [optional runtime recipe](docs/S25-RUNTIME.md). Keep your existing WinBox setup if it already works.
+
+**Steam status** — The Linux client lost browser isolation after a crash. Its launcher blocks startup on the reference phone. The official 64-bit Windows client installed and started SteamWebHelper under Wine. A Windows permissions check failed, so testing stopped before sign-in. [Read the evidence for both clients](docs/ARCHITECTURE.md#graphical-steam-on-the-galaxy-s25). The two licensed game reports below used a separate Madeira Dock setup. Proton remains untested.
 
 <img src="docs/winbox-pad.svg" alt="WinBox Pad controller" width="80" align="right"/>
 
@@ -44,7 +46,7 @@ The initial experiments used [upstream v0.1.5](https://github.com/moio9/steam-ar
 | Your goal | Start here |
 | --- | --- |
 | Use touch, USB or Bluetooth controls | Read the [pairing and build guide](winbox-pad/README.md). Install the [signed Android APK](https://github.com/jeffreyrijnsburger/steam-arm64-termux/releases/tag/v0.7.0) **and** build its Linux receiver. |
-| Run a local Windows game | Follow the [Debian and WinBox guide](docs/SETUP.md). The runtime is a prerequisite. It is not included in the repository. |
+| Run a local Windows game | Start with the [first game guide](docs/FIRST-GAME.md) or check an [existing runtime](docs/SETUP.md). Runtime binaries are downloaded separately. |
 | Check the Steam connection | Run `local/steam-arm64 --status` from the configured Debian environment. Exit 78 means the security check refused startup. |
 | Check Steam metadata without a web UI | Use [SteamCMD](docs/SETUP.md#steamcmd). Anonymous access has limited entitlements. |
 | Review the implementation | See the [architecture and test evidence](docs/ARCHITECTURE.md), [troubleshooting](docs/TROUBLESHOOTING.md) and [release process](docs/RELEASE.md). |
