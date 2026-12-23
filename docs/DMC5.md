@@ -39,6 +39,21 @@ The first runs used limits of four and six. The current launcher sets eight. Thi
 
 To see the current allowance from Debian, find the game's PID with `ps -Ao pid,comm | grep -i DevilMayCry` and substitute that number for `PID` in `grep Cpus_allowed_list /proc/PID/status`. Check again with Termux in the foreground. Leave Android scheduling and system services intact.
 
+## Sound on DeX
+
+Choose your headset or speaker in Android before launching. The fullscreen viewer handles video. Wine sends the game's sound directly to a private Android audio output.
+
+On the S25, the old private sockets stopped responding. The replacement AAudio server ran at 48 kHz stereo with `no_close_hack=1` and the Android 64-bit linker. The game opened its own unmuted stream and the output monitor showed nonzero samples on repeated checks. The physical headset still needs a listening check. This test changed several settings together, so it does not isolate a single cause.
+
+For an existing custom **Bash** launcher, complete the [one-time setup](AUDIO.md) first. Insert these lines after sourcing WinBox's `env.sh` and before starting Wine. Adjust the checkout path. Replace any previous game-specific PulseAudio overrides so they cannot overwrite the selected endpoint.
+
+```bash
+export WINBOX_AAUDIO=compat
+source /root/steam-arm64-termux/local/audio/select || exit 1
+```
+
+The reference shortcut uses these settings on its next start. To undo the change in your own launcher, restore its previous audio lines. See [check the active game stream](AUDIO.md#check-the-active-game-stream) for diagnosis.
+
 ## Build the fullscreen viewer
 
 Run the following from the repository root in Debian. The build needs a C compiler, X11 and Xrender headers, X11 protocol headers and the XComposite, XDamage and XTest libraries. The watcher needs Python 3 and `xwininfo`. The host X server must support Composite, DAMAGE and RENDER. The private server needs XTEST.

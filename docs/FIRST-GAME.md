@@ -208,6 +208,8 @@ python3 -IB local/audio/route.py
 WINBOX_AAUDIO=1 local/winbox/launch waitforexitandrun "/root/Games/Example Game/Game.exe"
 ```
 
+**Sound worked once and disappeared after restarting the game?** Save and exit the game. Follow [the compatibility steps](AUDIO.md#if-a-game-loses-sound-after-a-restart) to try `WINBOX_AAUDIO=compat` on 64-bit Termux. Keep the desktop running and leave existing sockets alone.
+
 ## 9. Understand the Steam options
 
 **A Steam game can require a running, signed-in Steam client even when you have its EXE.** The launcher above handles Windows and graphics. Steam still decides whether your account owns a game. No extra Proton layer is needed for the standalone example.

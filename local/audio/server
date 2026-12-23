@@ -6,15 +6,23 @@ base=$(dirname "$0")
 case "$base" in
     /data/data/com.termux/files/home/.local/state/winbox-aaudio/output) ;;
     /data/data/com.termux/files/home/.local/state/winbox-aaudio/spare) ;;
+    /data/data/com.termux/files/home/.local/state/winbox-aaudio/compat) ;;
     *) exit 2 ;;
 esac
 exec 8>"$base/audio.lock"
 "$prefix/bin/flock" -n 8 || exit 0
-if env PULSE_CLIENTCONFIG="$base/client.conf" PULSE_COOKIE=/data/data/com.termux/files/home/.config/pulse/cookie "$prefix/bin/timeout" 2 "$prefix/bin/pactl" -s "unix:$base/pulse/native" info >/dev/null 2>&1; then
+# The selector probes existing servers. Recheck under the launch lock.
+if [[ -e "$base/pulse/native" || -L "$base/pulse/native" ]]; then
     exit 0
 fi
-exec env -u PULSE_SERVER -u PULSE_COOKIE -u PULSE_CLIENTCONFIG \
+cmd=("$prefix/bin/pulseaudio")
+extra=()
+if [[ $base == */compat ]]; then
+    extra=(-u LD_PRELOAD)
+    cmd=(/system/bin/linker64 "${cmd[@]}")
+fi
+exec env "${extra[@]}" -u PULSE_SERVER -u PULSE_COOKIE -u PULSE_CLIENTCONFIG \
     PULSE_RUNTIME_PATH="$base/pulse" PULSE_STATE_PATH="$base/state" \
     DBUS_SESSION_BUS_ADDRESS="unix:path=$base/pulse/no-session-bus" \
-    "$prefix/bin/pulseaudio" --daemonize=no --exit-idle-time=240 --disable-shm=1 \
+    "${cmd[@]}" --daemonize=no --exit-idle-time=240 --disable-shm=1 \
     --log-target="file:$base/pulse.log" -n -F "$base/server.pa"

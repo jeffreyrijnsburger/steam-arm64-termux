@@ -1,12 +1,15 @@
 # Source after WinBox env.sh and before launching Wine.
-if [[ ${WINBOX_AAUDIO:-0} == 1 ]]; then
+if [[ ${WINBOX_AAUDIO:-0} == 1 || ${WINBOX_AAUDIO:-0} == compat ]]; then
     _audio_root=/data/data/com.termux/files/home/.local/state/winbox-aaudio
     _audio_dir=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
-    _audio_slot=$(/usr/bin/python3 -IB "$_audio_dir/route.py") || return 1
-    case "$_audio_slot" in
-        output|spare) ;;
-        *) return 1 ;;
-    esac
+    if [[ ${WINBOX_AAUDIO:-0} == compat ]]; then
+        _audio_slot=$(/usr/bin/python3 -IB "$_audio_dir/route.py" --compat) || return 1
+        [[ $_audio_slot == compat ]] || return 1
+    else
+        _audio_slot=$(/usr/bin/python3 -IB "$_audio_dir/route.py") || return 1
+        [[ $_audio_slot == output || $_audio_slot == spare ]] || return 1
+    fi
+    export PULSE_SINK=AAudio_sink
     export PULSE_SERVER="unix:$_audio_root/$_audio_slot/pulse/native"
     export PULSE_CLIENTCONFIG="$_audio_root/$_audio_slot/client.conf"
     export PULSE_COOKIE=/data/data/com.termux/files/home/.config/pulse/cookie
